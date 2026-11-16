@@ -16,24 +16,26 @@ class CarouselBackground extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 1),
-          child: PageTransitionSwitcher(
-            duration: const Duration(seconds: 2),
-            layoutBuilder: (List<Widget> entries) => Stack(fit: StackFit.expand, children: entries),
-            transitionBuilder:
-                (Widget child, Animation<double> primaryAnimation, Animation<double> secondaryAnimation) {
-                  return SharedAxisTransition(
-                    animation: primaryAnimation.drive(CurveTween(curve: Curves.easeOut)),
-                    secondaryAnimation: secondaryAnimation.drive(CurveTween(curve: Curves.easeOut)),
-                    transitionType: SharedAxisTransitionType.horizontal,
-                    fillColor: Colors.transparent,
-                    child: child,
-                  );
-                },
-            child: Container(
-              key: ValueKey(src),
-              child: src != null
-                  ? AsyncImage(src!, errorWidget: (_, _, _) => _buildPlaceholderImage(context))
-                  : _buildPlaceholderImage(context),
+          child: RepaintBoundary(
+            child: PageTransitionSwitcher(
+              duration: const Duration(seconds: 2),
+              layoutBuilder: (List<Widget> entries) => Stack(fit: StackFit.expand, children: entries),
+              transitionBuilder:
+                  (Widget child, Animation<double> primaryAnimation, Animation<double> secondaryAnimation) {
+                    return SharedAxisTransition(
+                      animation: primaryAnimation.drive(CurveTween(curve: Curves.easeOut)),
+                      secondaryAnimation: secondaryAnimation.drive(CurveTween(curve: Curves.easeOut)),
+                      transitionType: SharedAxisTransitionType.horizontal,
+                      fillColor: Colors.transparent,
+                      child: child,
+                    );
+                  },
+              child: Container(
+                key: ValueKey(src),
+                child: src != null
+                    ? AsyncImage(src!, errorWidget: (_, _, _) => _buildPlaceholderImage(context))
+                    : _buildPlaceholderImage(context),
+              ),
             ),
           ),
         ),

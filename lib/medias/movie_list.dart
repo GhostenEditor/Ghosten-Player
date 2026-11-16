@@ -8,12 +8,10 @@ import '../../components/components.dart';
 import '../../extensions/extensions.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../models/models.dart';
 import '../providers/function.dart';
 import '../view_models/view_models.dart';
 import 'components/media_scaffold.dart';
-import 'components/recommendation_carousel.dart';
 
 class MovieListPage extends StatefulWidget {
   const MovieListPage({super.key});
@@ -43,11 +41,7 @@ class _MovieListPageState extends State<MovieListPage> {
             ? MediaScaffold(
                 backdrop: _backdrop,
                 slivers: [
-                  RecommendationCarousel(
-                    onChanged: (index) => _backdrop.value = data.recommendation[index].backdrop,
-                    items: data.recommendation,
-                    onPressed: (index) => toMediaPlayer(context, .movie, data.recommendation[index].id),
-                  ),
+                  Carousel(items: data.recommendation, mediaType: .movie),
                   SliverHorizontalList(
                     header: Text(AppLocalizations.of(context)!.watchNow),
                     cardStyle: theme.movieCardTheme,
@@ -167,7 +161,7 @@ class _MovieListPageLoading extends StatelessWidget {
     return IgnorePointer(
       child: ListView(
         children: [
-          const SafeArea(bottom: false, child: CarouselItem()),
+          const SafeArea(bottom: false, child: CarouselPlaceholder()),
           ...List.generate(
             3,
             (_) => HorizontalList(

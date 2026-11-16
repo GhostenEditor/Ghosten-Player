@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
+import '../constants.dart';
 
 class FunctionConfig extends ChangeNotifier {
   FunctionConfig() {
@@ -75,11 +75,11 @@ class FunctionConfig extends ChangeNotifier {
   bool settingsDownload = false;
   bool settingsDiagnostics = false;
   bool settingsDns = false;
-  final bool settingsShortcuts = StaticFunctions.settingsShortcuts;
-  final bool settingsDisplaySize = StaticFunctions.settingsDisplaySize;
-  final bool settingsAutoPip = StaticFunctions.settingsAutoPip;
-  final bool settingsAutoForceLandscape = StaticFunctions.settingsAutoForceLandscape;
-  final bool menuShortcuts = StaticFunctions.menuShortcuts;
+  final bool settingsShortcuts = kIsTV;
+  final bool settingsDisplaySize = !kIsTV;
+  final bool settingsAutoPip = !kIsTV;
+  final bool settingsAutoForceLandscape = !kIsTV;
+  final bool menuShortcuts = !kIsTV;
   bool menuSync = false;
   bool menuScrape = false;
   bool menuSaveInfo = false;

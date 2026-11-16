@@ -2,7 +2,8 @@
 import 'package:flutter/material.dart' as m;
 import 'package:flutter/material.dart' hide RadioListTile;
 
-import '_fluid_focusable.dart';
+import '../adaptive/tv/components/_fluid_focusable.dart';
+import '../constants.dart';
 
 class RadioListTile<T> extends StatefulWidget {
   const RadioListTile({
@@ -53,21 +54,20 @@ class _RadioListTileState<T> extends State<RadioListTile<T>> {
 
   @override
   Widget build(BuildContext context) {
-    return FluidFocusable(
+    final Widget listTile = m.RadioListTile(
+      value: widget.value,
+      autofocus: widget.autofocus,
+      selected: widget.selected,
       focusNode: _focusNode,
-      backgroundColor: Colors.transparent,
-      child: m.RadioListTile(
-        value: widget.value,
-        autofocus: widget.autofocus,
-        selected: widget.selected,
-        focusNode: _focusNode,
-        onChanged: widget.onChanged,
-        groupValue: widget.groupValue,
-        dense: widget.dense,
-        onFocusChange: widget.onFocusChange,
-        title: widget.title,
-        subtitle: widget.subtitle,
-      ),
+      onChanged: widget.onChanged,
+      groupValue: widget.groupValue,
+      dense: widget.dense,
+      onFocusChange: widget.onFocusChange,
+      title: widget.title,
+      subtitle: widget.subtitle,
     );
+    return kIsTV
+        ? FluidFocusable(focusNode: _focusNode, backgroundColor: Colors.transparent, child: listTile)
+        : listTile;
   }
 }

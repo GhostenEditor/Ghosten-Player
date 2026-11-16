@@ -1,5 +1,5 @@
 import 'package:api/api.dart';
-import 'package:flutter/material.dart' hide IconButton;
+import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:provider/provider.dart';
 
@@ -9,11 +9,9 @@ import '../../extensions/extensions.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../providers/function.dart';
 import '../view_models/view_models.dart';
 import 'components/media_scaffold.dart';
-import 'components/recommendation_carousel.dart';
 
 class TVListPage extends StatefulWidget {
   const TVListPage({super.key});
@@ -43,11 +41,7 @@ class _TVListPageState extends State<TVListPage> {
             ? MediaScaffold(
                 backdrop: _backdrop,
                 slivers: [
-                  RecommendationCarousel(
-                    onChanged: (index) => _backdrop.value = data.recommendation[index].backdrop,
-                    items: data.recommendation,
-                    onPressed: (index) => toMediaPlayer(context, .series, data.recommendation[index].id),
-                  ),
+                  Carousel(items: data.recommendation, mediaType: .series),
                   SliverHorizontalList(
                     header: Text(AppLocalizations.of(context)!.watchNow),
                     cardStyle: theme.episodeCardTheme,
@@ -131,7 +125,7 @@ class _TVListPageLoading extends StatelessWidget {
     return IgnorePointer(
       child: ListView(
         children: [
-          const SafeArea(bottom: false, child: CarouselItem()),
+          const SafeArea(bottom: false, child: CarouselPlaceholder()),
           HorizontalList(
             header: const Align(
               alignment: .centerLeft,

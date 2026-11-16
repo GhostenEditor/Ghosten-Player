@@ -137,8 +137,8 @@ class MediaListData {
 }
 
 class DetailData<D> {
-  const DetailData({this.id, required this.data});
+  const DetailData({this.id, this.data});
 
   final dynamic id;
-  final D data;
+  final D? data;
 }

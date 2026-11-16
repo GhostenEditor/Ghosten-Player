@@ -25,7 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountUseProxy => 'Use Proxy';
 
   @override
-  String get actAs => 'as';
+  String actAs(Object role) {
+    return 'as $role';
+  }
 
   @override
   String get autoCheckForUpdates => 'Auto Check For Updates';
@@ -70,6 +72,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonDelete => 'Delete';
 
   @override
+  String get buttonDisable => 'Disable';
+
+  @override
   String get buttonDownload => 'Download';
 
   @override
@@ -77,6 +82,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buttonEditMetadata => 'Edit Metadata';
+
+  @override
+  String get buttonEnable => 'Enable';
 
   @override
   String get buttonExpectFavorite => 'Expect Favorite';
@@ -926,6 +934,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsItemTheme => 'Theme';
 
   @override
+  String get settingsItemThemeColor => 'Theme Color';
+
+  @override
   String get settingsItemTmdbEnabled => 'TMDB Enabled';
 
   @override
@@ -1010,13 +1021,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tipsForCopiedSuccessfully => 'Copied successfully';
+  String get tipCopiedSuccessfully => 'Copied successfully';
 
   @override
-  String get tipsForDownload => 'Downloading...';
+  String get tipDownloading => 'Downloading...';
 
   @override
-  String get tipsStayTuned => 'Stay tuned!';
+  String get tipNoCastDevice => 'No Cast Device Found';
+
+  @override
+  String get tipStayTuned => 'Stay tuned!';
+
+  @override
+  String get tipVersionDeprecated => 'The current version is too low, please update to the latest version';
 
   @override
   String get titleCasts => 'Casts';
@@ -1113,9 +1130,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updating => 'Updating';
-
-  @override
-  String get versionDeprecatedTip => 'The current version is too low, please update to the latest version';
 
   @override
   String get videoAspectRatio => 'Video Aspect Ratio';

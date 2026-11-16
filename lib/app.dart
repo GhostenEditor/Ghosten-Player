@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:api/api.dart';
@@ -7,13 +8,14 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
-import 'adaptive/adaptive.dart';
+import 'components/components.dart';
 import 'constants.dart';
 import 'dialogs/event_snack_bar.dart';
 import 'l10n/app_localizations.dart';
 import 'platform_api.dart';
 import 'providers/user_config.dart';
 import 'routers.dart';
+import 'theme.dart';
 import 'utils/check_update.dart';
 import 'utils/utils.dart';
 
@@ -32,6 +34,8 @@ class _MainAppState extends State<MainApp> {
   static final _stream = ReplaySubject<ScheduleTaskEventData>(maxSize: 1)
     ..addStream(Api.scheduleTaskEvent())
     ..stream.asBroadcastStream();
+  final _snackBarCloseStream = StreamController<void>();
+  StreamSubscription<void>? _subscription;
 
   @override
   void initState() {
@@ -51,7 +55,6 @@ class _MainAppState extends State<MainApp> {
         PlatformApi.deeplinkEvent.listen(_scanToLogin);
       }
     }
-
     _stream.listen((data) {
       if (_snackBarController == null) {
         _snackBarController = ScaffoldMessenger.of(navigatorKey.currentContext!).showSnackBar(
@@ -67,7 +70,20 @@ class _MainAppState extends State<MainApp> {
           _snackBarController = null;
         });
       }
+      if (data.subType == .done || data.subType == .error) {
+        _snackBarCloseStream.add(null);
+      }
     });
+
+    _subscription = _snackBarCloseStream.stream
+        .switchMap((_) => Stream.fromFuture(Future.delayed(const Duration(seconds: 5))))
+        .listen((_) => _snackBarController?.close());
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
   }
 
   @override
@@ -78,8 +94,8 @@ class _MainAppState extends State<MainApp> {
       navigatorKey: navigatorKey,
       showPerformanceOverlay: userConfig.showPerformanceOverlay,
       debugShowCheckedModeBanner: false,
-      theme: lightTheme,
-      darkTheme: darkTheme,
+      theme: lightTheme(),
+      darkTheme: darkTheme(),
       initialRoute: widget.initialized ? RouteName.home.name : RouteName.settingsUpdater.name,
       onGenerateInitialRoutes: widget.onGenerateInitialRoutes,
       onGenerateRoute: onGenerateRoute,
@@ -140,7 +156,7 @@ class UpdateToLatest extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 spacing: 10,
                 children: [
-                  Text(AppLocalizations.of(context)!.versionDeprecatedTip, textAlign: TextAlign.center),
+                  Text(AppLocalizations.of(context)!.tipVersionDeprecated, textAlign: TextAlign.center),
                   FilledButton.tonal(
                     onPressed: () => context.pushNamed(.external, arguments: repoUrl),
                     child: Text(AppLocalizations.of(context)!.updateNow),

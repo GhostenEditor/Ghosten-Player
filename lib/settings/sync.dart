@@ -5,7 +5,6 @@ import 'package:bluetooth/bluetooth.dart';
 import 'package:flutter/material.dart' hide ListTile;
 import 'package:flutter/services.dart';
 
-import '../adaptive/adaptive.dart';
 import '../components/components.dart';
 import '../constants.dart';
 import '../l10n/app_localizations.dart';

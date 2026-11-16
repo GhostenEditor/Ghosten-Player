@@ -5,7 +5,6 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
 import '../../validators/validators.dart';
-import '../adaptive/adaptive.dart';
 
 class SeriesMetadata extends StatefulWidget {
   const SeriesMetadata({super.key, required this.series});
@@ -78,7 +77,7 @@ class _SeriesMetadataState extends State<SeriesMetadata> {
           }
         }
       },
-      child: FormGroup(controller: _controller, padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12)),
+      child: FormGroup(controller: _controller),
     );
   }
 }

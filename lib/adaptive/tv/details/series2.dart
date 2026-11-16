@@ -1,12 +1,13 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart' hide ListTile;
 
+import '../../../components/components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../menus/season.dart';
+import '../../../models/models.dart';
 import '../../../subtitles/season.dart';
 import '../../../utils/utils.dart';
 import '../../../view_models/view_models.dart';
-import '../components/list_tile.dart';
 import 'components/scaffold.dart';
 
 class Series2Page extends StatefulWidget {
@@ -122,7 +123,7 @@ class _Series2PageState extends State<Series2Page> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Navigator.of(_navigatorKey.currentContext!).pushAndRemoveUntil(
         FadeInPageRoute(
-          builder: (context) => SeasonViewModel(context, id: item.id, data: item).build(),
+          builder: (context) => SeasonViewModel(context, DetailData(id: item.id, data: item)).build(),
         ),
         (_) => false,
       );

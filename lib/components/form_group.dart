@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart' hide TextFormField;
 
-import '../adaptive/adaptive.dart';
 import '../utils/utils.dart';
 import 'gap.dart';
+import 'text_form_field.dart';
 
 abstract class FormItemBase<T> {
   const FormItemBase(this.name);
@@ -221,7 +221,11 @@ class FormGroupController {
 }
 
 class FormGroup extends StatefulWidget {
-  const FormGroup({super.key, required this.controller, this.padding});
+  const FormGroup({
+    super.key,
+    required this.controller,
+    this.padding = const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+  });
 
   final FormGroupController controller;
   final EdgeInsetsGeometry? padding;
@@ -237,7 +241,7 @@ class _FormGroupState extends State<FormGroup> {
       key: widget.controller.formKey,
       child: ListView.separated(
         shrinkWrap: true,
-        padding: widget.padding ?? const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+        padding: widget.padding,
         itemBuilder: (context, index) {
           final FormItemBase<dynamic> item = widget.controller.items[index];
           return switch (item) {

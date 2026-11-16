@@ -11,6 +11,8 @@ import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.android.TransparencyMode
@@ -90,12 +92,29 @@ class MainActivity : FlutterActivity(), MethodCallHandler, Application.ActivityL
             "requestPip" -> result.success(requestPip())
             "canPip" -> result.success(activity.packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE))
             "arch" -> result.success(arch())
+            "showToast" -> {
+                Toast.makeText(activity.applicationContext, call.arguments as String, Toast.LENGTH_SHORT).show()
+                result.success(null)
+            }
+
             else -> result.notImplemented()
         }
     }
 
     override fun getTransparencyMode(): TransparencyMode {
         return TransparencyMode.transparent
+    }
+
+    override fun onFlutterUiDisplayed() {
+        if (Settings.Global.getFloat(
+                context.contentResolver,
+                Settings.Global.TRANSITION_ANIMATION_SCALE,
+                1.0f
+            ) == 0.0f
+        ) {
+            flutterEngine?.accessibilityChannel?.setAccessibilityFeatures(0)
+        }
+        super.onFlutterUiDisplayed()
     }
 
     @RequiresApi(Build.VERSION_CODES.O)

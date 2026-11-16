@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide ListTile, RadioListTile, SwitchListTile;
 import 'package:provider/provider.dart';
 
@@ -9,7 +10,6 @@ import '../../constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/user_config.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 
 class SettingsAboutPage extends StatefulWidget {
   const SettingsAboutPage({super.key});
@@ -68,37 +68,74 @@ class _SettingsAboutPageState extends State<SettingsAboutPage> {
             applicationIcon: const Logo(size: 32),
           ),
         ),
-        FutureBuilderHandler(
-          future: DeviceInfoPlugin().androidInfo,
-          builder: (context, snapshot) {
-            final AndroidDeviceInfo androidInfo = snapshot.requireData;
-            final FlutterView view = PlatformDispatcher.instance.views.first;
-            final Size physicalSize = view.physicalSize;
-            final Size renderSize = MediaQuery.sizeOf(context);
-            return ListTile(
-              enabled: false,
-              isThreeLine: true,
-              leading: const Icon(Icons.android_rounded),
-              title: Row(
-                mainAxisAlignment: .spaceBetween,
-                spacing: 4,
-                children: [
-                  Text(androidInfo.manufacturer),
-                  Text(androidInfo.name, style: const TextStyle(fontSize: 10)),
-                ],
-              ),
-              subtitle: Column(
-                crossAxisAlignment: .stretch,
-                spacing: 2,
-                children: [
-                  Text('Android ${androidInfo.version.release} ${androidInfo.version.codename}'),
-                  Text('Physical Size: ${physicalSize.width.round()} x ${physicalSize.height.round()}'),
-                  Text('Render Size: ${renderSize.width.round()} x ${renderSize.height.round()}'),
-                ],
-              ),
-            );
-          },
-        ),
+        if (kIsWeb)
+          FutureBuilderHandler(
+            future: DeviceInfoPlugin().webBrowserInfo,
+            builder: (context, snapshot) {
+              final WebBrowserInfo webBrowserInfo = snapshot.requireData;
+              final FlutterView view = PlatformDispatcher.instance.views.first;
+              final Size physicalSize = view.physicalSize;
+              final Size renderSize = MediaQuery.sizeOf(context);
+              return ListTile(
+                enabled: false,
+                isThreeLine: true,
+                leading: const Icon(Icons.android_rounded),
+                title: Row(
+                  mainAxisAlignment: .spaceBetween,
+                  spacing: 4,
+                  children: [
+                    Text(webBrowserInfo.browserName.name),
+                    Text(webBrowserInfo.platform ?? '', style: const TextStyle(fontSize: 10)),
+                  ],
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: .stretch,
+                  spacing: 2,
+                  children: [
+                    Text('Web Browser Version: ${webBrowserInfo.appVersion}'),
+                    Text('Physical Size: ${physicalSize.width.round()} x ${physicalSize.height.round()}'),
+                    Text('Render Size: ${renderSize.width.round()} x ${renderSize.height.round()}'),
+                    Text('Device Pixel Ratio: ${MediaQuery.devicePixelRatioOf(context).toStringAsFixed(2)}'),
+                    Text('Renderer: ${ImageFilter.isShaderFilterSupported ? 'Impeller' : 'Skia'}'),
+                  ],
+                ),
+              );
+            },
+          )
+        else
+          FutureBuilderHandler(
+            future: DeviceInfoPlugin().androidInfo,
+            builder: (context, snapshot) {
+              final AndroidDeviceInfo androidInfo = snapshot.requireData;
+              final FlutterView view = PlatformDispatcher.instance.views.first;
+              final Size physicalSize = view.physicalSize;
+              final Size renderSize = MediaQuery.sizeOf(context);
+              return ListTile(
+                enabled: false,
+                isThreeLine: true,
+                leading: const Icon(Icons.android_rounded),
+                title: Row(
+                  mainAxisAlignment: .spaceBetween,
+                  spacing: 4,
+                  children: [
+                    Text(androidInfo.brand),
+                    Text(androidInfo.name, style: const TextStyle(fontSize: 10)),
+                  ],
+                ),
+                subtitle: Column(
+                  crossAxisAlignment: .stretch,
+                  spacing: 2,
+                  children: [
+                    Text('Android ${androidInfo.version.release} ${androidInfo.version.codename}'),
+                    Text('Physical Size: ${physicalSize.width.round()} x ${physicalSize.height.round()}'),
+                    Text('Render Size: ${renderSize.width.round()} x ${renderSize.height.round()}'),
+                    Text('Device Pixel Ratio: ${MediaQuery.devicePixelRatioOf(context).toStringAsFixed(2)}'),
+                    Text('Renderer: ${ImageFilter.isShaderFilterSupported ? 'Impeller' : 'Skia'}'),
+                  ],
+                ),
+              );
+            },
+          ),
       ],
     );
   }

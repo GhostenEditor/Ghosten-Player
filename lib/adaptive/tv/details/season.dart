@@ -2,7 +2,9 @@ import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
+import '../../../constants.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../models/models.dart';
 import '../../../subtitles/season.dart';
 import '../../../utils/utils.dart';
 import '../../../view_models/view_models.dart';
@@ -106,10 +108,10 @@ class SeasonPage extends StatelessWidget {
                   episode: item.episodes[index],
                   width: 249,
                   height: 140,
-                  onTap: () => toMediaPlayer(context, .season, item.id),
+                  onTap: () => toMediaPlayer(context, .episode, item.episodes[index].id),
                   onTapMore: () => context.pushNamed(
                     .detailEpisode,
-                    arguments: {'id': item.episodes[index].id, 'data': item.episodes[index]},
+                    arguments: DetailData(id: item.episodes[index].id, data: item.episodes[index]),
                   ),
                 ),
               ),
@@ -168,7 +170,7 @@ class _EpisodeListTile extends StatelessWidget {
                       TextSpan(text: episode.seriesTitle),
                       const WidgetSpan(child: SizedBox(width: 6)),
                       TextSpan(text: AppLocalizations.of(context)!.seasonNumber(episode.season)),
-                      const TextSpan(text: ' · '),
+                      const TextSpan(text: dotSeparator),
                       TextSpan(text: AppLocalizations.of(context)!.episodeNumber(episode.episode)),
                       const WidgetSpan(child: SizedBox(width: 10)),
                       if (episode.airDate != null)

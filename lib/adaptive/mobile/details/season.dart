@@ -18,7 +18,6 @@ class SeasonPage extends StatelessWidget {
       useScaffold: true,
       builder: (context, item, _) => DetailScaffold(
         onRefresh: () async => context.read<SeasonViewModel>().load(),
-        imageAspectRatio: 0.8,
         themeColor: item.themeColor,
         menus: SeasonMenu(item),
         slivers: [
@@ -34,10 +33,12 @@ class SeasonPage extends StatelessWidget {
                     child: Card(
                       child: item.poster != null
                           ? AsyncImage(item.poster!, viewable: true)
-                          : Icon(
-                              Icons.image_outlined,
-                              color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                              size: 80,
+                          : Builder(
+                              builder: (context) => Icon(
+                                Icons.image_outlined,
+                                color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                size: 64,
+                              ),
                             ),
                     ),
                   ),

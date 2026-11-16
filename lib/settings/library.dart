@@ -8,7 +8,6 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../menus/library.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../providers/function.dart';
 import '../view_models/view_models.dart';
 
@@ -26,13 +25,10 @@ class SettingsLibraryPage extends StatelessWidget {
         LibraryType.tv => localizations.settingsItemTV,
         LibraryType.movie => localizations.settingsItemMovie,
       }),
-      actions: [
-        if (function.settingsLibraryAdd)
-          IconButton(onPressed: () => _addLibrary(context), icon: const Icon(Icons.add_rounded)),
-      ],
       child: ListViewModelConsumer<LibraryListViewModel, Library>(
-        builder: (context, items, _) => ListView.builder(
+        builder: (context, items, _) => AddListView(
           padding: SettingPageTheme.of(context).contentPadding,
+          onAddPressed: function.settingsLibraryAdd ? () => _addLibrary(context) : null,
           itemCount: items.length,
           itemBuilder: (context, index) {
             final Library item = items.elementAt(index);

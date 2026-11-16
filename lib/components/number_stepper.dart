@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../previews/previews.dart';
+
 class NumberStepper extends StatelessWidget {
   const NumberStepper({super.key, this.max, this.min, this.step = 1, required this.onChanged, required this.value})
     : assert(value != null || min != null),
@@ -84,4 +86,30 @@ class NumberStepper extends StatelessWidget {
     }
     return v;
   }
+}
+
+@AppPreview(group: 'Number Stepper', name: 'Default')
+Widget numberStepperPreview() {
+  var num = 0;
+  return StatefulBuilder(
+    builder: (context, setState) =>
+        NumberStepper(onChanged: (value) => setState(() => num = value), value: num, min: 0, max: 10),
+  );
+}
+
+@AppPreview(group: 'Number Stepper', name: 'Step 2')
+Widget numberStepperStep2Preview() {
+  var num = 0;
+  return StatefulBuilder(
+    builder: (context, setState) =>
+        NumberStepper(step: 2, onChanged: (value) => setState(() => num = value), value: num, min: 0, max: 10),
+  );
+}
+
+@AppPreview(group: 'Number Stepper', name: 'No Min No Max')
+Widget numberStepperNoMinNoMaxPreview() {
+  var num = 0;
+  return StatefulBuilder(
+    builder: (context, setState) => NumberStepper(onChanged: (value) => setState(() => num = value), value: num),
+  );
 }

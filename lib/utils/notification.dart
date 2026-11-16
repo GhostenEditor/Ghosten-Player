@@ -1,8 +1,8 @@
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
 import '../components/components.dart';
+import '../dialogs/confirm.dart';
 import '../l10n/app_localizations.dart';
 
 const _errorIcon = Icon(Icons.error_rounded, size: 60, color: Color(0xFF8C1D18));

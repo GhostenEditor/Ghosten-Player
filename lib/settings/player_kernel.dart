@@ -13,7 +13,6 @@ import '../../l10n/app_localizations.dart';
 import '../../platform_api.dart';
 import '../../utils/check_update.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../components/components.dart';
 import '../providers/player.dart';
 

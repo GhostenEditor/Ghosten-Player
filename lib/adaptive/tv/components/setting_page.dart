@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 
 class SettingPage extends StatelessWidget {
-  const SettingPage({super.key, this.title, required this.child, this.actions, this.floatingActionButton})
-    : children = null;
-
-  const SettingPage.list({super.key, this.title, required this.children, this.actions, this.floatingActionButton})
-    : child = null;
+  const SettingPage({super.key, this.title, this.child, this.children, this.actions, this.floatingActionButton});
 
   final Widget? title;
   final Widget? child;

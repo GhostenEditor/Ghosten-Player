@@ -20,7 +20,7 @@ jobs:
 
       - uses: subosito/flutter-action@v1
         with:
-          flutter-version: '3.47.5'
+          flutter-version: '3.50.1'
 
       - run: flutter pub get
 
@@ -59,7 +59,7 @@ jobs:
           build_number=$(($MAJOR * 10000 + $MINOR * 100 + $PATCH))
           echo "BUILD_NUMBER=$build_number" >> $GITHUB_ENV
 
-      - name: Build Mobile apk
+      - name: Build TV apk
         run: |
           flutter build apk \
           --split-per-abi \
@@ -69,9 +69,15 @@ jobs:
           --build-name=${{ env.VERSION }} \
           --build-number=${{ env.BUILD_NUMBER }} \
           --dart-define=BUILD_DATE=$(date "+%F") \
-          --dart-define=BUILD_VERSION=${{ env.VERSION }}
+          --dart-define=BUILD_VERSION=${{ env.VERSION }} \
+          --dart-define=IS_TV_VERSION=true
 
-      - name: Build TV apk
+      - name: Rename Android APK
+        run: |
+          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-arm64-v8a-tv.apk
+          mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-armeabi-v7a-tv.apk
+
+      - name: Build Mobile apk
         run: |
           flutter build apk \
           --target=lib/main_tv.dart \
@@ -86,8 +92,8 @@ jobs:
 
       - name: Rename Android APK
         run: |
-          mv build/app/outputs/flutter-apk/app-arm64-v8a-mobile-release.apk build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-          mv build/app/outputs/flutter-apk/app-armeabi-v7a-mobile-release.apk build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-arm64-v8a.apk
+          mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-armeabi-v7a.apk
 
       - name: Push APK to Releases
         uses: softprops/action-gh-release@v2
@@ -98,7 +104,7 @@ jobs:
           draft: true
           generate_release_notes: true
           prerelease: false
-          files: build/app/outputs/flutter-apk/app-arm*-release.apk
+          files: build/app/outputs/flutter-apk/*.apk
           append_body: true
           body: |
             ${{vars.RELEASE_NOTE_PREFIX}}
@@ -114,7 +120,7 @@ jobs:
             ## 🚀 Improvement
             
             1. 
-          
+            
             ## 📣 Breaking Change
             
             1. 

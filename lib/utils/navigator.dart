@@ -5,9 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
+import '../constants.dart';
 import '../platform_api.dart';
 import '../providers/player.dart';
+import '../providers/user_config.dart';
+import '../routers.dart';
+import '../theme.dart';
 
 extension NavigatorExtension on BuildContext {
   Future<T?> pushNamed<T extends Object?>(RouteName routeName, {Object? arguments}) {
@@ -107,6 +111,7 @@ enum RouteName {
   subtitleAdd,
   setSkipTime,
   imageViewer,
+  colorPicker,
   storagePicker,
   metadataSeries,
   metadataSeason,
@@ -154,6 +159,54 @@ enum RouteType {
   modalBottomSheetFull,
 }
 
+Future<NavigatorState> getNavigatorState(BuildContext context, RouteName routeName) async {
+  if (kIsTV) {
+    switch (routeName) {
+      case .player:
+      case .livePlayer:
+      case .castPlayer:
+      case .castSearcher:
+      case .liveEdit:
+      case .storagePicker:
+      case .imageViewer:
+      case .detailSeries:
+      case .detailSeries2:
+      case .detailEpisode:
+      case .detailMovie:
+      case .search:
+      case .scrape:
+      case .media:
+      case .settingsDnsEdit:
+      case .subtitleAdd:
+      case .metadataSeries:
+      case .metadataSeason:
+      case .metadataEpisode:
+      case .metadataMovie:
+      case .fileRename:
+      case .settingsStorageAdd:
+      case .settingsPlay:
+      case .settingsServerAdd:
+      case .settingsSponsor:
+      case .settingsSync:
+      case .settingsUpdater:
+        return Navigator.of(context, rootNavigator: true);
+      case .settingsHistory:
+      case .settingsLibraryTv:
+      case .settingsLibraryMovie:
+        Scaffold.of(context).openEndDrawer();
+        await WidgetsBinding.instance.endOfFrame;
+        return Navigator.of(settingNavigatorKey.currentContext!);
+      default:
+        return Navigator.of(context);
+    }
+  } else {
+    return switch (routeName) {
+      .tv || .movie || .live || .settings => Navigator.of(context),
+      _ => Navigator.of(context, rootNavigator: true),
+    };
+  }
+}
+
 Future<T?> navigateToSlideLeft<T extends Object?>(BuildContext context, Widget page) {
   return Navigator.of(context).push(FadeInPageRoute<T>(builder: (context) => page));
 }
@@ -170,18 +223,21 @@ class PlayerPageRoute<T> extends MaterialPageRoute<T> {
   ) {
     final ThemeData theme = switch (context.read<PlayerConfig>().themeMode) {
       ThemeMode.system => switch (Theme.brightnessOf(context)) {
-        Brightness.dark => darkTheme.copyWith(scaffoldBackgroundColor: Colors.black),
-        Brightness.light => lightTheme,
+        Brightness.dark => darkTheme(),
+        Brightness.light => lightTheme(),
       },
-      ThemeMode.light => lightTheme,
-      ThemeMode.dark => darkTheme.copyWith(scaffoldBackgroundColor: Colors.black),
+      ThemeMode.light => lightTheme(),
+      ThemeMode.dark => darkTheme(),
     };
     return Theme(
       data: theme,
-      child: Builder(
+      child: ThemeBuilder(
+        context.read<UserConfig>().themeColor,
         builder: (context) => PageTransitionsTheme(
           builders: {
-            TargetPlatform.android: FadeForwardsPageTransitionsBuilder(backgroundColor: theme.scaffoldBackgroundColor),
+            TargetPlatform.android: FadeForwardsPageTransitionsBuilder(
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            ),
           },
         ).buildTransitions<T>(this, context, animation, ReverseAnimation(animation), child),
       ),

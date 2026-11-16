@@ -14,22 +14,32 @@ class GenresSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SliverWrapList(
-      header: Text(AppLocalizations.of(context)!.titleGenres),
-      itemCount: genres.length,
-      itemBuilder: (context, index) => FilledButton.tonal(
-        onPressed: () => context.pushNamed(
-          .media,
-          arguments: MediaListData(
-            query: MediaSearchQuery(genres: [genres[index].id]),
-            type: switch (type) {
-              MediaType.movie => .movie,
-              MediaType.series => .series,
-              _ => throw UnimplementedError(),
-            },
-          ),
+    return FilledButtonTheme(
+      data: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+          minimumSize: Size.zero,
+          textStyle: Theme.of(context).textTheme.labelSmall,
+          tapTargetSize: .shrinkWrap,
         ),
-        child: Text(genres[index].name),
+      ),
+      child: SliverWrapList(
+        header: Text(AppLocalizations.of(context)!.titleGenres),
+        itemCount: genres.length,
+        itemBuilder: (context, index) => FilledButton.tonal(
+          onPressed: () => context.pushNamed(
+            .media,
+            arguments: MediaListData(
+              query: MediaSearchQuery(genres: [genres[index].id]),
+              type: switch (type) {
+                MediaType.movie => .movie,
+                MediaType.series => .series,
+                _ => throw UnimplementedError(),
+              },
+            ),
+          ),
+          child: Text(genres[index].name),
+        ),
       ),
     );
   }

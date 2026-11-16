@@ -1,10 +1,10 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
-import '../components/components.dart ';
+import '../components/components.dart';
+import '../theme.dart';
 
-enum _SnackStatus { done, error, pause, loading }
+enum _SnackStatus { done, error, idle, loading }
 
 class EventSnackBar extends StatelessWidget {
   const EventSnackBar({super.key, required this.stream});
@@ -16,8 +16,8 @@ class EventSnackBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Theme(
       data: switch (Theme.brightnessOf(context)) {
-        Brightness.dark => lightTheme,
-        Brightness.light => darkTheme,
+        Brightness.dark => lightTheme(),
+        Brightness.light => darkTheme(),
       },
       child: StreamBuilder(
         initialData: _initialData,
@@ -35,7 +35,7 @@ class EventSnackBar extends StatelessWidget {
                 final d = data.data as List<dynamic>;
                 switch (data.subType) {
                   case ScheduleTaskEventStatus.idle:
-                    status = _SnackStatus.pause;
+                    status = _SnackStatus.idle;
                     title = const Text('媒体库同步开始');
                   case ScheduleTaskEventStatus.update:
                     status = _SnackStatus.loading;
@@ -54,7 +54,7 @@ class EventSnackBar extends StatelessWidget {
                 final d = data.data as List<dynamic>;
                 switch (data.subType) {
                   case ScheduleTaskEventStatus.idle:
-                    status = _SnackStatus.pause;
+                    status = _SnackStatus.idle;
                     title = const Text('媒体库刮削开始');
                   case ScheduleTaskEventStatus.update:
                     status = _SnackStatus.loading;
@@ -73,7 +73,7 @@ class EventSnackBar extends StatelessWidget {
                 final count = data.data as int;
                 switch (data.subType) {
                   case ScheduleTaskEventStatus.idle:
-                    status = _SnackStatus.pause;
+                    status = _SnackStatus.idle;
                     title = const Text('获取主题色开始');
                   case ScheduleTaskEventStatus.update:
                     status = _SnackStatus.loading;
@@ -102,7 +102,7 @@ class EventSnackBar extends StatelessWidget {
               switch (status) {
                 _SnackStatus.done => const Icon(Icons.check_circle, color: Colors.lightGreen),
                 _SnackStatus.error => Icon(Icons.error, color: Theme.of(context).colorScheme.error),
-                _SnackStatus.pause => const Icon(Icons.pause_rounded),
+                _SnackStatus.idle => const Icon(Icons.play_arrow_rounded),
                 _SnackStatus.loading => const SizedBox.square(
                   dimension: 16,
                   child: CircularProgressIndicator(strokeWidth: 3),

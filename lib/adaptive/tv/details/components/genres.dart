@@ -1,7 +1,7 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../components/components.dart ';
+import '../../../../components/gap.dart';
 import '../../../../models/models.dart';
 import '../../../../utils/utils.dart';
 
@@ -25,25 +25,27 @@ class GenresSection extends StatelessWidget {
             textStyle: WidgetStatePropertyAll(Theme.of(context).textTheme.labelSmall),
           ),
         ),
-        child: ListView.separated(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          scrollDirection: .horizontal,
-          itemCount: genres.length,
-          itemBuilder: (context, index) => TextButton(
-            onPressed: () => context.pushNamed(
-              .media,
-              arguments: MediaListData(
-                query: MediaSearchQuery(genres: [genres[index].id]),
-                type: switch (type) {
-                  MediaType.movie => .movie,
-                  MediaType.series => .series,
-                  _ => throw UnimplementedError(),
-                },
+        child: FocusScope(
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            scrollDirection: .horizontal,
+            itemCount: genres.length,
+            itemBuilder: (context, index) => TextButton(
+              onPressed: () => context.pushNamed(
+                .media,
+                arguments: MediaListData(
+                  query: MediaSearchQuery(genres: [genres[index].id]),
+                  type: switch (type) {
+                    MediaType.movie => .movie,
+                    MediaType.series => .series,
+                    _ => throw UnimplementedError(),
+                  },
+                ),
               ),
+              child: Text(genres[index].name),
             ),
-            child: Text(genres[index].name),
+            separatorBuilder: (context, index) => Gap.hSM,
           ),
-          separatorBuilder: (context, index) => Gap.hSM,
         ),
       ),
     );

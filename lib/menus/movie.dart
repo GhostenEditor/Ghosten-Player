@@ -4,8 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../utils/tmdb_uri.dart';
-import '../adaptive/adaptive.dart';
 import '../cards/cards.dart';
+import '../components/components.dart';
 import '../extensions/extensions.dart';
 import '../providers/function.dart';
 import 'abstract.dart';

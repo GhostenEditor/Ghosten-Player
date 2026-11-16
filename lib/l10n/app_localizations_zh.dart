@@ -25,7 +25,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountUseProxy => '使用代理';
 
   @override
-  String get actAs => '饰演';
+  String actAs(Object role) {
+    return '饰演 $role';
+  }
 
   @override
   String get autoCheckForUpdates => '自动检查更新';
@@ -70,6 +72,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get buttonDelete => '删除';
 
   @override
+  String get buttonDisable => '禁用';
+
+  @override
   String get buttonDownload => '下载';
 
   @override
@@ -77,6 +82,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get buttonEditMetadata => '编辑元数据';
+
+  @override
+  String get buttonEnable => '启用';
 
   @override
   String get buttonExpectFavorite => '未喜欢';
@@ -913,6 +921,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsItemTheme => '主题';
 
   @override
+  String get settingsItemThemeColor => '主题色';
+
+  @override
   String get settingsItemTmdbEnabled => 'TMDB 启用';
 
   @override
@@ -996,13 +1007,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get tipsForCopiedSuccessfully => '复制成功';
+  String get tipCopiedSuccessfully => '复制成功';
 
   @override
-  String get tipsForDownload => '后台下载中...';
+  String get tipDownloading => '后台下载中...';
 
   @override
-  String get tipsStayTuned => '敬请期待！';
+  String get tipNoCastDevice => '未搜索到投屏设备';
+
+  @override
+  String get tipStayTuned => '敬请期待！';
+
+  @override
+  String get tipVersionDeprecated => '当前版本过低，请更新至最新版';
 
   @override
   String get titleCasts => '演员';
@@ -1093,9 +1110,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updating => '正在更新';
-
-  @override
-  String get versionDeprecatedTip => '当前版本过低，请更新至最新版';
 
   @override
   String get videoAspectRatio => '画面比例';

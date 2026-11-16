@@ -1,11 +1,13 @@
 import 'package:animations/animations.dart';
 import 'package:api/api.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide ListTile;
 import 'package:provider/provider.dart';
 
 import '../l10n/app_localizations.dart';
 import '../providers/function.dart';
 import 'gap.dart';
+import 'list_tile.dart';
+import 'setting_page_theme.dart';
 
 class ServerSwitcher extends StatelessWidget {
   const ServerSwitcher({super.key});
@@ -40,6 +42,7 @@ class _ServerSwitcherDialog extends StatelessWidget {
     return AlertDialog(
       title: Text(AppLocalizations.of(context)!.settingsItemServer),
       constraints: const BoxConstraints(minWidth: 400, maxWidth: 400),
+      contentPadding: SettingPageTheme.of(context).contentPadding,
       content: FutureBuilder(
         future: Api.serverQueryAll(),
         builder: (context, snapshot) => snapshot.hasData
@@ -53,7 +56,6 @@ class _ServerSwitcherDialog extends StatelessWidget {
                     leading: IgnorePointer(
                       child: RadioGroup(groupValue: item.active, onChanged: (_) {}, child: const Radio(value: true)),
                     ),
-                    selected: item.active,
                     onTap: () async {
                       await Api.serverActiveById(item.id);
                       if (context.mounted) {

@@ -1,9 +1,9 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
-import '../components/components.dart ';
+import '../components/components.dart';
 import '../menus/movie.dart';
+import '../models/models.dart';
 import '../utils/utils.dart';
 import 'media_card.dart';
 
@@ -55,7 +55,10 @@ class MovieCard extends MediaCard<Movie> {
         ),
         subtitle: Text(item.releaseDate?.format() ?? ''),
         onLongPress: () => context.showContextMenu(MovieMenu(item).buildSettingItems(context)),
-        onTap: () => context.pushNamed(.detailMovie, arguments: {'id': item.id, 'data': item}),
+        onTap: () => context.pushNamed(
+          .detailMovie,
+          arguments: DetailData(id: item.id, data: item),
+        ),
       ),
     );
   }

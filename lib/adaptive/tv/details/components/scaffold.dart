@@ -7,7 +7,6 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../menus/abstract.dart';
 import '../../../../routers.dart';
 import '../../../../utils/utils.dart';
-import '../../components/setting_page.dart';
 
 class DetailScaffold<T extends MediaBase> extends StatefulWidget {
   const DetailScaffold({

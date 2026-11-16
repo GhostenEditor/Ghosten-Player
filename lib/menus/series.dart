@@ -5,8 +5,8 @@ import 'package:provider/provider.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../utils/tmdb_uri.dart';
-import '../adaptive/adaptive.dart';
 import '../cards/cards.dart';
+import '../components/components.dart';
 import '../extensions/extensions.dart';
 import '../providers/function.dart';
 import '../utils/utils.dart';
@@ -37,17 +37,18 @@ class SeriesMenu extends Menu {
           title: Text(AppLocalizations.of(context)!.buttonSyncLibrary),
           leading: const Icon(Icons.video_library_outlined),
           onTap: () async {
-            final AsyncSnapshot<void>? res = await showNotification(context, Api.tvSeriesSyncById(item.id));
+            final AsyncSnapshot<void>? res = await showNotification(
+              context,
+              Api.tvSeriesSyncById(item.id, switch (Localizations.localeOf(context).toLanguageTag()) {
+                'zh' => SupportedLanguages.zhCn,
+                'en' => SupportedLanguages.enUs,
+                _ => SupportedLanguages.auto,
+              }),
+            );
             if (res?.error is DioException) {
-              if ((res!.error! as DioException).response?.statusCode == 404) {
-                if (!context.mounted) {
-                  return;
-                }
+              if ((res!.error! as DioException).response?.statusCode == 404 && context.mounted) {
                 Navigator.pop(context);
               }
-            } else if (context.mounted) {
-              // setState(() {});
-              // await _updatePlaylist(context);
             }
           },
         ),

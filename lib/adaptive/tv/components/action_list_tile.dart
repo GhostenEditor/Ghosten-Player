@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart' hide ListTile;
 import 'package:flutter_slidable/flutter_slidable.dart';
 
+import '../../../components/components.dart';
 import '../../../menus/abstract.dart';
-import 'list_tile.dart';
-
-enum ActionSide { start, end }
 
 class ActionListTile extends StatefulWidget {
   const ActionListTile({
@@ -38,10 +36,11 @@ class _ActionListTileState extends State<ActionListTile> with SingleTickerProvid
   final _actionsFocusNode = FocusNode();
   final _focusNode = FocusNode();
   late final _controller = SlidableController(this);
-  bool _focused = false;
+  final ValueNotifier<bool> _focused = ValueNotifier(false);
 
   @override
   void dispose() {
+    _focused.dispose();
     _controller.dispose();
     _focusNode.dispose();
     _actionsFocusNode.dispose();
@@ -57,9 +56,7 @@ class _ActionListTileState extends State<ActionListTile> with SingleTickerProvid
         if (!f) {
           _controller.close(duration: const Duration(milliseconds: 400));
         }
-        if (_focused != f) {
-          setState(() => _focused = f);
-        }
+        _focused.value = f;
       },
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -114,7 +111,7 @@ class _ActionListTileState extends State<ActionListTile> with SingleTickerProvid
                     subtitle: widget.subtitle,
                     leading: widget.leading,
                     trailing: widget.trailing,
-                    selected: widget.selected || _focused,
+                    selected: widget.selected,
                     onTap:
                         widget.onTap ??
                         () {
@@ -132,7 +129,12 @@ class _ActionListTileState extends State<ActionListTile> with SingleTickerProvid
                         },
                     focusNode: _focusNode,
                   ),
-                  if (_focused && actions.isNotEmpty) const Icon(Icons.more_vert_rounded, color: Colors.grey, size: 18),
+                  if (actions.isNotEmpty)
+                    ValueListenableBuilder(
+                      valueListenable: _focused,
+                      builder: (context, value, child) => value ? child! : const SizedBox(),
+                      child: const Icon(Icons.more_vert_rounded, color: Colors.grey, size: 18),
+                    ),
                 ],
               ),
             ),

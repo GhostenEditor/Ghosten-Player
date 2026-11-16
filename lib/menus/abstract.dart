@@ -2,7 +2,7 @@ import 'package:api/api.dart';
 import 'package:flutter/material.dart' hide ListTile;
 
 import '../../l10n/app_localizations.dart';
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 import '../models/models.dart';
 import '../utils/utils.dart';
 import '../viewers/cast_adaptor.dart';

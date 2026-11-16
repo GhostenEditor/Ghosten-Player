@@ -29,16 +29,20 @@ class EditPage extends StatelessWidget {
           title: title,
           titleTextStyle: Theme.of(context).textTheme.titleMedium,
           centerTitle: true,
-          leading: Align(
-            alignment: .centerLeft,
-            child: TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: Text(AppLocalizations.of(context)!.buttonCancel),
+          leading: Padding(
+            padding: const EdgeInsets.only(left: 4),
+            child: Align(
+              alignment: .centerLeft,
+              child: TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: Text(AppLocalizations.of(context)!.buttonCancel),
+              ),
             ),
           ),
           leadingWidth: 100,
           backgroundColor: Colors.transparent,
           bottom: bottom,
+          actionsPadding: const EdgeInsets.only(right: 4),
           actions: [
             if (onResetButtonPressed != null)
               TextButton(onPressed: onResetButtonPressed, child: Text(AppLocalizations.of(context)!.buttonReset)),

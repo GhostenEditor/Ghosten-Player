@@ -3,10 +3,12 @@ import 'dart:math';
 import 'package:flutter/material.dart' hide Scrollbar;
 import 'package:video_player/player.dart';
 
-import '../adaptive/adaptive.dart';
+import '../extensions/extensions.dart';
+import 'image_card.dart';
 import 'playing_icon.dart';
+import 'scrollbar.dart';
 
-class PlayerPlaylist<T> extends StatefulWidget {
+class PlayerPlaylist extends StatefulWidget {
   const PlayerPlaylist({super.key, required this.onTap, this.activeIndex, required this.playlist});
 
   final ValueChanged<int> onTap;
@@ -14,10 +16,10 @@ class PlayerPlaylist<T> extends StatefulWidget {
   final List<PlaylistItem> playlist;
 
   @override
-  State<PlayerPlaylist<T>> createState() => _PlayerPlaylistState<T>();
+  State<PlayerPlaylist> createState() => _PlayerPlaylistState();
 }
 
-class _PlayerPlaylistState<T> extends State<PlayerPlaylist<T>> {
+class _PlayerPlaylistState extends State<PlayerPlaylist> {
   late final _controller = ScrollController(
     initialScrollOffset: min(
       (widget.activeIndex ?? 0) * 216,
@@ -26,7 +28,7 @@ class _PlayerPlaylistState<T> extends State<PlayerPlaylist<T>> {
   );
 
   @override
-  void didUpdateWidget(covariant PlayerPlaylist<T> oldWidget) {
+  void didUpdateWidget(covariant PlayerPlaylist oldWidget) {
     final int? index = widget.activeIndex;
     if (index != oldWidget.activeIndex && index != null && index >= 0 && index < widget.playlist.length) {
       final double offset = min(_controller.position.maxScrollExtent, index * (200.0 + 12));
@@ -43,12 +45,13 @@ class _PlayerPlaylistState<T> extends State<PlayerPlaylist<T>> {
 
   @override
   Widget build(BuildContext context) {
+    final AppTheme theme = Theme.of(context).extension<AppTheme>()!;
     return Scrollbar(
       controller: _controller,
       child: ListView.builder(
         controller: _controller,
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 48),
+        padding: theme.horizontalListTheme.padding,
         itemCount: widget.playlist.length,
         itemExtent: 216,
         itemBuilder: (context, index) {

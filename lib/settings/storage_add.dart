@@ -7,7 +7,6 @@ import '../../components/components.dart';
 import '../../constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../validators/validators.dart';
-import '../adaptive/adaptive.dart';
 
 class SettingsStorageAddPage extends StatefulWidget {
   const SettingsStorageAddPage({super.key});
@@ -123,7 +122,6 @@ class _SettingsStorageAddPageState extends State<SettingsStorageAddPage> {
         ),
       ),
       child: FormGroup(
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
         controller: switch (_driverType) {
           DriverType.webdav => _webdav,
           DriverType.alipan => _alipan,

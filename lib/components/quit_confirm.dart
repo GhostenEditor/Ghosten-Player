@@ -27,7 +27,6 @@ class _QuitConfirmState extends State<QuitConfirm> {
                 return;
               }
               if (Navigator.of(context).canPop()) {
-                // Navigator.of(context).pop();
                 return;
               }
               if (confirmed) {

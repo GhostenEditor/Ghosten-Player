@@ -1,7 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 
 import '../constants.dart';
 import '../platform_api.dart';
@@ -20,12 +19,9 @@ Future<UpdateData?> checkUpdate(bool prerelease) async {
       .where((el) => prerelease || !el.prerelease);
 
   final UpdateResp latest = data.first;
-  final String suffix = switch (appFlavor) {
-    'tv' => '-tv',
-    _ => '',
-  };
+  const suffix = kIsTV ? '-tv' : '';
   final String? arch = await PlatformApi.arch();
-  final UpdateRespAsset? item = latest.assets.firstWhereOrNull((item) => item.name == 'app-$arch$suffix-release.apk');
+  final UpdateRespAsset? item = latest.assets.firstWhereOrNull((item) => item.name.endsWith('-$arch$suffix.apk'));
   if (item?.url != null && currentVersion < latest.version) {
     return UpdateData(
       name: item!.name,

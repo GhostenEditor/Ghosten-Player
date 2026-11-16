@@ -5,15 +5,17 @@ import 'dart:ui' as ui;
 import 'package:animations/animations.dart';
 import 'package:api/api.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide ListTile, RadioListTile, Scrollbar;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:rxdart/rxdart.dart';
 import 'package:vector_math/vector_math_64.dart' hide Colors;
 import 'package:video_player/player.dart';
 
-import '../components/components.dart ';
+import '../components/components.dart';
+import '../l10n/app_localizations.dart';
 import '../models/models.dart';
+import '../utils/cache_manager.dart';
 import '../utils/uri.dart';
 import 'cast_adaptor.dart';
 
@@ -561,9 +563,7 @@ class _PlayerVolumeState extends State<PlayerVolume> {
 }
 
 class PlayerCastSearcher extends StatelessWidget {
-  const PlayerCastSearcher({super.key, this.noResultText});
-
-  final String? noResultText;
+  const PlayerCastSearcher({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -584,7 +584,9 @@ class PlayerCastSearcher extends StatelessWidget {
                     if (snapshot.connectionState == ConnectionState.done && (snapshot.data?.isEmpty ?? true))
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: ListTile(title: Text(noResultText ?? '未搜索到投屏设备', textAlign: TextAlign.center)),
+                        child: ListTile(
+                          title: Text(AppLocalizations.of(context)!.tipNoCastDevice, textAlign: TextAlign.center),
+                        ),
                       ),
                     if (snapshot.hasData)
                       ...snapshot.requireData.map(
@@ -669,7 +671,7 @@ class _BlurredBackgroundState extends State<_BlurredBackground> with SingleTicke
     if (widget.background == null) {
       return null;
     }
-    final provider = CachedNetworkImageProvider(widget.background!);
+    final provider = CachedNetworkImageProvider(widget.background!, cacheManager: dioCacheManager);
     await precacheImage(provider, context);
     final ui.Image data = await widgetToUiImage(
       ImageFiltered(
@@ -679,6 +681,7 @@ class _BlurredBackgroundState extends State<_BlurredBackground> with SingleTicke
           color: Colors.black38,
           colorBlendMode: .darken,
           filterQuality: .high,
+          cacheManager: dioCacheManager,
         ),
       ),
     );

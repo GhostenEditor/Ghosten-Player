@@ -140,9 +140,10 @@ class _CastListTile extends StatelessWidget {
         spacing: 2,
         children: [
           if (item.role != null)
-            Text('${AppLocalizations.of(context)!.actAs} ${item.role}', style: Theme.of(context).textTheme.bodySmall),
+            Text(AppLocalizations.of(context)!.actAs(item.role!), style: Theme.of(context).textTheme.bodySmall),
           Text(AppLocalizations.of(context)!.gender(item.gender.toString())),
-          if (item.episodeCount != null && item.episodeCount! > 0) Text('${item.episodeCount}集'),
+          if (item.episodeCount != null && item.episodeCount! > 0)
+            Text(AppLocalizations.of(context)!.episodeCount(item.episodeCount!)),
           if (item.scraper.type == ScraperType.tmdb) const _IMDBTag() else const _NfoTag(),
         ],
       ),
@@ -173,7 +174,8 @@ class _CrewListTile extends StatelessWidget {
           if (item.department != null) Text(item.department!, style: Theme.of(context).textTheme.bodySmall),
           if (item.job != null) Text(item.job!, style: Theme.of(context).textTheme.bodySmall),
           Text(AppLocalizations.of(context)!.gender(item.gender.toString())),
-          if (item.episodeCount != null && item.episodeCount! > 0) Text('${item.episodeCount}集'),
+          if (item.episodeCount != null && item.episodeCount! > 0)
+            Text(AppLocalizations.of(context)!.episodeCount(item.episodeCount!)),
           if (item.scraper.type == ScraperType.tmdb) const _IMDBTag() else const _NfoTag(),
         ],
       ),

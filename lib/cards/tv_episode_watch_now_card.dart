@@ -1,7 +1,7 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../menus/episode.dart';
 import '../utils/utils.dart';

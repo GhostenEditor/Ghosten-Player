@@ -8,7 +8,6 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
 import '../../validators/validators.dart';
-import '../adaptive/adaptive.dart';
 import '../menus/dns.dart';
 import '../view_models/view_models.dart';
 
@@ -24,10 +23,10 @@ class SystemSettingsDNSState extends State<SystemSettingsDNS> {
   Widget build(BuildContext context) {
     return SettingPage(
       title: Text(AppLocalizations.of(context)!.settingsItemDNS),
-      actions: [IconButton(onPressed: () => context.pushNamed(.settingsDnsEdit), icon: const Icon(Icons.add))],
       child: ListViewModelConsumer<DNDListViewModel, DNSOverride>(
-        builder: (context, items, _) => ListView.builder(
+        builder: (context, items, _) => AddListView(
           padding: SettingPageTheme.of(context).contentPadding,
+          onAddPressed: () => context.pushNamed(.settingsDnsEdit),
           itemCount: items.length,
           itemBuilder: (context, index) {
             final DNSOverride item = items[index];

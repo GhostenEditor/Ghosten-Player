@@ -6,7 +6,6 @@ import '../../cards/cards.dart';
 import '../../components/components.dart';
 import '../../extensions/extensions.dart';
 import '../../l10n/app_localizations.dart';
-import '../adaptive/adaptive.dart';
 import '../models/models.dart';
 import '../utils/utils.dart';
 import '../view_models/view_models.dart';
@@ -85,7 +84,10 @@ class _SearchPageState extends State<SearchPage> {
                         return EpisodeWatchNowCard(
                           item: item,
                           size: size,
-                          onTap: () => context.pushNamed(.detailEpisode, arguments: {'id': item.id, 'data': item}),
+                          onTap: () => context.pushNamed(
+                            .detailEpisode,
+                            arguments: DetailData(id: item.id, data: item),
+                          ),
                         );
                       },
                       onTap: data.episodes.data.length == data.episodes.limit

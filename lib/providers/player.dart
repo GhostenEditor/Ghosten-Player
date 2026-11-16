@@ -9,12 +9,14 @@ class PlayerConfig extends ChangeNotifier {
     : autoPip = prefs.getBool('playerConfig.autoPip') ?? false,
       playerType = PlayerType.fromString(prefs.getString('playerConfig.playerType')),
       themeMode = FromString.fromString(prefs.getString('playerConfig.themeMode')),
-      mpvVersion = prefs.getString('playerConfig.mpvVersion'),
       autoForceLandscape = prefs.getBool('playerConfig.autoForceLandscape') ?? false,
-      extensionRendererMode = prefs.getInt('playerConfig.extensionRendererMode') ?? 1,
       fastForwardSpeed = prefs.getInt('playerConfig.fastForwardSpeed') ?? 30,
-      enableDecoderFallback = prefs.getBool('playerConfig.enableDecoderFallback') ?? false,
       showThumbnails = prefs.getBool('playerConfig.showThumbnails') ?? false,
+      extensionRendererMode = prefs.getInt('playerConfig.media3.extensionRendererMode') ?? 1,
+      enableDecoderFallback = prefs.getBool('playerConfig.media3.enableDecoderFallback') ?? false,
+      useLibAss = prefs.getBool('playerConfig.media3.useLibAss') ?? true,
+      mpvVersion = prefs.getString('playerConfig.mpv.version'),
+      hwdec = prefs.getBool('playerConfig.mpv.hwdec') ?? true,
       subtitleSettings =
           prefs.getString('playerConfig.subtitleSettings')?.split(',').map(int.parse).toList() ??
           [0xFFFFFFFF, 0xFF000000, 0, 0, 0xFFFFFFFF],
@@ -25,6 +27,7 @@ class PlayerConfig extends ChangeNotifier {
   int extensionRendererMode;
   int fastForwardSpeed;
   bool enableDecoderFallback;
+  bool useLibAss;
   bool showThumbnails;
   List<int> subtitleSettings;
   bool showLiteProgressbar;
@@ -35,23 +38,21 @@ class PlayerConfig extends ChangeNotifier {
   ThemeMode themeMode;
   String? preferredSubtitleLanguage;
   String? preferredAudioLanguage;
+  bool hwdec;
 
-  void setExtensionRendererMode(int mode) {
-    extensionRendererMode = mode;
-    notifyListeners();
-    prefs.setInt('playerConfig.extensionRendererMode', mode);
-  }
+  Map<String, dynamic> get playerConfiguration => switch (playerType) {
+    PlayerType.media3 => {
+      'extensionRendererMode': extensionRendererMode,
+      'enableDecoderFallback': enableDecoderFallback,
+      'useLibAss': useLibAss,
+    },
+    PlayerType.mpv => {'version': mpvVersion, 'hwdec': hwdec},
+  };
 
   void setFastForwardSpeed(int speed) {
     fastForwardSpeed = speed;
     notifyListeners();
     prefs.setInt('playerConfig.fastForwardSpeed', speed);
-  }
-
-  void setEnableDecoderFallback(bool enabled) {
-    enableDecoderFallback = enabled;
-    notifyListeners();
-    prefs.setBool('playerConfig.enableDecoderFallback', enabled);
   }
 
   void setShowThumbnails(bool show) {
@@ -76,16 +77,6 @@ class PlayerConfig extends ChangeNotifier {
     this.playerType = playerType;
     notifyListeners();
     prefs.setString('playerConfig.playerType', playerType.name);
-  }
-
-  void setMpvVersion(String? mpvVersion) {
-    this.mpvVersion = mpvVersion;
-    notifyListeners();
-    if (mpvVersion != null) {
-      prefs.setString('playerConfig.mpvVersion', mpvVersion);
-    } else {
-      prefs.remove('playerConfig.mpvVersion');
-    }
   }
 
   void setAutoForceLandscape(bool a) {
@@ -124,5 +115,39 @@ class PlayerConfig extends ChangeNotifier {
     } else {
       prefs.remove('playerConfig.preferredAudioLanguage');
     }
+  }
+
+  void setExtensionRendererMode(int mode) {
+    extensionRendererMode = mode;
+    notifyListeners();
+    prefs.setInt('playerConfig.media3.extensionRendererMode', mode);
+  }
+
+  void setEnableDecoderFallback(bool enabled) {
+    enableDecoderFallback = enabled;
+    notifyListeners();
+    prefs.setBool('playerConfig.media3.enableDecoderFallback', enabled);
+  }
+
+  void setUseLibAss(bool enabled) {
+    useLibAss = enabled;
+    notifyListeners();
+    prefs.setBool('playerConfig.media3.useLibAss', enabled);
+  }
+
+  void setMpvVersion(String? mpvVersion) {
+    this.mpvVersion = mpvVersion;
+    notifyListeners();
+    if (mpvVersion != null) {
+      prefs.setString('playerConfig.mpv.version', mpvVersion);
+    } else {
+      prefs.remove('playerConfig.mpv.version');
+    }
+  }
+
+  void setHwdec(bool enabled) {
+    hwdec = enabled;
+    notifyListeners();
+    prefs.setBool('playerConfig.mpv.hwdec', enabled);
   }
 }

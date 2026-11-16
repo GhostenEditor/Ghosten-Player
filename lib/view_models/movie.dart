@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
-import '../adaptive/adaptive.dart';
+import '../details/movie.dart';
+import '../models/models.dart';
 import 'base.dart';
 
 class MovieViewModel extends ViewModelBase<Movie> {
-  MovieViewModel(BuildContext context, {this.id, Movie? data})
-    : snapshot = data != null ? AsyncSnapshot.withData(.waiting, data) : const AsyncSnapshot.waiting() {
+  MovieViewModel(BuildContext context, DetailData<Movie> data)
+    : id = data.id,
+      snapshot = data.data != null ? AsyncSnapshot.withData(.waiting, data.data!) : const AsyncSnapshot.waiting() {
     _subscription = MergeStream([
       EventDispatcher.where(type: .movie, subType: .update, id: id).doOnData((_) => load()),
       EventDispatcher.where(type: .movie, subType: .delete, id: id).doOnData((_) => Navigator.of(context).pop()),

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import '../../components/number_picker.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 
 const colon = ':';
 

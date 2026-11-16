@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../previews/previews.dart';
 import 'number_picker_theme.dart';
 
 class NumberPicker extends StatefulWidget {
@@ -125,4 +126,9 @@ class _NumberPickerState extends State<NumberPicker> {
       widget.onChanged(value);
     }
   }
+}
+
+@AppPreview(group: 'Number Picker', size: Size.square(400))
+Widget numberPickerPreview() {
+  return NumberPicker(onChanged: (value) {}, value: 5, minValue: 0, maxValue: 59);
 }

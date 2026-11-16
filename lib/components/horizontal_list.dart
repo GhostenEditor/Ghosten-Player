@@ -1,11 +1,11 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
+import 'package:flutter/material.dart' hide Scrollbar;
 
 import 'headered_content.dart';
 import 'horizontal_list_theme.dart';
 import 'media_card_theme.dart';
+import 'scrollbar.dart';
 
 class HorizontalList extends StatelessWidget {
   const HorizontalList({
@@ -72,7 +72,7 @@ class HorizontalList extends StatelessWidget {
   }
 }
 
-class SliverHorizontalList extends StatelessWidget {
+class SliverHorizontalList extends StatefulWidget {
   const SliverHorizontalList({
     super.key,
     required this.itemBuilder,
@@ -91,27 +91,42 @@ class SliverHorizontalList extends StatelessWidget {
   final bool allowHalf;
 
   @override
+  State<SliverHorizontalList> createState() => _SliverHorizontalListState();
+}
+
+class _SliverHorizontalListState extends State<SliverHorizontalList> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    if (itemCount == 0) {
+    if (widget.itemCount == 0) {
       return const SliverToBoxAdapter();
     }
     final HorizontalListThemeData themeData = HorizontalListTheme.of(context);
-    final double heightExtent = cardStyle?.heightExtent ?? 0;
+    final double heightExtent = widget.cardStyle?.heightExtent ?? 0;
     final EdgeInsets padding = themeData.padding ?? .zero;
     final EdgeInsets headerPadding = themeData.headerPadding ?? .zero;
     final double itemSpacing = themeData.itemSpacing ?? 0;
-    final double itemMinWidth = cardStyle?.minWidth ?? 100;
-    final double aspectRatio = cardStyle?.aspectRatio ?? 1;
+    final double itemMinWidth = widget.cardStyle?.minWidth ?? 100;
+    final double aspectRatio = widget.cardStyle?.aspectRatio ?? 1;
     return SliverHeaderedContent(
-      header: header,
+      header: widget.header,
       headerPadding: headerPadding,
-      onTap: onTap,
+      onTap: widget.onTap,
       sliver: SliverToBoxAdapter(
         child: LayoutBuilder(
           builder: (context, constraints) {
             final double width = constraints.maxWidth - (themeData.padding?.horizontal ?? 0);
             double crossAxisCount = (width + itemSpacing) / (itemMinWidth + itemSpacing);
-            crossAxisCount = allowHalf ? (crossAxisCount * 2).floorToDouble() / 2 : crossAxisCount.floorToDouble();
+            crossAxisCount = widget.allowHalf
+                ? (crossAxisCount * 2).floorToDouble() / 2
+                : crossAxisCount.floorToDouble();
             crossAxisCount = max(crossAxisCount, 1);
             final double fixedWidth = (width + itemSpacing) / crossAxisCount - itemSpacing;
             final double fixedHeight = fixedWidth / aspectRatio;
@@ -122,13 +137,16 @@ class SliverHorizontalList extends StatelessWidget {
                 context: context,
                 removeBottom: true,
                 child: Scrollbar(
+                  controller: _controller,
                   child: FocusScope(
                     child: ListView.builder(
+                      controller: _controller,
                       padding: padding,
                       scrollDirection: Axis.horizontal,
-                      itemBuilder: (context, index) =>
-                          index.isEven ? itemBuilder(context, index ~/ 2, fixedSize) : SizedBox(width: itemSpacing),
-                      itemCount: max(0, itemCount * 2 - 1),
+                      itemBuilder: (context, index) => index.isEven
+                          ? widget.itemBuilder(context, index ~/ 2, fixedSize)
+                          : SizedBox(width: itemSpacing),
+                      itemCount: max(0, widget.itemCount * 2 - 1),
                       itemExtentBuilder: (index, _) => index.isOdd ? itemSpacing : fixedSize.width,
                     ),
                   ),

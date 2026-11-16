@@ -14,8 +14,6 @@ import '../../../l10n/app_localizations.dart';
 import '../../../models/models.dart';
 import '../../../providers/player.dart';
 import '../../../providers/shortcut_tv.dart';
-import '../components/radio_list_tile.dart';
-import '../components/setting_page.dart';
 import '../theme.dart';
 
 class LivePlayerPage extends StatefulWidget {
@@ -138,18 +136,16 @@ class _LivePlayerPageState extends State<LivePlayerPage> {
         ),
         body: PlayerPlatformView(
           playerType: playerConfig.playerType,
-          mpvVersion: playerConfig.mpvVersion,
           initialized: () async {
             _controller.setPlaylist(widget.data.playlist.cast());
             await _controller.next(widget.data.activeIndex);
             await _controller.play();
           },
           initializeFailed: (e) => _controller.fatalError.value = e.message,
-          extensionRendererMode: playerConfig.extensionRendererMode,
-          enableDecoderFallback: playerConfig.enableDecoderFallback,
           subtitleStyle: playerConfig.subtitleSettings,
           preferredSubtitleLanguage: playerConfig.preferredSubtitleLanguage ?? languageCode,
           preferredAudioLanguage: playerConfig.preferredAudioLanguage ?? languageCode,
+          configuration: playerConfig.playerConfiguration,
           controls: Stack(
             children: [
               PopScope(

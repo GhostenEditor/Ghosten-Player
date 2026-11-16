@@ -1,6 +1,7 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
+import '../constants.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/utils.dart';
 
@@ -13,18 +14,17 @@ class EpisodeSubtitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations localizations = AppLocalizations.of(context)!;
     return Text.rich(
       overflow: .ellipsis,
       style: style,
       TextSpan(
         children: [
-          // TextSpan(text: item.seriesTitle),
-          // const TextSpan(text: '  ·  '),
-          TextSpan(text: AppLocalizations.of(context)!.seasonNumber(item.season)),
-          const TextSpan(text: ' · '),
-          TextSpan(text: AppLocalizations.of(context)!.episodeNumber(item.episode)),
+          TextSpan(text: localizations.seasonNumber(item.season)),
+          const TextSpan(text: dotSeparator),
+          TextSpan(text: localizations.episodeNumber(item.episode)),
           if (item.airDate != null) ...[
-            const TextSpan(text: '  ·  '),
+            const TextSpan(text: dotSeparator),
             WidgetSpan(
               alignment: .middle,
               child: Padding(
@@ -32,10 +32,10 @@ class EpisodeSubtitle extends StatelessWidget {
                 child: Icon(Icons.calendar_month_rounded, size: iconSize, color: style?.color),
               ),
             ),
-            TextSpan(text: item.airDate?.format() ?? AppLocalizations.of(context)!.tagUnknown),
+            TextSpan(text: item.airDate?.format() ?? localizations.tagUnknown),
           ],
           if (item.duration != null) ...[
-            const TextSpan(text: '  ·  '),
+            const TextSpan(text: dotSeparator),
             WidgetSpan(
               alignment: .middle,
               child: Icon(Icons.access_time_rounded, size: iconSize, color: style?.color),

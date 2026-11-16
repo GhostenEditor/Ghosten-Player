@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../components/components.dart ';
+import '../../../components/components.dart';
 import '../../../previews/previews.dart';
 
 class ImageCard extends StatelessWidget {
@@ -51,6 +51,19 @@ class ImageCard extends StatelessWidget {
             fit: fit ?? BoxFit.cover,
             padding: padding ?? EdgeInsets.zero,
             radius: const BorderRadius.all(Radius.circular(8)),
+            errorWidget: (context, _, _) => Ink(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                color: backgroundColor ?? Theme.of(context).colorScheme.surfaceContainer,
+                border: Border.all(color: Theme.of(context).colorScheme.surfaceContainerHigh),
+              ),
+              width: innerWidth,
+              height: innerHeight,
+              child: IconTheme(
+                data: IconThemeData(color: Theme.of(context).colorScheme.surfaceContainerHighest, size: 50),
+                child: placeholder ?? const Icon(Icons.broken_image_rounded),
+              ),
+            ),
             ink: true,
           )
         else
@@ -58,6 +71,7 @@ class ImageCard extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: const BorderRadius.all(Radius.circular(8)),
               color: backgroundColor ?? Theme.of(context).colorScheme.surfaceContainer,
+              border: Border.all(color: Theme.of(context).colorScheme.surfaceContainerHigh),
             ),
             width: innerWidth,
             height: innerHeight,
@@ -137,23 +151,22 @@ class ImageCardPlaceholder extends StatelessWidget {
     final double? innerWidth = size != null ? size!.width - 8 : null;
     final double? innerHeight = size != null ? size!.height - 8 : null;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      padding: const EdgeInsets.all(4),
       child: SizedBox(
-        width: size?.width,
+        width: innerWidth,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 4,
+          spacing: 8,
           children: [
             PlaceholderImage(width: innerWidth, height: innerHeight),
             const FractionallySizedBox(
               widthFactor: 0.9,
-              child: PlaceholderRRect(height: 13, borderRadius: BorderRadius.all(Radius.circular(4))),
+              child: PlaceholderRRect(height: 14, borderRadius: BorderRadius.all(Radius.circular(4))),
             ),
-            const SizedBox(height: 2),
             const FractionallySizedBox(
               widthFactor: 0.6,
-              child: PlaceholderRRect(height: 10, borderRadius: BorderRadius.all(Radius.circular(3))),
+              child: PlaceholderRRect(height: 12, borderRadius: BorderRadius.all(Radius.circular(3))),
             ),
           ],
         ),
@@ -174,13 +187,14 @@ Widget imageCardDefaultPreview() {
   );
 }
 
-@AppPreview(group: 'Image Card (Mobile)', name: 'Horizontal', size: Size.fromWidth(400))
+@AppPreview(group: 'Image Card (Mobile)', name: 'Horizontal', size: Size.fromWidth(500))
 Widget imageCardHorizontalPreview() {
   return ImageCard(
     src: 'https://picsum.photos/188/109',
     title: const Text('Title'),
     subtitle: const Text(
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam luctus, ipsum in vulputate fermentum, ipsum sapien aliquam metus, pulvinar mollis lorem erat sed nisl.',
+      maxLines: 4,
     ),
     width: 188,
     height: 109,

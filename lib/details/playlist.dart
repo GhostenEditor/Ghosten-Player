@@ -7,7 +7,6 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../models/models.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../extensions/extensions.dart';
 
 class PlaylistChannelsPage extends StatelessWidget {
@@ -120,8 +119,8 @@ class _ChannelsPageState extends State<ChannelsPage> {
                   flex: 2,
                   child: ListenableBuilder(
                     listenable: _groupName,
-                    builder: (context, _) {
-                      return ListView.builder(
+                    builder: (context, _) => FocusScope(
+                      child: ListView.builder(
                         padding: theme.channelsListViewPadding.add(MediaQuery.of(context).padding),
                         itemCount: _groupedPlaylist.keys.length,
                         itemBuilder: (context, index) {
@@ -136,8 +135,8 @@ class _ChannelsPageState extends State<ChannelsPage> {
                             },
                           );
                         },
-                      );
-                    },
+                      ),
+                    ),
                   ),
                 ),
                 const VerticalDivider(width: 1, indent: 0, endIndent: 0),
@@ -145,9 +144,9 @@ class _ChannelsPageState extends State<ChannelsPage> {
                   flex: 3,
                   child: ListenableBuilder(
                     listenable: Listenable.merge([_groupItems, _activeIndex]),
-                    builder: (context, _) {
-                      return _groupItems.value.isNotEmpty
-                          ? ListView.builder(
+                    builder: (context, _) => _groupItems.value.isNotEmpty
+                        ? FocusScope(
+                            child: ListView.builder(
                               padding: theme.channelsListViewPadding.add(MediaQuery.of(context).padding),
                               itemCount: _groupItems.value.length,
                               itemBuilder: (context, index) {
@@ -169,9 +168,9 @@ class _ChannelsPageState extends State<ChannelsPage> {
                                   },
                                 );
                               },
-                            )
-                          : const NoData();
-                    },
+                            ),
+                          )
+                        : const NoData(),
                   ),
                 ),
                 if (widget.showEpg) const VerticalDivider(width: 1, indent: 0, endIndent: 0),

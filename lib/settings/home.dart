@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide ListTile, TextFormField;
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -9,7 +10,8 @@ import 'package:webview_flutter/webview_flutter.dart';
 import '../../constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
+import '../platform_api.dart';
 import '../providers/function.dart';
 import '../validators/validators.dart';
 
@@ -131,9 +133,7 @@ class _CookiePage extends StatefulWidget {
 }
 
 class _CookiePageState extends State<_CookiePage> {
-  final _controller = WebViewController()
-    ..setJavaScriptMode(JavaScriptMode.unrestricted)
-    ..setUserAgent(ua);
+  late final WebViewController _controller;
 
   final _urlController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
@@ -141,8 +141,13 @@ class _CookiePageState extends State<_CookiePage> {
   @override
   void initState() {
     super.initState();
-    final cookieManager = WebviewCookieManager();
-    cookieManager.clearCookies();
+    if (!kIsWeb) {
+      _controller = WebViewController()
+        ..setJavaScriptMode(JavaScriptMode.unrestricted)
+        ..setUserAgent(ua);
+      final cookieManager = WebviewCookieManager();
+      cookieManager.clearCookies();
+    }
   }
 
   @override
@@ -170,7 +175,7 @@ class _CookiePageState extends State<_CookiePage> {
         ),
         actions: [IconButton(onPressed: _quarkCookie, icon: const Icon(Icons.cookie_outlined))],
       ),
-      body: WebViewWidget(controller: _controller),
+      body: kIsWeb ? null : WebViewWidget(controller: _controller),
     );
   }
 
@@ -180,12 +185,7 @@ class _CookiePageState extends State<_CookiePage> {
     final String cookies = gotCookies.map((c) => '${c.name}=${c.value}').join('; ');
     await Clipboard.setData(ClipboardData(text: cookies));
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(AppLocalizations.of(context)!.tipsForCopiedSuccessfully, textAlign: TextAlign.center),
-          duration: const Duration(seconds: 1),
-        ),
-      );
+      await PlatformApi.showToast(AppLocalizations.of(context)!.tipCopiedSuccessfully);
     }
   }
 }

@@ -3,8 +3,9 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import 'adaptive/adaptive.dart';
+import 'constants.dart';
 import 'details/playlist.dart';
+import 'dialogs/color_picker.dart';
 import 'dialogs/episode_metadata.dart';
 import 'dialogs/file_rename.dart';
 import 'dialogs/live_edit.dart';
@@ -15,6 +16,7 @@ import 'dialogs/series_metadata.dart';
 import 'dialogs/storage_picker.dart';
 import 'dialogs/subtitle.dart';
 import 'dialogs/timer_picker.dart';
+import 'home/home.dart';
 import 'medias/media_list.dart';
 import 'settings/about.dart';
 import 'settings/diagnostics.dart';
@@ -41,10 +43,12 @@ import 'settings/updater.dart';
 import 'utils/navigator.dart';
 import 'view_models/view_models.dart';
 import 'viewers/image_viewer.dart';
+import 'viewers/liver_player.dart';
 import 'viewers/player_cast.dart';
 import 'viewers/singleton_player.dart';
 
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey();
+final GlobalKey<NavigatorState> settingNavigatorKey = GlobalKey();
 final RouteObserver<ModalRoute<void>> routeObserver = RouteObserver<ModalRoute<void>>();
 
 Route<dynamic>? onGenerateRoute(RouteSettings settings) {
@@ -94,13 +98,11 @@ final Map<RouteName, Widget Function(BuildContext, dynamic)> _routesMap = {
   .liveEdit: (context, arguments) => const LiveEditPage(),
   .liveDetail: (context, arguments) => PlaylistChannelsPage(item: arguments),
   .settings: (context, arguments) => const SettingsHomePage(),
-  .detailSeries: (context, arguments) => SeriesViewModel(context, id: arguments['id'], data: arguments['data']).build(),
-  .detailSeries2: (context, arguments) =>
-      Series2ViewModel(context, id: arguments['id'], data: arguments['data']).build(),
-  .detailSeason: (context, arguments) => SeasonViewModel(context, id: arguments['id'], data: arguments['data']).build(),
-  .detailEpisode: (context, arguments) =>
-      EpisodeViewModel(context, id: arguments['id'], data: arguments['data']).build(),
-  .detailMovie: (context, arguments) => MovieViewModel(context, id: arguments['id'], data: arguments['data']).build(),
+  .detailSeries: (context, arguments) => SeriesViewModel(context, arguments).build(),
+  .detailSeries2: (context, arguments) => Series2ViewModel(context, arguments).build(),
+  .detailSeason: (context, arguments) => SeasonViewModel(context, arguments).build(),
+  .detailEpisode: (context, arguments) => EpisodeViewModel(context, arguments).build(),
+  .detailMovie: (context, arguments) => MovieViewModel(context, arguments).build(),
   .search: (context, arguments) => SearchViewModel().build(),
   .scrape: (context, arguments) => ScraperDialog(item: arguments),
   .media: (context, arguments) => MediaListPage(data: arguments),
@@ -112,6 +114,7 @@ final Map<RouteName, Widget Function(BuildContext, dynamic)> _routesMap = {
   .subtitleAdd: (context, arguments) => SubtitleDialog(fileId: arguments),
   .setSkipTime: (context, arguments) => TimerPickerDialog(data: arguments),
   .imageViewer: (context, arguments) => ImageViewer(url: arguments['url'], title: arguments['title']),
+  .colorPicker: (context, arguments) => ColorPickerDialog(color: arguments['color'], title: arguments['title']),
   .storagePicker: (context, arguments) => const StoragePickDialog(),
   .metadataSeries: (context, arguments) => SeriesMetadata(series: arguments),
   .metadataSeason: (context, arguments) => SeasonMetadata(season: arguments),
@@ -144,3 +147,55 @@ final Map<RouteName, Widget Function(BuildContext, dynamic)> _routesMap = {
   .settingsAbout: (context, arguments) => const SettingsAboutPage(),
   .settingsUpdater: (context, arguments) => const SettingsUpdater(),
 };
+
+RouteType getRouteType(RouteName routeName) => kIsTV
+    ? switch (routeName) {
+        .tv ||
+        .movie ||
+        .live ||
+        .setSkipTime ||
+        .settings ||
+        .settingsStorage ||
+        .settingsStoragePreference ||
+        .settingsLibraryTv ||
+        .settingsLibraryMovie ||
+        .settingsHistory ||
+        .settingsDownload ||
+        .settingsServer ||
+        .settingsDiagnostics ||
+        .settingsLog ||
+        .settingsOther ||
+        .settingsHelp ||
+        .settingsHelpDetail ||
+        .settingsPlayer ||
+        .settingsPlayerKernel ||
+        .settingsDns ||
+        .settingsDnsEdit ||
+        .settingsShortcut ||
+        .subtitle ||
+        .settingsAbout => .fadeIn,
+        .storagePicker => .modalBottomSheetWithHandle,
+        .player || .livePlayer => .player,
+        _ => .material,
+      }
+    : switch (routeName) {
+        .metadataSeries ||
+        .metadataSeason ||
+        .metadataEpisode ||
+        .metadataMovie ||
+        .fileRename ||
+        .setSkipTime ||
+        .subtitleAdd ||
+        .liveEdit ||
+        .settingsStorageAdd ||
+        .settingsStoragePreference ||
+        .settingsServerAdd ||
+        .settingsPlay ||
+        .settingsDnsEdit ||
+        .colorPicker => .modalBottomSheet,
+        .castSearcher || .storagePicker => .modalBottomSheetWithHandle,
+        .castPlayer => .modalBottomSheetFull,
+        .tv || .movie || .live || .settings => .noTransition,
+        .player || .livePlayer => .player,
+        _ => .material,
+      };

@@ -1,7 +1,7 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../models/models.dart';
 import '../utils/utils.dart';
@@ -29,7 +29,7 @@ class CrewCard extends MediaCard<MediaCrew> {
                 if (item.job != null) TextSpan(text: item.job),
                 if (item.episodeCount != null) const WidgetSpan(child: SizedBox(width: 4)),
                 if (item.episodeCount != null)
-                  TextSpan(text: '(${AppLocalizations.of(context)!.episodeCount(item.episodeCount!)})'),
+                  TextSpan(text: AppLocalizations.of(context)!.episodeCount(item.episodeCount!)),
               ],
             ),
           ),

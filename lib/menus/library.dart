@@ -2,7 +2,7 @@ import 'package:api/api.dart';
 import 'package:flutter/material.dart' hide ListTile;
 import 'package:provider/provider.dart';
 
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/function.dart';
 import '../utils/utils.dart';
@@ -16,11 +16,12 @@ class LibraryMenu extends Menu {
   @override
   List<Widget> build(BuildContext context) {
     final FunctionConfig function = context.read<FunctionConfig>();
+    final AppLocalizations localizations = AppLocalizations.of(context)!;
     return [
       if (function.settingsLibrarySync)
         ListTile(
           leading: const Icon(Icons.sync),
-          title: Text(AppLocalizations.of(context)!.buttonSyncLibrary),
+          title: Text(localizations.buttonSyncLibrary),
           enabled: !item.disabled,
           onTap: () => showNotification(
             context,
@@ -35,13 +36,13 @@ class LibraryMenu extends Menu {
         if (item.disabled)
           ListTile(
             leading: const Icon(Icons.check_circle_outline_rounded),
-            title: const Text('Enable'),
+            title: Text(localizations.buttonEnable),
             onTap: () => Api.libraryEnableById(item.id),
           )
         else
           ListTile(
             leading: const Icon(Icons.block_rounded),
-            title: const Text('Disable'),
+            title: Text(localizations.buttonDisable),
             onTap: () => Api.libraryDisableById(item.id),
           ),
       if (function.settingsLibraryDelete)

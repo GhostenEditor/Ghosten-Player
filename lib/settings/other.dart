@@ -7,7 +7,7 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers/user_config.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
+import '../constants.dart';
 import '../providers/function.dart';
 
 class SystemSettingsOther extends StatefulWidget {
@@ -76,45 +76,36 @@ class _SystemSettingsOtherState extends State<SystemSettingsOther> {
               )
               .toList(),
         ),
-        ListTile(
-          title: const Text('主题色'),
-          leading: const Icon(Icons.palette_outlined),
-          trailing: Container(
-            key: ValueKey(userConfig.themeColor),
-            width: 16,
-            height: 16,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(8)),
-              border: Border.all(color: Theme.of(context).colorScheme.onSurface, width: 2),
+        if (!kIsTV)
+          ListTile(
+            title: Text(AppLocalizations.of(context)!.settingsItemThemeColor),
+            leading: const Icon(Icons.palette_outlined),
+            trailing: Container(
+              key: ValueKey(userConfig.themeColor),
+              width: 16,
+              height: 16,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                border: Border.all(color: Theme.of(context).colorScheme.onSurface, width: 2),
+              ),
+              child: ClipRRect(
+                borderRadius: const BorderRadius.all(Radius.circular(8)),
+                child: CustomPaint(painter: IndicatorPainter(Color(userConfig.themeColor))),
+              ),
             ),
-            child: ClipRRect(
-              borderRadius: const BorderRadius.all(Radius.circular(8)),
-              child: CustomPaint(painter: IndicatorPainter(Color(userConfig.themeColor))),
-            ),
+            onTap: () async {
+              final Color? color = await context.pushNamed(
+                .colorPicker,
+                arguments: {
+                  'title': AppLocalizations.of(context)!.settingsItemThemeColor,
+                  'color': Color(userConfig.themeColor),
+                },
+              );
+              if (color != null) {
+                userConfig.setThemeColor(color.toARGB32());
+              }
+            },
           ),
-          onTap: () async {
-            final Color? color = await showModalBottomSheet<Color>(
-              context: context,
-              useSafeArea: true,
-              isScrollControlled: true,
-              builder: (context) {
-                var color = Color(userConfig.themeColor);
-                return EditPage(
-                  title: const Text('主题色'),
-                  onConfirmButtonPressed: () => Navigator.of(context).pop(color),
-                  child: ColorPicker(
-                    pickerColor: Color(userConfig.themeColor),
-                    paletteType: PaletteType.hsl,
-                    onColorChanged: (c) => color = c,
-                  ),
-                );
-              },
-            );
-            if (color != null) {
-              userConfig.setThemeColor(color.toARGB32());
-            }
-          },
-        ),
         const Divider(),
         if (function.menuScrape)
           FutureBuilder(

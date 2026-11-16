@@ -5,7 +5,6 @@ import 'package:provider/provider.dart';
 import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../view_models/view_models.dart';
 
 class SystemSettingsPlayerHistory extends StatefulWidget {

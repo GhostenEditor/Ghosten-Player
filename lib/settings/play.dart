@@ -4,7 +4,7 @@ import 'package:video_player/player.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 
 class SettingsPlayPage extends StatefulWidget {
   const SettingsPlayPage({super.key});

@@ -1,12 +1,12 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart' hide ListTile;
 
+import '../../../components/components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../menus/movie.dart';
 import '../../../subtitles/movie.dart';
 import '../../../utils/utils.dart';
 import '../../../view_models/view_models.dart';
-import '../components/list_tile.dart';
 import 'components/cast_crew.dart';
 import 'components/genres.dart';
 import 'components/overview.dart';

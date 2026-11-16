@@ -76,6 +76,10 @@ class PlatformApi {
     return _methodChannel.invokeMethod('initialized');
   }
 
+  static Future<void> showToast(String text) {
+    return _methodChannel.invokeMethod('showToast', text);
+  }
+
   static void progressNotification(String method, {required int id, String? title, String? content, double? progress}) {
     final Future<dynamic> _ = _notificationMethodChannel.invokeMethod(method, {
       'id': id,

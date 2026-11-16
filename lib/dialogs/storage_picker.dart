@@ -6,11 +6,23 @@ import 'package:provider/provider.dart';
 import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/navigator.dart';
-import '../adaptive/adaptive.dart';
 import '../providers/function.dart';
 
-class StoragePickDialog extends StatelessWidget {
+class StoragePickDialog extends StatefulWidget {
   const StoragePickDialog({super.key});
+
+  @override
+  State<StoragePickDialog> createState() => _StoragePickDialogState();
+}
+
+class _StoragePickDialogState extends State<StoragePickDialog> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +45,9 @@ class StoragePickDialog extends StatelessWidget {
             child: StatefulBuilder(
               builder: (context, setState) {
                 return Scrollbar(
+                  controller: _controller,
                   child: CustomScrollView(
+                    controller: _controller,
                     scrollDirection: Axis.horizontal,
                     slivers: [
                       SliverPadding(

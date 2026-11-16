@@ -1,3 +1,4 @@
+const kIsTV = bool.fromEnvironment('IS_TV_VERSION');
 const alphaVersion = bool.fromEnvironment('ALPHA_VERSION');
 const appVersion = String.fromEnvironment('BUILD_VERSION', defaultValue: 'Dev');
 const buildDate = String.fromEnvironment('BUILD_DATE', defaultValue: '2024-03-12');
@@ -15,4 +16,5 @@ const headerUserAgent = 'User-Agent';
 const assetsLogo = 'assets/images/logo.png';
 const assetsNoData = 'assets/images/no-data.png';
 const appName = 'Ghosten Player';
-const double kQrSize = 240;
+const kQrSize = 240.0;
+const dotSeparator = '  ·  ';

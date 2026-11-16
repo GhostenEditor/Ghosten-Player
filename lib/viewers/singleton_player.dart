@@ -5,8 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player/player.dart';
 
-import '../adaptive/adaptive.dart';
-import '../components/components.dart ';
+import '../components/components.dart';
 import '../models/models.dart';
 import '../providers/player.dart';
 import '../utils/utils.dart';
@@ -101,7 +100,6 @@ class _SingletonPlayerState extends State<SingletonPlayer> {
       widget.data.themeColor,
       builder: (context) => PlayerPlatformView(
         playerType: playerConfig.playerType,
-        mpvVersion: playerConfig.mpvVersion,
         autoPip: playerConfig.autoPip,
         initialized: () async {
           _controller.setPlaylist(playlist);
@@ -109,11 +107,10 @@ class _SingletonPlayerState extends State<SingletonPlayer> {
           await _controller.play();
         },
         initializeFailed: (e) => _controller.fatalError.value = e.message,
-        extensionRendererMode: playerConfig.extensionRendererMode,
-        enableDecoderFallback: playerConfig.enableDecoderFallback,
         subtitleStyle: playerConfig.subtitleSettings,
         preferredSubtitleLanguage: playerConfig.preferredSubtitleLanguage ?? languageCode,
         preferredAudioLanguage: playerConfig.preferredAudioLanguage ?? languageCode,
+        configuration: playerConfig.playerConfiguration,
         controls: PlayerControls(controller: _controller),
       ),
     );

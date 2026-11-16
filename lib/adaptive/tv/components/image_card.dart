@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../components/components.dart ';
+import '../../../components/components.dart';
 import '../../../previews/previews.dart';
 import '_focusable.dart';
 

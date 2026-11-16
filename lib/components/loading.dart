@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../previews/previews.dart';
-
 class Loading extends StatefulWidget {
   const Loading({super.key, this.color});
 
@@ -30,9 +28,4 @@ class _LoadingState extends State<Loading> with SingleTickerProviderStateMixin {
       child: SpinKitFadingCircle(controller: _loadingController, color: Theme.of(context).colorScheme.onSurfaceVariant),
     );
   }
-}
-
-@AppPreview(group: 'Loading (Mobile)', size: Size.square(100))
-Widget loadingPreview() {
-  return const Loading();
 }

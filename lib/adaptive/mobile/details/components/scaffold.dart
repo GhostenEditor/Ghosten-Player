@@ -1,15 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Scrollbar;
 
 import '../../../../components/components.dart';
 import '../../../../menus/abstract.dart';
 import '../../../../utils/utils.dart';
+import 'background.dart';
 
 class DetailScaffold extends StatefulWidget {
   const DetailScaffold({
     super.key,
     this.scrollController,
-    this.imageAspectRatio,
-    this.image,
+    this.imageUrl,
     this.themeColor,
     required this.menus,
     required this.slivers,
@@ -19,8 +19,7 @@ class DetailScaffold extends StatefulWidget {
   final int? themeColor;
   final List<Widget> slivers;
   final Menu menus;
-  final Widget? image;
-  final double? imageAspectRatio;
+  final String? imageUrl;
   final ScrollController? scrollController;
   final RefreshCallback onRefresh;
 
@@ -35,10 +34,9 @@ class _DetailScaffoldState extends State<DetailScaffold> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final double w = MediaQuery.sizeOf(context).width;
     _scrollController.addListener(() {
       if (_scrollController.hasClients) {
-        _bgOffset.value = (_scrollController.offset / w).clamp(0, 1);
+        _bgOffset.value = _scrollController.offset;
       }
     });
   }
@@ -57,59 +55,42 @@ class _DetailScaffoldState extends State<DetailScaffold> {
     return ThemeBuilder(
       widget.themeColor,
       builder: (context) {
+        final Color backgroundColor = Theme.of(context).colorScheme.surfaceDim;
         return RefreshIndicator(
           onRefresh: widget.onRefresh,
           child: Scaffold(
             extendBodyBehindAppBar: true,
-            backgroundColor: Theme.of(context).colorScheme.surfaceDim,
+            backgroundColor: backgroundColor,
             appBar: AppBar(
               forceMaterialTransparency: true,
               actions: [
                 EndDrawerButton(onPressed: () => context.showContextMenu(widget.menus.buildSettingItems(context))),
               ],
             ),
-            body: Scrollbar(
-              controller: _scrollController,
-              child: Stack(
-                children: [
+            body: Stack(
+              children: [
+                if (widget.imageUrl != null)
                   Positioned(
                     left: 0,
                     right: 0,
                     child: SizedBox(
                       height: 400,
-                      child: RepaintBoundary(
-                        child: ValueListenableBuilder(
-                          valueListenable: _bgOffset,
-                          builder: (context, value, child) {
-                            final Color scaffoldBackgroundColor = Theme.of(context).scaffoldBackgroundColor;
-                            return Transform.translate(
-                              offset: _scrollController.hasClients
-                                  ? Offset(0, -_scrollController.offset / 2)
-                                  : Offset.zero,
-                              child: ShaderMask(
-                                blendMode: BlendMode.dstIn,
-                                shaderCallback: (Rect bounds) => LinearGradient(
-                                  colors: [
-                                    scaffoldBackgroundColor.withAlpha((0xFF * (1 - value)).toInt()),
-                                    scaffoldBackgroundColor.withAlpha((0x66 * (1 - value)).toInt()),
-                                    scaffoldBackgroundColor.withAlpha((0x00 * (1 - value)).toInt()),
-                                  ],
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  stops: const [0.3, 0.6, 0.9],
-                                ).createShader(bounds),
-                                child: child,
-                              ),
-                            );
-                          },
-                          child: widget.image,
+                      child: ValueListenableBuilder(
+                        valueListenable: _bgOffset,
+                        builder: (context, value, _) => DetailBackground(
+                          backgroundColor: backgroundColor,
+                          imageUrl: widget.imageUrl!,
+                          offsetY: value,
+                          height: 400,
                         ),
                       ),
                     ),
                   ),
-                  CustomScrollView(controller: _scrollController, slivers: [...widget.slivers]),
-                ],
-              ),
+                Scrollbar(
+                  controller: _scrollController,
+                  child: CustomScrollView(controller: _scrollController, slivers: [...widget.slivers]),
+                ),
+              ],
             ),
           ),
         );

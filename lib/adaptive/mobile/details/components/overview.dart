@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Scrollbar;
 
 import '../../../../components/components.dart';
 import '../../../../l10n/app_localizations.dart';

@@ -1,8 +1,4 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
-
-import '../../../components/components.dart';
 
 class MediaScaffold extends StatefulWidget {
   const MediaScaffold({super.key, required this.slivers, required this.backdrop});
@@ -35,26 +31,13 @@ class _MediaScaffoldState extends State<MediaScaffold> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.passthrough,
-      children: [
-        LayoutBuilder(
-          builder: (context, constraints) {
-            return AspectRatio(
-              aspectRatio: max(constraints.biggest.aspectRatio, 2),
-              child: ListenableBuilder(
-                listenable: Listenable.merge([widget.backdrop, _showBlur]),
-                builder: (context, _) => CarouselBackground(src: widget.backdrop.value, isActive: !_showBlur.value),
-              ),
-            );
-          },
-        ),
-        CustomScrollView(
-          controller: _controller,
-          slivers: [
-            ...widget.slivers,
-            const SliverSafeArea(top: false, sliver: SliverToBoxAdapter()),
-          ],
+    return CustomScrollView(
+      controller: _controller,
+      slivers: [
+        ...widget.slivers,
+        const SliverSafeArea(
+          top: false,
+          sliver: SliverToBoxAdapter(child: Focus(child: SizedBox())),
         ),
       ],
     );

@@ -7,8 +7,7 @@ import 'package:scroll_to_index/scroll_to_index.dart';
 import '../../constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
-import '../components/components.dart ';
+import '../components/components.dart';
 import '../view_models/view_models.dart';
 import '../viewers/markdown_viewer.dart';
 

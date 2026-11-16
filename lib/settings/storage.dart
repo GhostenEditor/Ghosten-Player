@@ -9,7 +9,6 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../menus/storage.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../view_models/view_models.dart';
 
 class SettingsStoragePage extends StatelessWidget {
@@ -19,13 +18,11 @@ class SettingsStoragePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SettingPage(
       title: Text(AppLocalizations.of(context)!.pageTitleAccount),
-      actions: [
-        IconButton(onPressed: () => context.pushNamed(.settingsStorageAdd), icon: const Icon(Icons.add_rounded)),
-      ],
       child: ListViewModelConsumer<StorageListViewModel, Storage>(
-        builder: (context, items, _) => ListView.builder(
+        builder: (context, items, _) => AddListView(
           itemCount: items.length,
           padding: SettingPageTheme.of(context).contentPadding,
+          onAddPressed: () => context.pushNamed(.settingsStorageAdd),
           itemBuilder: (context, index) {
             final Storage item = items.elementAt(index);
             return Material(

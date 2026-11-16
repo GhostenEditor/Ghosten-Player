@@ -9,9 +9,9 @@ import 'package:scaled_app/scaled_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/player.dart';
 
-import 'adaptive/adaptive.dart';
 import 'app.dart';
-import 'components/components.dart ';
+import 'components/components.dart';
+import 'constants.dart';
 import 'platform_api.dart';
 import 'providers/function.dart';
 import 'providers/player.dart';

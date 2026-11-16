@@ -3,7 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player/player.dart';
 
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/function.dart';
 import '../providers/player.dart';
@@ -66,44 +66,54 @@ class SettingsPlayer extends StatelessWidget {
               : Text(AppLocalizations.of(context)!.playerType(playerConfig.playerType.name)),
           onTap: () => context.pushNamed(.settingsPlayerKernel),
         ),
-        if (playerConfig.playerType == PlayerType.media3) ...[
-          const Divider(),
-          const ListTile(title: Text('Media 3'), dense: true),
-          MenuListTile(
-            title: Text(localizations.extensionRendererModeLabel),
-            trailing: Text(
-              localizations.extensionRendererMode(playerConfig.extensionRendererMode.toString()),
-              textAlign: TextAlign.end,
-              overflow: TextOverflow.ellipsis,
+        const Divider(),
+        ...switch (playerConfig.playerType) {
+          PlayerType.media3 => [
+            const ListTile(title: Text('Media 3'), dense: true),
+            MenuListTile(
+              title: Text(localizations.extensionRendererModeLabel),
+              trailing: Text(
+                localizations.extensionRendererMode(playerConfig.extensionRendererMode.toString()),
+                textAlign: TextAlign.end,
+                overflow: TextOverflow.ellipsis,
+              ),
+              itemBuilder: (context) => [0, 1, 2]
+                  .map(
+                    (i) => CheckedPopupMenuItem(
+                      value: i,
+                      checked: playerConfig.extensionRendererMode == i,
+                      child: Text(localizations.extensionRendererMode(i.toString())),
+                    ),
+                  )
+                  .toList(),
+              onSelected: playerConfig.setExtensionRendererMode,
             ),
-            itemBuilder: (context) => [0, 1, 2]
-                .map(
-                  (i) => CheckedPopupMenuItem(
-                    value: i,
-                    checked: playerConfig.extensionRendererMode == i,
-                    child: Text(localizations.extensionRendererMode(i.toString())),
-                  ),
-                )
-                .toList(),
-            onSelected: playerConfig.setExtensionRendererMode,
-          ),
-          SwitchListTile(
-            title: Text(localizations.playerEnableDecoderFallback),
-            value: playerConfig.enableDecoderFallback,
-            onChanged: playerConfig.setEnableDecoderFallback,
-          ),
-        ],
+            SwitchListTile(
+              title: Text(localizations.playerEnableDecoderFallback),
+              value: playerConfig.enableDecoderFallback,
+              onChanged: playerConfig.setEnableDecoderFallback,
+            ),
+            SwitchListTile(
+              title: const Text('使用libass解析字幕'),
+              value: playerConfig.useLibAss,
+              onChanged: playerConfig.setUseLibAss,
+            ),
+          ],
+          PlayerType.mpv => [
+            const ListTile(title: Text('MPV'), dense: true),
+            SwitchListTile(title: const Text('hwdec'), value: playerConfig.hwdec, onChanged: playerConfig.setHwdec),
+          ],
+        },
         const Divider(),
         const ListTile(title: Text('语言偏好'), dense: true),
         MenuListTile(
           title: const Text('字幕语言偏好'),
           onSelected: playerConfig.setPreferredSubtitleLanguage,
           initialValue: playerConfig.preferredSubtitleLanguage,
-          trailing: Text(all_native_names[playerConfig.preferredSubtitleLanguage] ?? ''),
+          trailing: Text(allNativeNames[playerConfig.preferredSubtitleLanguage] ?? ''),
           itemBuilder: (context) => kMaterialSupportedLanguages
               .map(
-                (language) =>
-                    CheckedPopupMenuItem(value: language, child: Text(all_native_names[language] ?? language)),
+                (language) => CheckedPopupMenuItem(value: language, child: Text(allNativeNames[language] ?? language)),
               )
               .toList(),
         ),
@@ -111,11 +121,10 @@ class SettingsPlayer extends StatelessWidget {
           title: const Text('音频语言偏好'),
           onSelected: playerConfig.setPreferredAudioLanguage,
           initialValue: playerConfig.preferredAudioLanguage,
-          trailing: Text(all_native_names[playerConfig.preferredAudioLanguage] ?? ''),
+          trailing: Text(allNativeNames[playerConfig.preferredAudioLanguage] ?? ''),
           itemBuilder: (context) => kMaterialSupportedLanguages
               .map(
-                (language) =>
-                    CheckedPopupMenuItem(value: language, child: Text(all_native_names[language] ?? language)),
+                (language) => CheckedPopupMenuItem(value: language, child: Text(allNativeNames[language] ?? language)),
               )
               .toList(),
         ),

@@ -1,7 +1,7 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../../../../components/components.dart';
+import '../../../../components/components.dart' hide Scrollbar;
 import '../../../../l10n/app_localizations.dart';
 import '../../../../utils/utils.dart';
 import '../../components/_focusable.dart';
@@ -112,58 +112,51 @@ class _OverviewState<T extends MediaBase> extends State<Overview<T>> {
         child: CustomScrollView(
           controller: _scrollController,
           slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.only(left: 32, top: 32, right: 32),
-              sliver: SliverToBoxAdapter(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 16,
-                  children: [
-                    if (widget.item.poster != null)
-                      AsyncImage(widget.item.poster!, width: 140, radius: const BorderRadius.all(Radius.circular(8))),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+            SliverSafeArea(
+              sliver: SliverPadding(
+                padding: const EdgeInsets.all(32),
+                sliver: SliverMainAxisGroup(
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: 16,
                         children: [
-                          if (widget.item.title != null)
-                            Text(
-                              widget.item.title!,
-                              style: Theme.of(context).textTheme.titleLarge!
-                                  .copyWith(height: 2, fontWeight: FontWeight.bold),
+                          if (widget.item.poster != null)
+                            AsyncImage(
+                              widget.item.poster!,
+                              width: 140,
+                              radius: const BorderRadius.all(Radius.circular(8)),
                             ),
-                          if (widget.description != null) widget.description!,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (widget.item.title != null)
+                                  Text(
+                                    widget.item.title!,
+                                    style: Theme.of(context).textTheme.titleLarge!
+                                        .copyWith(height: 2, fontWeight: FontWeight.bold),
+                                  ),
+                                if (widget.description != null) widget.description!,
+                              ],
+                            ),
+                          ),
                         ],
                       ),
                     ),
+                    const SliverToBoxAdapter(child: Divider(height: 48)),
+                    SliverToBoxAdapter(
+                      child: Text(
+                        widget.item.overview ?? AppLocalizations.of(context)!.noOverview,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                    if (widget.fileId != null) FileInfoSection(fileId: widget.fileId!),
                   ],
                 ),
               ),
             ),
-            const SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: 32),
-              sliver: SliverToBoxAdapter(child: Divider(height: 48)),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 32),
-              sliver: SliverToBoxAdapter(
-                child: Text(
-                  widget.item.overview ?? AppLocalizations.of(context)!.noOverview,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ),
-            ),
-            if (widget.fileId != null) FileInfoSection(fileId: widget.fileId!),
-            // if (widget.fileId != null)
-            //   SliverFillRemaining(
-            //     hasScrollBody: false,
-            //     child: Padding(
-            //       padding: const EdgeInsets.all(32),
-            //       child: Align(
-            //         alignment: Alignment.bottomCenter,
-            //         child: FileInfoSection(fileId: widget.fileId!),
-            //       ),
-            //     ),
-            //   ),
           ],
         ),
       ),

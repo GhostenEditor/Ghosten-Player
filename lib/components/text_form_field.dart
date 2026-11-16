@@ -2,6 +2,8 @@ import 'package:flutter/material.dart' as m;
 import 'package:flutter/material.dart' hide TextFormField;
 import 'package:flutter/services.dart';
 
+import '../constants.dart';
+
 class TextFormField extends StatefulWidget {
   const TextFormField({
     super.key,
@@ -48,73 +50,84 @@ class TextFormFieldState extends State<TextFormField> with SingleTickerProviderS
 
   @override
   Widget build(BuildContext context) {
-    return PopScope(
-      canPop: _readOnly,
-      onPopInvokedWithResult: (didPop, result) {
-        if (didPop) {
-          return;
-        }
-        setState(() => _readOnly = true);
-      },
-      child: Focus(
-        skipTraversal: true,
-        onKeyEvent: (FocusNode node, KeyEvent event) {
-          if (_readOnly && (event is KeyDownEvent || event is KeyRepeatEvent)) {
-            switch (event.logicalKey) {
-              case LogicalKeyboardKey.arrowDown:
-                FocusManager.instance.primaryFocus?.nextFocus();
-                return KeyEventResult.handled;
-              case LogicalKeyboardKey.arrowUp:
-                FocusManager.instance.primaryFocus?.previousFocus();
-                return KeyEventResult.handled;
-              case LogicalKeyboardKey.enter:
-                setState(() => _readOnly = false);
-                return KeyEventResult.handled;
-            }
-          }
-          return KeyEventResult.ignored;
-        },
-        child: m.TextFormField(
-          autofocus: widget.autofocus,
-          focusNode: _focusNode,
-          controller: widget.controller,
-          decoration: InputDecoration(
-            isDense: true,
-            labelText: widget.decoration?.labelText,
-            helperText: widget.decoration?.helperText,
-            hintText: widget.decoration?.hintText,
-            prefixIcon: widget.decoration?.prefixIcon,
-            suffixIcon: widget.decoration?.suffixIcon,
-            focusedBorder: const GradientUnderlineInputBorder(
-              borderSide: BorderSide(width: 4, color: Colors.transparent),
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xff7068f8),
-                  Color(0xffb090d5),
-                  Color(0xffece1f6),
-                  Color(0xff0966d6),
-                  Color(0xff95d1f7),
-                  Color(0xffe6f6ff),
-                  Color(0xff7068f8),
-                ],
+    return kIsTV
+        ? PopScope(
+            canPop: _readOnly,
+            onPopInvokedWithResult: (didPop, result) {
+              if (didPop) {
+                return;
+              }
+              setState(() => _readOnly = true);
+            },
+            child: Focus(
+              skipTraversal: true,
+              onKeyEvent: (FocusNode node, KeyEvent event) {
+                if (_readOnly && (event is KeyDownEvent || event is KeyRepeatEvent)) {
+                  switch (event.logicalKey) {
+                    case LogicalKeyboardKey.arrowDown:
+                      FocusManager.instance.primaryFocus?.nextFocus();
+                      return KeyEventResult.handled;
+                    case LogicalKeyboardKey.arrowUp:
+                      FocusManager.instance.primaryFocus?.previousFocus();
+                      return KeyEventResult.handled;
+                    case LogicalKeyboardKey.enter:
+                    case LogicalKeyboardKey.select:
+                      setState(() => _readOnly = false);
+                      return KeyEventResult.handled;
+                  }
+                }
+                return KeyEventResult.ignored;
+              },
+              child: m.TextFormField(
+                autofocus: widget.autofocus,
+                focusNode: _focusNode,
+                controller: widget.controller,
+                decoration: (widget.decoration ?? const InputDecoration()).copyWith(
+                  isDense: true,
+                  focusedBorder: const GradientUnderlineInputBorder(
+                    borderSide: BorderSide(width: 4, color: Colors.transparent),
+                    gradient: LinearGradient(
+                      colors: [
+                        Color(0xff7068f8),
+                        Color(0xffb090d5),
+                        Color(0xffece1f6),
+                        Color(0xff0966d6),
+                        Color(0xff95d1f7),
+                        Color(0xffe6f6ff),
+                        Color(0xff7068f8),
+                      ],
+                    ),
+                  ),
+                ),
+                onTap: widget.onTap,
+                minLines: widget.minLines,
+                maxLines: widget.maxLines,
+                obscureText: widget.obscureText,
+                validator: widget.validator,
+                readOnly: _readOnly,
+                keyboardType: widget.keyboardType,
+                onChanged: widget.onChanged,
+                onEditingComplete: () {
+                  setState(() => _readOnly = true);
+                  widget.onEditingComplete?.call();
+                },
               ),
             ),
-          ),
-          onTap: widget.onTap,
-          minLines: widget.minLines,
-          maxLines: widget.maxLines,
-          obscureText: widget.obscureText,
-          validator: widget.validator,
-          readOnly: _readOnly,
-          keyboardType: widget.keyboardType,
-          onChanged: widget.onChanged,
-          onEditingComplete: () {
-            setState(() => _readOnly = true);
-            widget.onEditingComplete?.call();
-          },
-        ),
-      ),
-    );
+          )
+        : m.TextFormField(
+            decoration: widget.decoration,
+            minLines: widget.minLines,
+            maxLines: widget.maxLines,
+            validator: widget.validator,
+            obscureText: widget.obscureText,
+            autofocus: widget.autofocus,
+            controller: widget.controller,
+            keyboardType: widget.keyboardType,
+            onTap: widget.onTap,
+            onChanged: widget.onChanged,
+            onEditingComplete: widget.onEditingComplete,
+            onTapOutside: widget.onTapOutside,
+          );
   }
 }
 

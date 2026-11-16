@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart' as m;
 import 'package:flutter/material.dart' hide ListTile;
 
-import '_fluid_focusable.dart';
+import '../adaptive/tv/components/_fluid_focusable.dart';
+import '../constants.dart';
 
 class ListTile extends StatefulWidget {
   const ListTile({
@@ -70,7 +71,7 @@ class _ListTileState extends State<ListTile> {
       dense: widget.dense,
       selected: widget.selected,
       enabled: widget.enabled,
-      autofocus: widget.autofocus,
+      autofocus: kIsTV && widget.autofocus,
       onTap: widget.onTap,
       onLongPress: widget.onLongPress,
       focusNode: _focusNode,
@@ -88,7 +89,7 @@ class _ListTileState extends State<ListTile> {
       minTileHeight: widget.minTileHeight,
       isThreeLine: widget.isThreeLine,
     );
-    return widget.onTap != null
+    return (kIsTV && widget.onTap != null)
         ? FluidFocusable(focusNode: _focusNode, backgroundColor: Colors.transparent, child: listTile)
         : listTile;
   }

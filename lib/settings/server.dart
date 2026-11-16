@@ -9,7 +9,6 @@ import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
 import '../../menus/server.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 import '../view_models/view_models.dart';
 
 class SystemSettingsServer extends StatefulWidget {
@@ -42,14 +41,15 @@ class _SystemSettingsServerState extends State<SystemSettingsServer> {
   Widget build(BuildContext context) {
     return SettingPage(
       title: Text(AppLocalizations.of(context)!.settingsItemServer),
-      actions: [IconButton(onPressed: () => context.pushNamed(.settingsServerAdd), icon: const Icon(Icons.add))],
       child: ListViewModelConsumer<ServerListViewModel, Server>(
-        builder: (context, items, _) => ListView.builder(
+        builder: (context, items, _) => AddListView(
           padding: SettingPageTheme.of(context).contentPadding,
+          onAddPressed: () => context.pushNamed(.settingsServerAdd),
           itemCount: items.length,
           itemBuilder: (context, index) {
             final Server item = items[index];
             return ActionListTile(
+              autofocus: index == 0,
               leading: IgnorePointer(
                 child: RadioGroup(groupValue: item.active, onChanged: (_) {}, child: const Radio(value: true)),
               ),

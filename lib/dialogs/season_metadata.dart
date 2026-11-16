@@ -2,7 +2,7 @@ import 'package:api/api.dart';
 import 'package:flutter/material.dart' hide TextFormField;
 
 import '../../l10n/app_localizations.dart';
-import '../adaptive/adaptive.dart';
+import '../components/components.dart';
 
 class SeasonMetadata extends StatefulWidget {
   const SeasonMetadata({super.key, required this.season});

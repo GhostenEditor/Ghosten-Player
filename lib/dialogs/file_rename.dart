@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart' hide TextFormField;
 
-import '../adaptive/adaptive.dart';
-import '../components/components.dart ';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../validators/validators.dart';
 

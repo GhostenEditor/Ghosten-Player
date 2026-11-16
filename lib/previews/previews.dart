@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widget_previews.dart';
 
-import '../adaptive/adaptive.dart';
 import '../l10n/app_localizations.dart';
+import '../theme.dart';
 
 final class AppPreview extends MultiPreview {
   const AppPreview({this.size, this.group, this.name});
@@ -25,8 +25,8 @@ final class AppPreview extends MultiPreview {
       wrapper: (child) => Builder(
         builder: (context) => Theme(
           data: switch (MediaQuery.platformBrightnessOf(context)) {
-            Brightness.dark => darkTheme,
-            Brightness.light => lightTheme,
+            Brightness.dark => darkTheme(),
+            Brightness.light => lightTheme(),
           },
           child: Container(
             decoration: BoxDecoration(
@@ -36,7 +36,8 @@ final class AppPreview extends MultiPreview {
               },
             ),
             clipBehavior: .hardEdge,
-            child: Center(child: child),
+            padding: const EdgeInsets.all(8),
+            child: Material(child: Center(child: child)),
           ),
         ),
       ),

@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-class SettingPage extends StatelessWidget {
-  const SettingPage({super.key, this.title, required this.child, this.actions, this.floatingActionButton})
-    : children = null;
-
-  const SettingPage.list({super.key, this.title, required this.children, this.actions, this.floatingActionButton})
-    : child = null;
+class SettingPage extends StatefulWidget {
+  const SettingPage({super.key, this.title, this.child, this.children, this.actions, this.floatingActionButton});
 
   final Widget? title;
   final Widget? child;
@@ -15,13 +11,26 @@ class SettingPage extends StatelessWidget {
   final Widget? floatingActionButton;
 
   @override
+  State<SettingPage> createState() => _SettingPageState();
+}
+
+class _SettingPageState extends State<SettingPage> {
+  final _controller = ScrollController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    assert(child != null || children != null);
+    assert(widget.child != null || widget.children != null);
     return Scaffold(
-      appBar: (title != null || actions != null)
+      appBar: (widget.title != null || widget.actions != null)
           ? AppBar(
-              title: title,
-              actions: actions,
+              title: widget.title,
+              actions: widget.actions,
               systemOverlayStyle: switch (Theme.brightnessOf(context)) {
                 Brightness.dark => const SystemUiOverlayStyle(
                   systemNavigationBarIconBrightness: Brightness.light,
@@ -38,13 +47,15 @@ class SettingPage extends StatelessWidget {
               },
             )
           : null,
-      floatingActionButton: floatingActionButton,
+      floatingActionButton: widget.floatingActionButton,
       body:
-          child ??
+          widget.child ??
           Scrollbar(
+            controller: _controller,
             child: ListView(
+              controller: _controller,
               padding: .only(bottom: MediaQuery.paddingOf(context).bottom + 16),
-              children: children!,
+              children: widget.children!,
             ),
           ),
     );

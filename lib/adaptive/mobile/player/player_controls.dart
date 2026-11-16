@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:animations/animations.dart';
 import 'package:api/api.dart';
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' hide ListTile;
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -164,19 +165,15 @@ class _PlayerControlsState extends State<PlayerControls> {
           ],
         ),
         extendBodyBehindAppBar: true,
-        backgroundColor: Colors.transparent,
+        backgroundColor: kIsWeb ? null : Colors.transparent,
         endDrawer: Drawer(
           child: Navigator(
             key: _navigatorKey,
             onGenerateRoute: (settings) => FadeInPageRoute(
-              builder: (context) => Theme(
-                data: Theme.of(context)
-                    .copyWith(scaffoldBackgroundColor: Theme.of(context).colorScheme.surfaceContainerLow),
-                child: PlayerSettings(
-                  controller: _controller,
-                  onSeekSpeedChanged: (speed) {},
-                  onShowLiteProgressbarChanged: (value) {},
-                ),
+              builder: (context) => PlayerSettings(
+                controller: _controller,
+                onSeekSpeedChanged: (speed) {},
+                onShowLiteProgressbarChanged: (value) {},
               ),
               settings: settings,
             ),
@@ -473,20 +470,20 @@ class _PlayerInfoView extends StatelessWidget {
             Movie _ => AsyncImage(
               _controller.currentItem!.poster!,
               height: 160,
-              radius: BorderRadius.circular(4),
+              radius: BorderRadius.circular(8),
               showErrorWidget: false,
             ),
             TVEpisode _ => AsyncImage(
               _controller.currentItem!.poster!,
               width: 160,
               height: 90,
-              radius: BorderRadius.circular(4),
+              radius: BorderRadius.circular(8),
               showErrorWidget: false,
             ),
             Channel _ => AsyncImage(
               _controller.currentItem!.poster!,
               height: 50,
-              radius: BorderRadius.circular(4),
+              radius: BorderRadius.circular(8),
               padding: const EdgeInsets.all(100),
               showErrorWidget: false,
             ),
@@ -662,10 +659,21 @@ class _ToggleButton extends StatelessWidget {
       listenable: Listenable.merge([controller.playbackState, controller.isPlaying]),
       builder: (context, _) {
         return switch (controller.playbackState.value) {
-          .ready =>
-            controller.isPlaying.value
-                ? IconButton(onPressed: controller.pause, icon: const Icon(Icons.pause_rounded))
-                : IconButton(onPressed: controller.play, icon: const Icon(Icons.play_arrow_rounded)),
+          .ready => IconButton(
+            onPressed: controller.isPlaying.value ? controller.pause : controller.play,
+            icon: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              switchInCurve: Curves.easeInOut,
+              switchOutCurve: Curves.easeInOut,
+              transitionBuilder: (child, animation) => FadeTransition(
+                opacity: animation,
+                child: ScaleTransition(scale: animation, child: child),
+              ),
+              child: controller.isPlaying.value
+                  ? const Icon(Icons.pause_rounded, key: ValueKey(1))
+                  : const Icon(Icons.play_arrow_rounded, key: ValueKey(2)),
+            ),
+          ),
           .buffering => SizedBox.square(
             dimension: 48,
             child: Center(child: Transform.scale(scale: 0.5, child: const CircularProgressIndicator())),

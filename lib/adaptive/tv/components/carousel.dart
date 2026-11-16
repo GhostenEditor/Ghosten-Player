@@ -36,16 +36,13 @@ class _CarouselState extends State<Carousel> {
           Expanded(
             child: PageTransitionSwitcher(
               duration: const Duration(milliseconds: 800),
-              transitionBuilder:
-                  (Widget child, Animation<double> primaryAnimation, Animation<double> secondaryAnimation) {
-                    return SharedAxisTransition(
-                      animation: primaryAnimation,
-                      secondaryAnimation: secondaryAnimation,
-                      transitionType: SharedAxisTransitionType.horizontal,
-                      fillColor: Colors.transparent,
-                      child: child,
-                    );
-                  },
+              transitionBuilder: (child, primaryAnimation, secondaryAnimation) => SharedAxisTransition(
+                animation: primaryAnimation,
+                secondaryAnimation: secondaryAnimation,
+                transitionType: SharedAxisTransitionType.horizontal,
+                fillColor: Colors.transparent,
+                child: child,
+              ),
               child: widget.itemBuilder(context, _activeIndex),
             ),
           ),

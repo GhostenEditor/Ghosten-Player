@@ -4,11 +4,15 @@ import 'package:flutter/material.dart' hide ListTile, SwitchListTile;
 import 'package:provider/provider.dart';
 import 'package:video_player/player.dart';
 
-import '../adaptive/adaptive.dart';
 import '../l10n/app_localizations.dart';
 import '../models/models.dart';
 import '../providers/player.dart';
 import '../utils/utils.dart';
+import 'list_tile.dart';
+import 'menu_list_tile.dart';
+import 'player_subtitle_setting.dart';
+import 'setting_page.dart';
+import 'switch_list_tile.dart';
 
 class PlayerSettings extends StatelessWidget {
   const PlayerSettings({
@@ -172,7 +176,7 @@ class PlayerSettings extends StatelessWidget {
                 .toList(),
             onSelected: (value) async {
               config.setExtensionRendererMode(value);
-              await PlayerController.setPlayerOption('extensionRendererMode', value);
+              await PlayerController.setPlayerConfiguration(config.playerConfiguration);
             },
           ),
         ),
@@ -182,7 +186,7 @@ class PlayerSettings extends StatelessWidget {
             value: config.enableDecoderFallback,
             onChanged: (value) async {
               config.setEnableDecoderFallback(value);
-              await PlayerController.setPlayerOption('enableDecoderFallback', value);
+              await PlayerController.setPlayerConfiguration(config.playerConfiguration);
             },
           ),
         ),
@@ -292,6 +296,7 @@ class PlayerSettings extends StatelessWidget {
             return item?.downloadable ?? false
                 ? ListTile(
                     title: Text(AppLocalizations.of(context)!.buttonDownload),
+                    enabled: false,
                     onTap: () async {
                       if (item?.source is TVEpisode) {
                         await showNotification(
@@ -300,13 +305,13 @@ class PlayerSettings extends StatelessWidget {
                             (item!.source as TVEpisode).fileId,
                             FilePicker.requestStoragePermission(),
                           ),
-                          successText: AppLocalizations.of(context)!.tipsForDownload,
+                          successText: AppLocalizations.of(context)!.tipDownloading,
                         );
                       } else if (item?.source is Movie) {
                         await showNotification(
                           context,
                           Api.downloadTaskCreate((item!.source as Movie).fileId, FilePicker.requestStoragePermission()),
-                          successText: AppLocalizations.of(context)!.tipsForDownload,
+                          successText: AppLocalizations.of(context)!.tipDownloading,
                         );
                       }
                     },

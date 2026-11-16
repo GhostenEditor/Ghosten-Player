@@ -4,8 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../adaptive/adaptive.dart' hide Scrollbar;
-import '../components/components.dart ';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/user_config.dart';
 import '../utils/check_update.dart';

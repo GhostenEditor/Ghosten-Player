@@ -125,8 +125,8 @@ abstract class AppLocalizations {
   /// No description provided for @actAs.
   ///
   /// In en, this message translates to:
-  /// **'as'**
-  String get actAs;
+  /// **'as {role}'**
+  String actAs(Object role);
 
   /// No description provided for @autoCheckForUpdates.
   ///
@@ -194,6 +194,12 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get buttonDelete;
 
+  /// No description provided for @buttonDisable.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable'**
+  String get buttonDisable;
+
   /// No description provided for @buttonDownload.
   ///
   /// In en, this message translates to:
@@ -211,6 +217,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Metadata'**
   String get buttonEditMetadata;
+
+  /// No description provided for @buttonEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get buttonEnable;
 
   /// No description provided for @buttonExpectFavorite.
   ///
@@ -1526,6 +1538,12 @@ abstract class AppLocalizations {
   /// **'Theme'**
   String get settingsItemTheme;
 
+  /// No description provided for @settingsItemThemeColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme Color'**
+  String get settingsItemThemeColor;
+
   /// No description provided for @settingsItemTmdbEnabled.
   ///
   /// In en, this message translates to:
@@ -1676,23 +1694,35 @@ abstract class AppLocalizations {
   /// **'{time} Ago'**
   String timeAgo(Object time);
 
-  /// No description provided for @tipsForCopiedSuccessfully.
+  /// No description provided for @tipCopiedSuccessfully.
   ///
   /// In en, this message translates to:
   /// **'Copied successfully'**
-  String get tipsForCopiedSuccessfully;
+  String get tipCopiedSuccessfully;
 
-  /// No description provided for @tipsForDownload.
+  /// No description provided for @tipDownloading.
   ///
   /// In en, this message translates to:
   /// **'Downloading...'**
-  String get tipsForDownload;
+  String get tipDownloading;
 
-  /// No description provided for @tipsStayTuned.
+  /// No description provided for @tipNoCastDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'No Cast Device Found'**
+  String get tipNoCastDevice;
+
+  /// No description provided for @tipStayTuned.
   ///
   /// In en, this message translates to:
   /// **'Stay tuned!'**
-  String get tipsStayTuned;
+  String get tipStayTuned;
+
+  /// No description provided for @tipVersionDeprecated.
+  ///
+  /// In en, this message translates to:
+  /// **'The current version is too low, please update to the latest version'**
+  String get tipVersionDeprecated;
 
   /// No description provided for @titleCasts.
   ///
@@ -1849,12 +1879,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updating'**
   String get updating;
-
-  /// No description provided for @versionDeprecatedTip.
-  ///
-  /// In en, this message translates to:
-  /// **'The current version is too low, please update to the latest version'**
-  String get versionDeprecatedTip;
 
   /// No description provided for @videoAspectRatio.
   ///

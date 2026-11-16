@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
-import '../adaptive/adaptive.dart';
+import '../details/season.dart';
+import '../models/models.dart';
 import 'base.dart';
 
 class SeasonViewModel extends ViewModelBase<TVSeason> {
-  SeasonViewModel(BuildContext context, {this.id, TVSeason? data})
-    : snapshot = data != null ? AsyncSnapshot.withData(.waiting, data) : const AsyncSnapshot.waiting() {
+  SeasonViewModel(BuildContext context, DetailData<TVSeason> data)
+    : id = data.id,
+      snapshot = data.data != null ? AsyncSnapshot.withData(.waiting, data.data!) : const AsyncSnapshot.waiting() {
     _subscription = MergeStream([
       EventDispatcher.where(type: .season, subType: .update, id: id).doOnData((_) => load()),
       EventDispatcher.where(type: .season, subType: .delete, id: id).doOnData((_) => Navigator.of(context).pop()),

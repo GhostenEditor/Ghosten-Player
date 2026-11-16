@@ -8,10 +8,8 @@ import '../../providers/shortcut_tv.dart';
 import '../../routers.dart';
 import '../../utils/utils.dart';
 import 'components/_home_tab.dart';
-import 'tv.dart';
 
-final homeScaffoldKey = GlobalKey<ScaffoldState>();
-final initialRoute = ValueNotifier<RouteName>(.settings);
+final _homeScaffoldKey = GlobalKey<ScaffoldState>();
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -32,8 +30,8 @@ class _HomePageState extends State<HomePage> {
         onKeyEvent: (FocusNode node, KeyEvent event) {
           if (event is KeyDownEvent || event is KeyRepeatEvent) {
             if (event.logicalKey == shortcuts.menu) {
-              if (!homeScaffoldKey.currentState!.isEndDrawerOpen) {
-                homeScaffoldKey.currentState!.openEndDrawer();
+              if (!_homeScaffoldKey.currentState!.isEndDrawerOpen) {
+                _homeScaffoldKey.currentState!.openEndDrawer();
                 return KeyEventResult.handled;
               }
             }
@@ -46,14 +44,14 @@ class _HomePageState extends State<HomePage> {
             if (didPop) {
               return;
             }
-            if (homeScaffoldKey.currentState!.isEndDrawerOpen) {
+            if (_homeScaffoldKey.currentState!.isEndDrawerOpen) {
               if (!settingNavigatorKey.currentState!.canPop()) {
-                homeScaffoldKey.currentState!.closeEndDrawer();
+                _homeScaffoldKey.currentState!.closeEndDrawer();
               }
             }
           },
           child: Scaffold(
-            key: homeScaffoldKey,
+            key: _homeScaffoldKey,
             extendBodyBehindAppBar: true,
             resizeToAvoidBottomInset: false,
             appBar: _HomeAppbar(
@@ -66,6 +64,7 @@ class _HomePageState extends State<HomePage> {
             ),
             endDrawer: Drawer(
               child: AppNavigator(
+                requestFocus: true,
                 navigatorKey: settingNavigatorKey,
                 initialRoute: RouteName.settings.name,
                 onGenerateRoute: onGenerateRoute,
@@ -126,7 +125,7 @@ class _HomeAppbarState extends State<_HomeAppbar> {
         actions: [
           const ServerSwitcher(),
           IconButton(
-            onPressed: () => homeScaffoldKey.currentState?.openEndDrawer(),
+            onPressed: () => _homeScaffoldKey.currentState?.openEndDrawer(),
             icon: const Icon(Icons.settings_outlined),
           ),
           const SizedBox(width: 12),

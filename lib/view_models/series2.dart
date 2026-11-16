@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:rxdart/rxdart.dart';
 
-import '../adaptive/adaptive.dart';
+import '../details/series2.dart';
+import '../models/models.dart';
 import 'base.dart';
 
 class Series2ViewModel extends ViewModelBase<TVSeries> {
-  Series2ViewModel(BuildContext context, {this.id, TVSeries? data})
-    : snapshot = data != null ? AsyncSnapshot.withData(.waiting, data) : const AsyncSnapshot.waiting() {
+  Series2ViewModel(BuildContext context, DetailData<TVSeries> data)
+    : id = data.id,
+      snapshot = data.data != null ? AsyncSnapshot.withData(.waiting, data.data!) : const AsyncSnapshot.waiting() {
     _subscription = MergeStream([
       EventDispatcher.where(type: .series, subType: .update, id: id).doOnData((_) => load()),
       EventDispatcher.where(type: .series, subType: .delete, id: id).doOnData((_) => Navigator.of(context).pop()),

@@ -3,124 +3,109 @@ import 'dart:math';
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../../../components/components.dart ';
+import '../../../components/components.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../previews/previews.dart';
-import '../../../utils/utils.dart';
+import '../../../subtitles/recommendation.dart';
 
 class CarouselItem extends StatelessWidget {
-  const CarouselItem({super.key, this.item, this.onPressed});
+  const CarouselItem({super.key, required this.item, this.onPressed});
 
-  final MediaRecommendation? item;
+  final MediaRecommendation item;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final MediaRecommendation? item = this.item;
-    return item != null
-        ? ThemeBuilder(
-            item.themeColor,
-            builder: (context) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 24),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  spacing: 100,
+    return ThemeBuilder(
+      item.themeColor,
+      builder: (context) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 48, vertical: 24),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            spacing: 100,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: .min,
+                  spacing: 6,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        spacing: 6,
-                        children: [
-                          DefaultTextStyle(
-                            style: Theme.of(context).textTheme.labelSmall!,
-                            child: Row(spacing: 8, children: item.genres.map((genre) => Text(genre.name)).toList()),
-                          ),
-                          DefaultTextStyle(
-                            style: Theme.of(context).textTheme.displaySmall!,
-                            child: Text(item.displayTitle()),
-                          ),
-                          DefaultTextStyle(
-                            style: Theme.of(context).textTheme.labelSmall!.copyWith(fontWeight: FontWeight.bold),
-                            child: Row(
-                              spacing: 16,
-                              children: [
-                                Text(item.airDate?.format() ?? AppLocalizations.of(context)!.tagUnknown),
-                                Row(
-                                  spacing: 4,
-                                  children: [
-                                    Icon(Icons.star, color: Theme.of(context).colorScheme.primary, size: 14),
-                                    Text(
-                                      item.voteAverage?.toStringAsFixed(1) ?? AppLocalizations.of(context)!.tagUnknown,
-                                    ),
-                                  ],
-                                ),
-                                Text(AppLocalizations.of(context)!.seriesStatus(item.status.name)),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          if (item.overview != null)
-                            DefaultTextStyle(
-                              style: Theme.of(context).textTheme.bodyMedium!
-                                  .copyWith(color: Theme.of(context).textTheme.bodyMedium?.color?.withAlpha(0xB3)),
-                              maxLines: 5,
-                              overflow: TextOverflow.ellipsis,
-                              child: Text(item.overview!),
-                            ),
-                          const SizedBox(height: 18),
-                          Focus(
-                            skipTraversal: true,
-                            child: FilledButton.icon(
-                              onPressed: onPressed,
-                              label: Text(AppLocalizations.of(context)!.buttonWatchNow),
-                              icon: const Icon(Icons.play_arrow_rounded),
-                            ),
-                            onFocusChange: (f) {
-                              if (f) {
-                                Scrollable.ensureVisible(
-                                  FocusManager.instance.primaryFocus!.context!,
-                                  alignment: 1,
-                                  duration: const Duration(milliseconds: 400),
-                                  curve: Curves.easeOut,
-                                );
-                              }
-                            },
-                          ),
-                        ],
+                    if (item.genres.isNotEmpty)
+                      DefaultTextStyle(
+                        style: Theme.of(context).textTheme.labelSmall!,
+                        overflow: TextOverflow.ellipsis,
+                        child: Text.rich(
+                          TextSpan(children: item.genres.map((genre) => TextSpan(text: '${genre.name}  ')).toList()),
+                        ),
                       ),
+                    DefaultTextStyle(
+                      style: Theme.of(context).textTheme.displaySmall!,
+                      child: Text(item.displayTitle()),
                     ),
-                    SizedBox(
-                      width: 192,
-                      height: 288,
-                      child: item.poster != null
-                          ? AsyncImage(
-                              item.poster!,
-                              width: 192,
-                              height: 288,
-                              radius: BorderRadius.circular(8),
-                              errorWidget: (context, _, _) => Card(
-                                child: Icon(
-                                  Icons.broken_image,
-                                  size: 48,
-                                  color: Theme.of(context).colorScheme.error.withAlpha(0x33),
-                                ),
-                              ),
-                            )
-                          : null,
+                    RecommendationSubtitle(item: item, style: Theme.of(context).textTheme.labelSmall, iconSize: 14),
+                    const SizedBox(height: 12),
+                    if (item.overview != null)
+                      DefaultTextStyle(
+                        style: Theme.of(context).textTheme.bodyMedium!
+                            .copyWith(color: Theme.of(context).textTheme.bodyMedium?.color?.withAlpha(0xB3)),
+                        maxLines: 5,
+                        overflow: TextOverflow.ellipsis,
+                        child: Text(item.overview!),
+                      ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 24),
+                      child: Focus(
+                        skipTraversal: true,
+                        child: FilledButton.icon(
+                          onPressed: onPressed,
+                          label: Text(AppLocalizations.of(context)!.buttonWatchNow),
+                          icon: const Icon(Icons.play_arrow_rounded),
+                        ),
+                        onFocusChange: (f) {
+                          if (f) {
+                            Scrollable.ensureVisible(
+                              FocusManager.instance.primaryFocus!.context!,
+                              alignment: 1,
+                              duration: const Duration(milliseconds: 400),
+                              curve: Curves.easeOut,
+                            );
+                          }
+                        },
+                      ),
                     ),
                   ],
                 ),
-              );
-            },
-          )
-        : const _CarouselPlaceholder();
+              ),
+              SizedBox(
+                width: 192,
+                height: 288,
+                child: item.poster != null
+                    ? AsyncImage(
+                        item.poster!,
+                        width: 192,
+                        height: 288,
+                        radius: BorderRadius.circular(8),
+                        errorWidget: (context, _, _) => Card(
+                          child: Icon(
+                            Icons.broken_image,
+                            size: 48,
+                            color: Theme.of(context).colorScheme.error.withAlpha(0x33),
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 }
 
-class _CarouselPlaceholder extends StatelessWidget {
-  const _CarouselPlaceholder();
+class CarouselPlaceholder extends StatelessWidget {
+  const CarouselPlaceholder({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -203,5 +188,5 @@ Widget carouselItemPreview() {
 
 @AppPreview(group: 'Carousel Item (TV)', name: 'Loading', size: Size(800, 400))
 Widget carouselItemLoadingPreview() {
-  return const CarouselItem();
+  return const CarouselPlaceholder();
 }

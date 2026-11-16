@@ -4,7 +4,6 @@ import 'package:flutter/material.dart' hide ListTile;
 import 'package:flutter/services.dart';
 import 'package:video_player/player.dart';
 
-import '../adaptive/adaptive.dart';
 import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../models/models.dart';
@@ -58,7 +57,7 @@ class StorageMenu extends Menu {
       context,
       controller: controller,
       type: type,
-      contentPadding: SettingPageTheme.of(context).contentPadding!,
+      contentPadding: SettingPageTheme.of(context).contentPadding!.add(MediaQuery.paddingOf(context)),
       defaultTitle: Text(AppLocalizations.of(context)!.pageTitleFileViewer),
       actions: [
         PopupMenuButton(

@@ -378,7 +378,7 @@ class _PlayerControlsState extends State<PlayerControls> {
 
   Widget _buildPlaylist(BuildContext context) {
     return SizedBox(
-      height: 200,
+      height: 201,
       child: ListenableBuilder(
         listenable: Listenable.merge([widget.controller.index, widget.controller.playlist]),
         builder: (context, _) => FocusScope(

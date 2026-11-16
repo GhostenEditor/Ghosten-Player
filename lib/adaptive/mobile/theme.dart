@@ -17,7 +17,7 @@ final _actionIconTheme = ActionIconThemeData(
 );
 const _cardTheme = CardThemeData(elevation: 6, clipBehavior: .antiAlias);
 const _filledButtonTheme = FilledButtonThemeData(style: ButtonStyle());
-final List<AppTheme> _extensions = [_mobileAppTheme];
+const List<AppTheme> _extensions = [_mobileAppTheme];
 const _drawerTheme = DrawerThemeData(
   shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
   endShape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(8))),
@@ -75,7 +75,7 @@ const _mobileAppTheme = AppTheme(
   seriesCardTheme: MediaCardThemeData(minWidth: 120, aspectRatio: 2 / 3, heightExtent: 66),
   seasonCardTheme: MediaCardThemeData(minWidth: 120, aspectRatio: 2 / 3, heightExtent: 66),
   episodeCardTheme: MediaCardThemeData(minWidth: 188, aspectRatio: 16 / 9, heightExtent: 80),
-  castCardTheme: MediaCardThemeData(minWidth: 90, aspectRatio: 2 / 3, heightExtent: 98),
+  castCardTheme: MediaCardThemeData(minWidth: 90, aspectRatio: 2 / 3, heightExtent: 76),
   crewCardTheme: MediaCardThemeData(minWidth: 90, aspectRatio: 2 / 3, heightExtent: 98),
   channelsContentPadding: .zero,
   channelsListViewPadding: .zero,

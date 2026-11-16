@@ -1,6 +1,8 @@
+import 'package:api/api.dart';
 import 'package:dio/dio.dart';
 import 'package:dio_cache_interceptor/dio_cache_interceptor.dart';
 
+export 'cache_manager.dart';
 export 'context_menu.dart';
 export 'date_time.dart';
 export 'download.dart';
@@ -13,7 +15,18 @@ export 'player.dart';
 export 'uri.dart';
 
 final cacheHttpClient = Dio(BaseOptions(connectTimeout: const Duration(seconds: 30)))
-  ..interceptors.add(DioCacheInterceptor(options: CacheOptions(store: MemCacheStore())));
+  ..interceptors.add(DioCacheInterceptor(options: CacheOptions(store: MemCacheStore())))
+  ..interceptors.add(
+    InterceptorsWrapper(
+      onRequest: (options, handler) {
+        final String path = options.path.startsWith('/file/download') ? '${Api.baseUrl}${options.path}' : options.path;
+        if (path.startsWith('https://media.themoviedb.org')) {
+          options = options..headers.putIfAbsent('referer', () => 'https://www.themoviedb.org/');
+        }
+        handler.next(options..path = path);
+      },
+    ),
+  );
 
 // const _lightSystemUiOverlayStyle = SystemUiOverlayStyle(
 //   systemNavigationBarIconBrightness: Brightness.dark,

@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:api/api.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Scrollbar;
 
 import '../../components/components.dart';
 import '../../extensions/extensions.dart';
@@ -73,7 +73,10 @@ class _MediaListPageState extends State<MediaListPage> {
                       itemBuilder: (context, item, size) => EpisodeWatchNowCard(
                         size: size,
                         item: item,
-                        onTap: () => context.pushNamed(.detailEpisode, arguments: {'id': item.id, 'data': item}),
+                        onTap: () => context.pushNamed(
+                          .detailEpisode,
+                          arguments: DetailData(id: item.id, data: item),
+                        ),
                       ),
                       onQuery: (newKey) => Api.tvEpisodeQueryAll(query.copyWith(limit: 30, offset: 30 * newKey)),
                     ),
@@ -129,9 +132,7 @@ class _SearchFilterState extends State<_SearchFilter> {
             icon: const Icon(Icons.check_rounded),
           ),
         ],
-        backgroundColor: Colors.transparent,
       ),
-      backgroundColor: Colors.transparent,
       body: FilledButtonTheme(
         data: FilledButtonThemeData(
           style: FilledButtonTheme.of(context).style!.copyWith(

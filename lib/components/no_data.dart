@@ -10,12 +10,25 @@ class NoData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int cacheSize = (MediaQuery.of(context).devicePixelRatio * 200).round();
+    final int cacheSize = (MediaQuery.devicePixelRatioOf(context) * 200).round();
+    final Widget image = Image.asset(
+      assetsNoData,
+      width: 200,
+      height: 200,
+      cacheWidth: cacheSize,
+      cacheHeight: cacheSize,
+    );
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Image.asset(assetsNoData, width: 200, height: 200, cacheWidth: cacheSize, cacheHeight: cacheSize),
+          if (kIsTV)
+            image
+          else
+            ColorFiltered(
+              colorFilter: ColorFilter.mode(Theme.of(context).scaffoldBackgroundColor, BlendMode.color),
+              child: image,
+            ),
           Padding(
             padding: action == null ? const EdgeInsets.only(bottom: 16) : EdgeInsets.zero,
             child: Text(AppLocalizations.of(context)!.noData),

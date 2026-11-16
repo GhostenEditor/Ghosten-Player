@@ -1,7 +1,7 @@
-import 'package:api/api.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../previews/previews.dart';
 import '../utils/utils.dart';
 
 class AsyncImage extends StatelessWidget {
@@ -17,7 +17,6 @@ class AsyncImage extends StatelessWidget {
     this.needLoading = true,
     this.errorIconSize = 36,
     this.padding = EdgeInsets.zero,
-    this.httpHeaders,
     this.viewable = false,
     this.showErrorWidget = true,
     this.errorWidget,
@@ -33,7 +32,6 @@ class AsyncImage extends StatelessWidget {
   final bool needLoading;
   final double errorIconSize;
   final EdgeInsets padding;
-  final Map<String, String>? httpHeaders;
   final bool viewable;
   final bool showErrorWidget;
   final LoadingErrorWidgetBuilder? errorWidget;
@@ -43,13 +41,13 @@ class AsyncImage extends StatelessWidget {
     final double devicePixelRatio = MediaQuery.of(context).devicePixelRatio;
     final int? cacheWidth = width != null ? (devicePixelRatio * width!).round() : null;
     final int? cacheHeight = height != null ? (devicePixelRatio * height!).round() : null;
-    final String imageUrl = _resoleSrc();
     final image = Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(borderRadius: radius),
       child: CachedNetworkImage(
-        cacheKey: imageUrl,
-        imageUrl: imageUrl,
+        cacheManager: dioCacheManager,
+        cacheKey: src,
+        imageUrl: src,
         alignment: alignment,
         fit: fit,
         filterQuality: FilterQuality.medium,
@@ -57,19 +55,16 @@ class AsyncImage extends StatelessWidget {
         height: height,
         memCacheWidth: cacheWidth,
         memCacheHeight: cacheHeight,
-        httpHeaders: src.startsWith('https://media.themoviedb.org')
-            ? httpHeaders ?? const {'referer': 'https://www.themoviedb.org/'}
-            : httpHeaders,
         errorListener: (error) async {
-          PaintingBinding.instance.imageCache.evict(CachedNetworkImageProvider(imageUrl));
-          await CachedNetworkImage.evictFromCache(imageUrl);
+          PaintingBinding.instance.imageCache.evict(CachedNetworkImageProvider(src));
+          await CachedNetworkImage.evictFromCache(src);
         },
         errorWidget:
             errorWidget ??
             (context, url, error) => showErrorWidget
                 ? Center(
                     child: Icon(
-                      Icons.broken_image,
+                      Icons.broken_image_outlined,
                       size: errorIconSize,
                       color: Theme.of(context).colorScheme.error.withAlpha(0x33),
                     ),
@@ -101,14 +96,6 @@ class AsyncImage extends StatelessWidget {
             child: image,
           )
         : image;
-  }
-
-  String _resoleSrc() {
-    if (src.startsWith('/file/download')) {
-      return '${Api.baseUrl}$src';
-    } else {
-      return src;
-    }
   }
 }
 
@@ -146,4 +133,24 @@ class _AnimatedLoadingState extends State<_AnimatedLoading> with TickerProviderS
       ),
     );
   }
+}
+
+@AppPreview(group: 'Async Image', name: 'Default', size: Size.square(300))
+Widget asyncImagePreview() {
+  return const AsyncImage('https://picsum.photos/300');
+}
+
+@AppPreview(group: 'Async Image', name: 'Rounded', size: Size.square(300))
+Widget asyncImageRoundedPreview() {
+  return const AsyncImage('https://picsum.photos/300', radius: BorderRadius.all(Radius.circular(8)));
+}
+
+@AppPreview(group: 'Async Image', name: 'Loading', size: Size.square(300))
+Widget asyncImageLoadingPreview() {
+  return const SizedBox.expand(child: _AnimatedLoading());
+}
+
+@AppPreview(group: 'Async Image', name: 'Error', size: Size.square(300))
+Widget asyncImageErrorPreview() {
+  return const AsyncImage('', errorIconSize: 60);
 }

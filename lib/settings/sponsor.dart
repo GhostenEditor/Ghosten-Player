@@ -5,7 +5,6 @@ import '../../components/components.dart';
 import '../../constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
-import '../adaptive/adaptive.dart';
 
 class SettingsSponsor extends StatelessWidget {
   const SettingsSponsor({super.key});
@@ -77,11 +76,7 @@ class SettingsSponsor extends StatelessWidget {
   }
 
   Future<List<String>> _getSponsorList(BuildContext context) async {
-    try {
-      final Response<String> resp = await cacheHttpClient.get<String>(sponsorUrl);
-      return resp.data?.split('\n').where((s) => s.trim().isNotEmpty).toList() ?? [];
-    } catch (e) {
-      rethrow;
-    }
+    final Response<String> resp = await cacheHttpClient.get<String>(sponsorUrl);
+    return resp.data?.split('\n').where((s) => s.trim().isNotEmpty).toList() ?? [];
   }
 }

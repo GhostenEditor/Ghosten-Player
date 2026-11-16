@@ -4,7 +4,6 @@ import 'package:rxdart/rxdart.dart';
 
 import '../../components/components.dart';
 import '../../l10n/app_localizations.dart';
-import '../adaptive/adaptive.dart';
 
 class SettingsDiagnostics extends StatelessWidget {
   const SettingsDiagnostics({super.key});
@@ -47,10 +46,14 @@ class SettingsDiagnostics extends StatelessWidget {
                 if (snapshot.connectionState == ConnectionState.done) {
                   if (snapshot.requireData.every((item) => item.status == NetworkDiagnosticsStatus.success)) {
                     return ListTile(
+                      dense: true,
+                      enabled: false,
                       title: Text(AppLocalizations.of(context)!.networkStatus(NetworkDiagnosticsStatus.success.name)),
                     );
                   } else {
                     return ListTile(
+                      dense: true,
+                      enabled: false,
                       title: Text(AppLocalizations.of(context)!.networkStatus(NetworkDiagnosticsStatus.fail.name)),
                     );
                   }

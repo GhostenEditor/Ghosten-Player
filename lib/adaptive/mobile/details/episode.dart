@@ -14,29 +14,31 @@ class EpisodePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ViewModelConsumer<EpisodeViewModel, TVEpisode>(
+      useScaffold: true,
       builder: (context, item, _) => DetailScaffold(
         onRefresh: () async => context.read<EpisodeViewModel>(),
         themeColor: item.themeColor,
-        imageAspectRatio: 16 / 10,
         menus: EpisodeMenu(item),
         slivers: [
           SliverSafeArea(
             sliver: SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
               sliver: SliverToBoxAdapter(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 360),
-                    child: AspectRatio(
-                      aspectRatio: 16 / 9,
-                      child: Card(
-                        child: item.poster != null
-                            ? AsyncImage(item.poster!, viewable: true)
-                            : Icon(
-                                Icons.image_outlined,
-                                color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                                size: 80,
-                              ),
+                child: Builder(
+                  builder: (context) => Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 360),
+                      child: AspectRatio(
+                        aspectRatio: 16 / 9,
+                        child: Card(
+                          child: item.poster != null
+                              ? AsyncImage(item.poster!, viewable: true)
+                              : Icon(
+                                  Icons.image_outlined,
+                                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
+                                  size: 80,
+                                ),
+                        ),
                       ),
                     ),
                   ),

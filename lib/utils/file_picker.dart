@@ -4,7 +4,6 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart' hide ListTile;
 import 'package:flutter/services.dart';
 
-import '../adaptive/adaptive.dart';
 import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import 'date_time.dart';

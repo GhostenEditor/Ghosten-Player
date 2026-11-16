@@ -1,6 +1,7 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
+import '../constants.dart';
 import '../l10n/app_localizations.dart';
 import '../utils/utils.dart';
 
@@ -13,6 +14,7 @@ class RecommendationSubtitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations localizations = AppLocalizations.of(context)!;
     return Text.rich(
       overflow: .ellipsis,
       style: style,
@@ -25,8 +27,8 @@ class RecommendationSubtitle extends StatelessWidget {
               child: Icon(Icons.calendar_month_rounded, size: iconSize, color: style?.color),
             ),
           ),
-          TextSpan(text: item.airDate?.format() ?? AppLocalizations.of(context)!.tagUnknown),
-          const TextSpan(text: '  ·  '),
+          TextSpan(text: item.airDate?.format() ?? localizations.tagUnknown),
+          const TextSpan(text: dotSeparator),
           WidgetSpan(
             alignment: .middle,
             child: Padding(
@@ -34,9 +36,9 @@ class RecommendationSubtitle extends StatelessWidget {
               child: Icon(Icons.star, color: Theme.of(context).colorScheme.primary, size: iconSize),
             ),
           ),
-          TextSpan(text: item.voteAverage?.toStringAsFixed(1) ?? AppLocalizations.of(context)!.tagUnknown),
-          const TextSpan(text: '  ·  '),
-          TextSpan(text: AppLocalizations.of(context)!.seriesStatus(item.status.name)),
+          TextSpan(text: item.voteAverage?.toStringAsFixed(1) ?? localizations.tagUnknown),
+          const TextSpan(text: dotSeparator),
+          TextSpan(text: localizations.seriesStatus(item.status.name)),
         ],
       ),
     );

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../components/components.dart ';
+import '../components/components.dart';
 
 class ViewModelConsumer<V extends ViewModelBase<T>, T> extends StatelessWidget {
   const ViewModelConsumer({
@@ -74,15 +74,11 @@ class ListViewModelConsumer<V extends ListViewModelBase<T>, T> extends Stateless
           ConnectionState.none => noData,
           ConnectionState.waiting || ConnectionState.active =>
             snapshot.hasData
-                ? snapshot.requireData.isNotEmpty
-                      ? builder(context, snapshot.requireData, child)
-                      : noData
+                ? builder(context, snapshot.requireData, child)
                 : _Loading(useScaffold: useScaffold, loadingBuilder: loadingBuilder),
           ConnectionState.done =>
             snapshot.hasData
-                ? snapshot.requireData.isNotEmpty
-                      ? builder(context, snapshot.requireData, child)
-                      : noData
+                ? builder(context, snapshot.requireData, child)
                 : useScaffold
                 ? Scaffold(
                     appBar: AppBar(),

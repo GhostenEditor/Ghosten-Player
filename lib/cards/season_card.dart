@@ -1,10 +1,10 @@
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../adaptive/adaptive.dart';
-import '../components/components.dart ';
+import '../components/components.dart';
 import '../l10n/app_localizations.dart';
 import '../menus/season.dart';
+import '../models/models.dart';
 import '../utils/utils.dart';
 import 'media_card.dart';
 
@@ -34,7 +34,10 @@ class SeasonCard extends MediaCard<TVSeason> {
             _ => TextAlign.center,
           },
         ),
-        onTap: () => context.pushNamed(.detailSeason, arguments: {'id': item.id, 'data': item}),
+        onTap: () => context.pushNamed(
+          .detailSeason,
+          arguments: DetailData(id: item.id, data: item),
+        ),
         onLongPress: () => context.showContextMenu(SeasonMenu(item).buildSettingItems(context)),
       ),
     );
