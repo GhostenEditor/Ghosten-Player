@@ -8,6 +8,7 @@
 
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"/>
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" android:minSdkVersion="30"/>
@@ -21,7 +22,8 @@
             android:banner="@drawable/ic_banner"
             android:requestLegacyExternalStorage="true"
             android:usesCleartextTraffic="true"
-            android:enableOnBackInvokedCallback="true">
+            android:enableOnBackInvokedCallback="true"
+            android:allowBackup="false">
         <activity
                 android:name=".MainActivity"
                 android:exported="true"
@@ -59,9 +61,9 @@
                 <data android:host="player"/>
             </intent-filter>
         </activity>
-        <meta-data
+        <!-- <meta-data
                 android:name="io.flutter.embedding.android.EnableImpeller"
-                android:value="false"/>
+                android:value="false"/>-->
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -1,11 +1,11 @@
 {
   "name": "Ghosten Player",
-  "short_name": "Ghosten",
+  "short_name": "Ghosten Player",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0175C2",
   "theme_color": "#0175C2",
-  "description": "Ghosten Player",
+  "description": "Ghosten Player: A Video Player",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

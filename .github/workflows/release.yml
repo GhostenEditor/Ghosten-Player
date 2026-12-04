@@ -20,7 +20,7 @@ jobs:
 
       - uses: subosito/flutter-action@v1
         with:
-          flutter-version: '3.32.8'
+          flutter-version: '3.50.1'
 
       - run: flutter pub get
 
@@ -39,21 +39,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.TOKEN }}
-          run-id: ${{ secrets.MEDIA3_RUN_ID }}
-          repository: ${{ secrets.MEDIA3_REPOSITORY }}
-
-      - name: Download Libraries
-        uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ secrets.TOKEN }}
-          run-id: ${{ secrets.API_RUN_ID }}
-          repository: ${{ secrets.API_REPOSITORY }}
+          run-id: ${{ vars.MEDIA3_RUN_ID }}
+          repository: GhostenEditor/Ghosten-Player
 
       - name: Move Libraries
         run: |
           mkdir android/app/libs
           mv media3-extension/* android/app/libs
-          mv api/* android/app/libs
 
       - name: Extract version from tag
         run: |
@@ -67,7 +59,7 @@ jobs:
           build_number=$(($MAJOR * 10000 + $MINOR * 100 + $PATCH))
           echo "BUILD_NUMBER=$build_number" >> $GITHUB_ENV
 
-      - name: Build Mobile apk
+      - name: Build TV apk
         run: |
           flutter build apk \
           --split-per-abi \
@@ -78,12 +70,14 @@ jobs:
           --build-number=${{ env.BUILD_NUMBER }} \
           --dart-define=BUILD_DATE=$(date "+%F") \
           --dart-define=BUILD_VERSION=${{ env.VERSION }} \
-          --flavor=mobile
+          --dart-define=IS_TV_VERSION=true
 
-      - run: |
-          sed -i '918a\rect = rect.inflate(96);' ${{ env.FLUTTER_ROOT }}/packages/flutter/lib/src/rendering/viewport.dart
+      - name: Rename Android APK
+        run: |
+          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-arm64-v8a-tv.apk
+          mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-armeabi-v7a-tv.apk
 
-      - name: Build TV apk
+      - name: Build Mobile apk
         run: |
           flutter build apk \
           --target=lib/main_tv.dart \
@@ -94,13 +88,12 @@ jobs:
           --build-name=${{ env.VERSION }} \
           --build-number=${{ env.BUILD_NUMBER }} \
           --dart-define=BUILD_DATE=$(date "+%F") \
-          --dart-define=BUILD_VERSION=${{ env.VERSION }} \
-          --flavor=tv
+          --dart-define=BUILD_VERSION=${{ env.VERSION }}
 
       - name: Rename Android APK
         run: |
-          mv build/app/outputs/flutter-apk/app-arm64-v8a-mobile-release.apk build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
-          mv build/app/outputs/flutter-apk/app-armeabi-v7a-mobile-release.apk build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+          mv build/app/outputs/flutter-apk/app-arm64-v8a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-arm64-v8a.apk
+          mv build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk build/app/outputs/flutter-apk/ghosten-player-${{ env.VERSION }}-armeabi-v7a.apk
 
       - name: Push APK to Releases
         uses: softprops/action-gh-release@v2
@@ -111,7 +104,7 @@ jobs:
           draft: true
           generate_release_notes: true
           prerelease: false
-          files: build/app/outputs/flutter-apk/app-arm*-release.apk
+          files: build/app/outputs/flutter-apk/*.apk
           append_body: true
           body: |
             ${{vars.RELEASE_NOTE_PREFIX}}
@@ -127,7 +120,7 @@ jobs:
             ## 🚀 Improvement
             
             1. 
-          
+            
             ## 📣 Breaking Change
             
             1. 

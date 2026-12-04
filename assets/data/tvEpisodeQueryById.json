@@ -1,0 +1,648 @@
+[
+  105,
+  "缘壹零式",
+  "https://media.themoviedb.org/t/p/w1280_and_h720_face/uvT1yTTx3rfAIP8AtqxtSM0ZxRB.jpg",
+  "https://media.themoviedb.org/t/p/w500/smfxQbCdaDabVixliLLWGyM7YuG.png",
+  "https://media.themoviedb.org/t/p/w1920_and_h800_multi_faces/3GQKYh6Trm8pxd2AypovoYQf4Ay.jpg",
+  11581123,
+  false,
+  false,
+  "因刀刃破损而惹怒了钢铁冢的炭治郎，与祢豆子一起前往刀匠们居住的村庄。在对鬼杀队士来说重要的据点之一，深藏的刀匠的村落，炭治郎与同期的不死川玄弥，恋柱·甘露寺蜜璃再会。从蜜璃那里听到秘密武器存在的炭治郎在山中寻找的时候，发现霞柱·时透无一郎和村子里的少年在争论着什么……",
+  "2026-10-18T14:27:53Z",
+  [
+    [
+      2156,
+      "花江夏树",
+      "Acting",
+      "花江夏樹",
+      false,
+      2,
+      "Tanjirō Kamado (voice)",
+      "https://media.themoviedb.org/t/p/w300_and_h450_face/alTb0DlcPIbcwM08WSmxFai58sd.jpg",
+      null,
+      3.4214000701904297,
+      [
+        0,
+        "1256603",
+        null
+      ]
+    ]
+  ],
+  [
+    [
+      2860,
+      "宇田明彦",
+      "宇田明彦",
+      false,
+      2,
+      "Director",
+      "Visual Effects",
+      "Directing",
+      null,
+      null,
+      0.767799973487854,
+      [
+        0,
+        "1613689",
+        null
+      ]
+    ],
+    [
+      2862,
+      "Reo Kagami",
+      "Reo Kagami",
+      false,
+      1,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.536300003528595,
+      [
+        0,
+        "2822741",
+        null
+      ]
+    ],
+    [
+      2861,
+      "Yusuke Ogura",
+      "Yusuke Ogura",
+      false,
+      2,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.5013999938964844,
+      [
+        0,
+        "2822738",
+        null
+      ]
+    ],
+    [
+      2863,
+      "松井瑠生",
+      "松井瑠生",
+      false,
+      0,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.5662000179290771,
+      [
+        0,
+        "2989692",
+        null
+      ]
+    ],
+    [
+      2864,
+      "佐藤哲人",
+      "佐藤哲人",
+      false,
+      2,
+      "Animation Director",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.6646999716758728,
+      [
+        0,
+        "1620252",
+        null
+      ]
+    ],
+    [
+      2706,
+      "卫藤功二",
+      "衛藤功二",
+      false,
+      2,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.5892999768257141,
+      [
+        0,
+        "1783862",
+        null
+      ]
+    ],
+    [
+      2708,
+      "鬼头裕子",
+      "Yuko Kito",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.6046000123023987,
+      [
+        0,
+        "3110662",
+        null
+      ]
+    ],
+    [
+      2707,
+      "桦泽侑里",
+      "樺澤侑里",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.826200008392334,
+      [
+        0,
+        "2650830",
+        null
+      ]
+    ],
+    [
+      2852,
+      "大曲健克",
+      "大曲健克",
+      false,
+      2,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.48260000348091125,
+      [
+        0,
+        "2822749",
+        null
+      ]
+    ],
+    [
+      2723,
+      "海老泽一男",
+      "海老沢一男",
+      false,
+      2,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.7558000087738037,
+      [
+        0,
+        "1698",
+        null
+      ]
+    ],
+    [
+      2866,
+      "Aya Hanzawa",
+      "Aya Hanzawa",
+      false,
+      1,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.5080999732017517,
+      [
+        0,
+        "2822809",
+        null
+      ]
+    ],
+    [
+      2868,
+      "首藤志保里",
+      "首藤志保里",
+      false,
+      1,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.6543999910354614,
+      [
+        0,
+        "2822814",
+        null
+      ]
+    ],
+    [
+      2865,
+      "旗野遊史郎",
+      "旗野遊史郎",
+      false,
+      2,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.4652999937534332,
+      [
+        0,
+        "2822743",
+        null
+      ]
+    ],
+    [
+      2869,
+      "西尾聡美",
+      "西尾聡美",
+      false,
+      1,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.5871000289916992,
+      [
+        0,
+        "2870742",
+        null
+      ]
+    ],
+    [
+      2867,
+      "井上真秀",
+      "井上真秀",
+      false,
+      1,
+      "Key Animation",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.6542999744415283,
+      [
+        0,
+        "2870737",
+        null
+      ]
+    ],
+    [
+      2718,
+      "日高绫美",
+      "日高綾美",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.666100025177002,
+      [
+        0,
+        "2499829",
+        null
+      ]
+    ],
+    [
+      2709,
+      "真锅和棋",
+      "Wago Manabe",
+      false,
+      0,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.4528000056743622,
+      [
+        0,
+        "2825113",
+        null
+      ]
+    ],
+    [
+      2720,
+      "Satomi Gunji",
+      "Satomi Gunji",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.46299999952316284,
+      [
+        0,
+        "3110670",
+        null
+      ]
+    ],
+    [
+      2709,
+      "真锅和棋",
+      "Wago Manabe",
+      false,
+      0,
+      "Assistant Art Director",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.4528000056743622,
+      [
+        0,
+        "2825113",
+        null
+      ]
+    ],
+    [
+      2714,
+      "Sakiko Miura",
+      "Sakiko Miura",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.43149998784065247,
+      [
+        0,
+        "3110668",
+        null
+      ]
+    ],
+    [
+      2712,
+      "加藤弓绘",
+      "Yumie Katou",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.4180999994277954,
+      [
+        0,
+        "2825117",
+        null
+      ]
+    ],
+    [
+      6257,
+      "Rima Nishinaka",
+      "Rima Nishinaka",
+      false,
+      1,
+      "Compositing Artist",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.3407000005245209,
+      [
+        0,
+        "3163610",
+        null
+      ]
+    ],
+    [
+      6258,
+      "林龙太",
+      "林竜太",
+      false,
+      2,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.3824000060558319,
+      [
+        0,
+        "3268192",
+        null
+      ]
+    ],
+    [
+      2873,
+      "臼田真弓",
+      "臼田真弓",
+      false,
+      1,
+      "Background Designer",
+      "Art",
+      "Art",
+      null,
+      null,
+      0.6503999829292297,
+      [
+        0,
+        "3268194",
+        null
+      ]
+    ],
+    [
+      6259,
+      "Yuka Adachi",
+      "Yuka Adachi",
+      false,
+      0,
+      "Compositing Artist",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.19220000505447388,
+      [
+        0,
+        "3163704",
+        null
+      ]
+    ],
+    [
+      2872,
+      "Hiromu Ishida",
+      "Hiromu Ishida",
+      false,
+      0,
+      "3D Animator",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.44940000772476196,
+      [
+        0,
+        "3163701",
+        null
+      ]
+    ],
+    [
+      2870,
+      "佐藤号宙",
+      "佐藤号宙",
+      false,
+      2,
+      "Compositing Artist",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.7414000034332275,
+      [
+        0,
+        "3163676",
+        null
+      ]
+    ],
+    [
+      6260,
+      "松田成志",
+      "松田成志",
+      false,
+      2,
+      "Compositing Artist",
+      "Camera",
+      "Visual Effects",
+      null,
+      null,
+      0.47269999980926514,
+      [
+        0,
+        "1613623",
+        null
+      ]
+    ],
+    [
+      2871,
+      "Daiki Teppozuka",
+      "Daiki Teppozuka",
+      false,
+      2,
+      "Compositing Artist",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.4848000109195709,
+      [
+        0,
+        "2825084",
+        null
+      ]
+    ],
+    [
+      6261,
+      "Soichiro Iwata",
+      "Soichiro Iwata",
+      false,
+      2,
+      "Compositing Artist",
+      "Visual Effects",
+      "Visual Effects",
+      null,
+      null,
+      0.2831000089645386,
+      [
+        0,
+        "3163699",
+        null
+      ]
+    ]
+  ],
+  null,
+  2,
+  4,
+  12,
+  14,
+  "鬼灭之刃",
+  "刀匠村篇",
+  null,
+  null,
+  null,
+  false,
+  "db42329bb46d42f9bc2c0790e6175320",
+  1440000,
+  [
+    [
+      384,
+      "浪川大辅",
+      "Acting",
+      "浪川大輔",
+      false,
+      2,
+      "Hotaru Haganezuka (voice)",
+      "https://media.themoviedb.org/t/p/w300_and_h450_face/iw0X8oDutxaBAri3Ifga8nhdUJK.jpg",
+      null,
+      2.6956000328063965,
+      [
+        0,
+        "110665",
+        null
+      ]
+    ],
+    [
+      2694,
+      "村濑步",
+      "Acting",
+      "村瀬歩",
+      false,
+      2,
+      "Kotetsu (voice)",
+      "https://media.themoviedb.org/t/p/w300_and_h450_face/3aGM6KpcCIEKOXP9510tzaKc8uw.jpg",
+      null,
+      2.6187000274658203,
+      [
+        0,
+        "1325230",
+        null
+      ]
+    ],
+    [
+      639,
+      "钉宫理惠",
+      "Acting",
+      "釘宮理恵",
+      false,
+      1,
+      "Kasugai Crow (voice)",
+      "https://media.themoviedb.org/t/p/w300_and_h450_face/xHonhNFpTpz9zCVXLAF7D4OuHLv.jpg",
+      null,
+      4.569699764251709,
+      [
+        0,
+        "83928",
+        null
+      ]
+    ]
+  ],
+  [
+    2023,
+    106
+  ],
+  [
+    0,
+    "85937",
+    1
+  ]
+]

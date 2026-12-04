@@ -3,12 +3,14 @@ name: Build Media3 Extension
 jobs:
   build:
     name: Build Media3 Extension
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - run: git clone https://github.com/androidx/media.git
 
       - working-directory: media
-        run: git checkout tags/1.8.0
+        run: git checkout tags/1.11.1
 
       - working-directory: media/libraries/decoder_av1/src/main/jni
         run: git clone https://github.com/google/cpu_features
@@ -30,8 +32,8 @@ jobs:
         with:
           cmake-version: '3.16.x'
 
-#      - working-directory: media
-#        run: ./gradlew :lib-decode-av1:build
+      - working-directory: media
+        run: ./gradlew :lib-decode-av1:assembleRelease
 
       - run: git clone https://github.com/FFmpeg/FFmpeg
 
@@ -41,7 +43,7 @@ jobs:
       - uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26c
+          ndk-version: r28c
           local-cache: true
 
       - working-directory: media
@@ -49,19 +51,19 @@ jobs:
           FFMPEG_MODULE_PATH="${{ github.workspace }}/media/libraries/decoder_ffmpeg/src/main"
           HOST_PLATFORM="linux-x86_64"
           ANDROID_ABI=21
-          ENABLED_DECODERS="vorbis,opus,flac,mp3,aac,ac3,eac3,dca"
+          ENABLED_DECODERS="vorbis,opus,flac,mp3,aac,ac3,eac3,dca,truehd"
           FFMPEG_PATH=${{ github.workspace }}/FFmpeg
           cd "${FFMPEG_MODULE_PATH}/jni"
           ln -s "$FFMPEG_PATH" ffmpeg
           ./build_ffmpeg.sh "${FFMPEG_MODULE_PATH}" "${{steps.setup-ndk.outputs.ndk-path}}" "${HOST_PLATFORM}" "${ANDROID_ABI}" "${ENABLED_DECODERS}"
           cd "${{ github.workspace }}/media"
-          ./gradlew :lib-decode-ffmpeg:build
+          ./gradlew :lib-decode-ffmpeg:assembleRelease
 
       - name: Copy Artifacts
         run: |
           mkdir artifacts
           cp media/libraries/decoder_ffmpeg/buildout/outputs/aar/lib-decoder-ffmpeg-release.aar artifacts/
-#          cp media/libraries/decoder_av1/buildout/outputs/aar/lib-decoder-av1-release.aar artifacts/
+          cp media/libraries/decoder_av1/buildout/outputs/aar/lib-decoder-av1-release.aar artifacts/
 
       - name: Upload Artifacts
         uses: actions/upload-artifact@v4

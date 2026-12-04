@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -24,21 +25,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountUseProxy => 'Use Proxy';
 
   @override
-  String get actAs => 'as';
-
-  @override
-  String audioDecoder(String decoder) {
-    String _temp0 = intl.Intl.selectLogic(decoder, {
-      '1': 'Use Extension Decoder',
-      '0': 'Not Use Extension Decoder',
-      '2': 'Prefer to Use Extension Decoder',
-      'other': 'Unknown',
-    });
-    return '$_temp0';
+  String actAs(Object role) {
+    return 'as $role';
   }
-
-  @override
-  String get audioDecoderLabel => 'Audio Decode';
 
   @override
   String get autoCheckForUpdates => 'Auto Check For Updates';
@@ -83,6 +72,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get buttonDelete => 'Delete';
 
   @override
+  String get buttonDisable => 'Disable';
+
+  @override
   String get buttonDownload => 'Download';
 
   @override
@@ -90,6 +82,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buttonEditMetadata => 'Edit Metadata';
+
+  @override
+  String get buttonEnable => 'Enable';
 
   @override
   String get buttonExpectFavorite => 'Expect Favorite';
@@ -311,34 +306,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String errorCode(String code, Object message) {
     String _temp0 = intl.Intl.selectLogic(code, {
-      '30001': 'No target data selected, please select an item from the list and try again',
       '40000': 'Bad Request',
       '40001': 'The M3U file exceeds the parsing limit, please adjust the file and try again.',
       '40002': 'M3U file cannot be parsed, please check if the file is correct',
-      '40003': '',
-      '40004': 'Http Url invalid',
-      '40005': 'Unknown IO error: $message',
-      '40006': 'Duplicate data, insertion failed',
-      '40007': 'Other IO error: $message',
-      '40008': 'A failure to read or write bytes on an I/O stream',
-      '40009': 'JSON format syntax error: $message',
-      '40010': 'Data format error: $message',
-      '40011': 'Data missed: $message',
-      '40012': 'Data format error: $message',
-      '40013': 'Invalid Http Header Value: $message',
-      '40014': 'This DLNA Action is not supported',
-      '40015': 'Media file name is missing',
-      '40016': 'Wrong account type logged in',
-      '40017': 'Account data is missing',
-      '40018': 'Concurrency error',
-      '40019': 'Range access is not supported',
-      '40020': 'Aliyun async task failed',
-      '40021': 'File rename conflict',
-      '40022': 'Wrong Media library type',
-      '40023': 'Wrong filter type',
-      '40024': '',
-      '40025': 'Updated $message data, data update failed',
-      '40101': 'Login verification failed: $message',
+      '40003': 'Unknown IO error: $message',
+      '40004': 'Data Conflict',
+      '40005': 'Other IO error: $message',
+      '40006': 'JSON data error: $message',
+      '40007': '',
+      '40008': 'This DLNA Action is not supported',
+      '40009': 'This drive is not supported',
+      '40010': 'Storage Login Data Missed',
+      '40011': 'Concurrency error',
+      '40012': 'Range access is not supported',
+      '40013': 'Alipan async task failed',
+      '40014': 'File rename conflict',
+      '40015': '',
+      '40016': '',
+      '40017': '',
+      '40018': '',
+      '40019': '',
+      '40020': '',
+      '40021': '',
+      '40022': '',
+      '40100': 'Unauthorized',
+      '40101': 'Storage unauthorized: $message',
       '40102': 'Login failed, please confirm whether the Webdav address and account password are correct!',
       '40103': 'Server account error, please log in again!',
       '40301': 'Forbidden',
@@ -346,7 +338,11 @@ class AppLocalizationsEn extends AppLocalizations {
       '40402': 'Api Not Found',
       '40403': 'File Not Found',
       '40404': '$message',
+      '40405': 'No Palette Color',
+      '40406': 'No data found',
+      '40501': 'Method Not Allowed',
       '40800': 'Connect Timeout',
+      '40801': 'Connect Timeout',
       '42900': 'Too Many Requests',
       '50000': 'Internal Error',
       '50401': 'Gateway timeout',
@@ -367,6 +363,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorLoadData => 'Load data failed';
+
+  @override
+  String extensionRendererMode(String decoder) {
+    String _temp0 = intl.Intl.selectLogic(decoder, {
+      '1': 'Use Extension Decoder',
+      '0': 'Not Use Extension Decoder',
+      '2': 'Prefer to Use Extension Decoder',
+      'other': 'Unknown',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get extensionRendererModeLabel => 'Audio Decode';
 
   @override
   String fileCategory(String category) {
@@ -750,9 +760,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String seriesStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       'returningSeries': 'Returning Series',
+      'planned': 'Planned',
+      'inProduction': 'In Production',
       'ended': 'Ended',
+      'canceled': 'Canceled',
+      'pilot': 'Pilot',
+      'rumored': 'Rumored',
+      'postProduction': 'Post Production',
       'released': 'Released',
-      'other': '$status',
+      'other': 'Unknown',
     });
     return '$_temp0';
   }
@@ -787,6 +803,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionStatusUnknown => 'Unknown Error';
 
   @override
+  String get settingsGroupDataSettings => 'Data Settings';
+
+  @override
+  String get settingsGroupDisplaySettings => 'Display Settings';
+
+  @override
+  String get settingsGroupManagement => 'Management';
+
+  @override
+  String get settingsGroupMiscellaneous => 'Miscellaneous';
+
+  @override
+  String get settingsGroupPlay => 'Play';
+
+  @override
+  String get settingsGroupProxySettings => 'Proxy Settings';
+
+  @override
+  String get settingsGroupShortcutSettings => 'Shortcut Settings';
+
+  @override
+  String get settingsGroupTools => 'Tools';
+
+  @override
   String get settingsItemAccount => 'Account';
 
   @override
@@ -803,19 +843,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsItemAutoPlay => 'Auto Play';
 
   @override
+  String get settingsItemCookie => 'Cookie';
+
+  @override
   String get settingsItemDNS => 'DNS';
 
   @override
   String get settingsItemDataReset => 'Data Reset';
 
   @override
-  String get settingsItemDataSettings => 'Data Settings';
-
-  @override
   String get settingsItemDataSync => 'Data Sync';
-
-  @override
-  String get settingsItemDisplaySettings => 'Display Settings';
 
   @override
   String get settingsItemDisplaySize => 'Display Size';
@@ -848,7 +885,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsItemNfoEnabled => 'NFO Enabled';
 
   @override
-  String get settingsItemOthers => 'Others Settings';
+  String get settingsItemOthers => 'Other Settings';
 
   @override
   String get settingsItemPlayerHistory => 'Player History';
@@ -858,9 +895,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsItemPlayerSettings => 'Player Settings';
-
-  @override
-  String get settingsItemProxySettings => 'Proxy Settings';
 
   @override
   String get settingsItemScraperBehavior => 'Scraper Behavior';
@@ -873,9 +907,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsItemServer => 'Server Settings';
-
-  @override
-  String get settingsItemShortcutSettings => 'Shortcut Settings';
 
   @override
   String get settingsItemShortcuts => 'Shortcuts';
@@ -901,6 +932,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsItemTheme => 'Theme';
+
+  @override
+  String get settingsItemThemeColor => 'Theme Color';
 
   @override
   String get settingsItemTmdbEnabled => 'TMDB Enabled';
@@ -946,8 +980,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subtitleSettingWindowColor => 'Window Color';
 
   @override
-  String systemLanguage(String language) {
-    String _temp0 = intl.Intl.selectLogic(language, {'zh': '简体中文', 'en': 'English', 'other': 'Auto'});
+  String supportedLanguage(String language) {
+    String _temp0 = intl.Intl.selectLogic(language, {'zhCn': '简体中文', 'enUs': 'English', 'other': 'Auto'});
     return '$_temp0';
   }
 
@@ -987,22 +1021,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get tipsForCopiedSuccessfully => 'Copied successfully';
+  String get tipCopiedSuccessfully => 'Copied successfully';
 
   @override
-  String get tipsForDownload => 'Downloading...';
+  String get tipDownloading => 'Downloading...';
 
   @override
-  String get tipsStayTuned => 'Stay tuned!';
+  String get tipNoCastDevice => 'No Cast Device Found';
 
   @override
-  String get titleCast => 'Cast';
+  String get tipStayTuned => 'Stay tuned!';
 
   @override
-  String get titleCastCrew => 'Cast and Crew';
+  String get tipVersionDeprecated => 'The current version is too low, please update to the latest version';
 
   @override
-  String get titleCrew => 'Crew';
+  String get titleCasts => 'Casts';
+
+  @override
+  String get titleCastsCrews => 'Casts and Crews';
+
+  @override
+  String get titleCrews => 'Crews';
 
   @override
   String get titleEditM3U => 'Select a M3U File';
@@ -1014,10 +1054,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get titleEditSubtitle => 'Select a Subtitle File';
 
   @override
-  String get titleGenre => 'Genre';
+  String get titleGenres => 'Genres';
 
   @override
-  String get titleKeyword => 'Keyword';
+  String get titleKeywords => 'Keywords';
 
   @override
   String get titleMoreFrom => 'More From';
@@ -1092,7 +1132,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updating => 'Updating';
 
   @override
-  String get versionDeprecatedTip => 'The current version is too low, please update to the latest version';
+  String get videoAspectRatio => 'Video Aspect Ratio';
+
+  @override
+  String get videoResizeMode => 'Video Resize Mode';
 
   @override
   String get videoSettingsAudio => 'Audio';
@@ -1105,9 +1148,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get videoSettingsVideo => 'Video';
-
-  @override
-  String get videoSize => 'Video Size';
 
   @override
   String get watchNow => 'Watch Now';

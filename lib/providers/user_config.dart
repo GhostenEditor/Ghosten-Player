@@ -1,21 +1,9 @@
-import 'dart:math';
-
+import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 import 'package:scaled_app/scaled_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:video_player/player.dart';
 
 import '/utils/utils.dart';
-
-enum SystemLanguage {
-  zh,
-  en,
-  auto;
-
-  static SystemLanguage fromString(String? str) {
-    return SystemLanguage.values.firstWhere((element) => element.name == str, orElse: () => SystemLanguage.auto);
-  }
-}
 
 enum AutoUpdateFrequency {
   always,
@@ -38,37 +26,27 @@ extension FromString on ThemeMode {
 }
 
 class UserConfig extends ChangeNotifier {
-  UserConfig._fromPrefs(this.prefs)
-    : language = SystemLanguage.fromString(prefs.getString('system.language')),
+  UserConfig(this.prefs)
+    : language = SupportedLanguages.fromString(prefs.getString('system.language')),
       themeMode = FromString.fromString(prefs.getString('system.themeMode')),
+      themeColor = prefs.getInt('system.themeColor') ?? 0xFFFFFFFF,
       autoUpdateFrequency = AutoUpdateFrequency.fromString(prefs.getString('system.autoUpdateFrequency')),
       lastCheckUpdateTime = DateTime.tryParse(prefs.getString('system.lastCheckUpdateTime') ?? ''),
       updatePrerelease = prefs.getBool('system.updatePrerelease') ?? false,
       githubProxy = /*prefs.getString('system.githubProxy') ??*/ '',
-      autoPlay = prefs.getBool('playerConfig.autoPlay') ?? false,
-      autoPip = prefs.getBool('playerConfig.autoPip') ?? false,
-      playerType = PlayerType.fromString(prefs.getString('playerConfig.playerType')),
-      mpvVersion = prefs.getString('playerConfig.mpvVersion'),
-      autoForceLandscape = prefs.getBool('playerConfig.autoForceLandscape') ?? false,
-      displayScale = prefs.getDouble('system.displayScale') ?? 1;
+      displayScale = prefs.getDouble('system.displayScale') ?? 1,
+      showPerformanceOverlay = prefs.getBool('system.showPerformanceOverlay') ?? false;
   final SharedPreferences prefs;
-  SystemLanguage language;
+  SupportedLanguages language;
   ThemeMode themeMode;
+  int themeColor;
   AutoUpdateFrequency autoUpdateFrequency;
-  PlayerType playerType;
-  String? mpvVersion;
   bool updatePrerelease;
   String githubProxy;
   DateTime? lastCheckUpdateTime;
-  bool autoPlay;
-  bool autoForceLandscape;
-  bool autoPip;
-  double displayScale;
 
-  static Future<UserConfig> init() async {
-    final prefs = await SharedPreferences.getInstance();
-    return UserConfig._fromPrefs(prefs);
-  }
+  double displayScale;
+  bool showPerformanceOverlay;
 
   void setAutoUpdate(AutoUpdateFrequency f) {
     autoUpdateFrequency = f;
@@ -85,58 +63,36 @@ class UserConfig extends ChangeNotifier {
     prefs.setBool('system.updatePrerelease', updatePrerelease);
   }
 
-  void setAutoPlay(bool a) {
-    autoPlay = a;
-    notifyListeners();
-    prefs.setBool('playerConfig.autoPlay', autoPlay);
-  }
-
-  void setAutoForceLandscape(bool a) {
-    autoForceLandscape = a;
-    notifyListeners();
-    prefs.setBool('playerConfig.autoForceLandscape', autoForceLandscape);
-  }
-
-  void setAutoPip(bool a) {
-    autoPip = a;
-    notifyListeners();
-    prefs.setBool('playerConfig.autoPip', autoPip);
-  }
-
   void setTheme(ThemeMode themeMode) {
     this.themeMode = themeMode;
     notifyListeners();
     prefs.setString('system.themeMode', themeMode.name);
   }
 
-  void setLanguage(SystemLanguage language) {
+  void setThemeColor(int themeColor) {
+    this.themeColor = themeColor;
+    notifyListeners();
+    prefs.setInt('system.themeColor', themeColor);
+  }
+
+  void setLanguage(SupportedLanguages language) {
     this.language = language;
     notifyListeners();
     prefs.setString('system.language', language.name);
   }
 
-  void setPlayerType(PlayerType playerType) {
-    this.playerType = playerType;
-    notifyListeners();
-    prefs.setString('playerConfig.playerType', playerType.name);
-  }
-
-  void setMpvVersion(String? mpvVersion) {
-    this.mpvVersion = mpvVersion;
-    notifyListeners();
-    if (mpvVersion != null) {
-      prefs.setString('playerConfig.mpvVersion', mpvVersion);
-    } else {
-      prefs.remove('playerConfig.mpvVersion');
-    }
-  }
-
   void setDisplayScale(double s) {
     if (displayScale != s) {
       displayScale = s;
-      ScaledWidgetsFlutterBinding.instance.scaleFactor = (deviceSize) => max(1, deviceSize.width / 1140) * displayScale;
+      ScaledWidgetsFlutterBinding.instance.scaleFactor = (deviceSize) => displayScale;
       prefs.setDouble('system.displayScale', displayScale);
     }
+  }
+
+  void setShowPerformanceOverlay(bool showPerformanceOverlay) {
+    this.showPerformanceOverlay = showPerformanceOverlay;
+    notifyListeners();
+    prefs.setBool('system.showPerformanceOverlay', showPerformanceOverlay);
   }
 
   bool shouldCheckUpdate() {
@@ -168,9 +124,9 @@ class UserConfig extends ChangeNotifier {
 
   Locale? get locale {
     return switch (language) {
-      SystemLanguage.zh => const Locale('zh', 'CN'),
-      SystemLanguage.en => const Locale('en', 'US'),
-      SystemLanguage.auto => null,
+      SupportedLanguages.zhCn => const Locale('zh', 'CN'),
+      SupportedLanguages.enUs => const Locale('en', 'US'),
+      SupportedLanguages.auto => null,
     };
   }
 }

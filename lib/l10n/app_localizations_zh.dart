@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -24,16 +25,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get accountUseProxy => '使用代理';
 
   @override
-  String get actAs => '饰演';
-
-  @override
-  String audioDecoder(String decoder) {
-    String _temp0 = intl.Intl.selectLogic(decoder, {'1': '启用拓展解码器', '0': '禁用拓展解码器', '2': '优先使用拓展解码器', 'other': '未知'});
-    return '$_temp0';
+  String actAs(Object role) {
+    return '饰演 $role';
   }
-
-  @override
-  String get audioDecoderLabel => '音频解码方式';
 
   @override
   String get autoCheckForUpdates => '自动检查更新';
@@ -78,6 +72,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get buttonDelete => '删除';
 
   @override
+  String get buttonDisable => '禁用';
+
+  @override
   String get buttonDownload => '下载';
 
   @override
@@ -85,6 +82,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get buttonEditMetadata => '编辑元数据';
+
+  @override
+  String get buttonEnable => '启用';
 
   @override
   String get buttonExpectFavorite => '未喜欢';
@@ -102,13 +102,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get buttonLastWatchedTime => '观看时间';
 
   @override
-  String get buttonMarkFavorite => '标记为喜欢';
+  String get buttonMarkFavorite => '标记喜欢';
 
   @override
-  String get buttonMarkNotPlayed => '标记为未观看';
+  String get buttonMarkNotPlayed => '取消标记已观看';
 
   @override
-  String get buttonMarkPlayed => '标记为已观看';
+  String get buttonMarkPlayed => '标记已观看';
 
   @override
   String get buttonMore => '更多';
@@ -304,34 +304,31 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String errorCode(String code, Object message) {
     String _temp0 = intl.Intl.selectLogic(code, {
-      '30001': '未选择目标数据，请从列表中选择一项后重试',
       '40000': '错误请求',
       '40001': 'M3U 文件超出解析限制，请调整文件后重试',
       '40002': 'M3U文件无法解析，请检查该文件是否正确',
-      '40003': '',
-      '40004': 'Http Url不正确',
-      '40005': '未知的IO错误: $message',
-      '40006': '数据重复，插入失败',
-      '40007': '其他IO错误: $message',
-      '40008': 'A failure to read or write bytes on an I/O stream',
-      '40009': 'JSON格式语法错误: $message',
-      '40010': '数据格式错误: $message',
-      '40011': '数据缺失: $message',
-      '40012': '数据格式错误: $message',
-      '40013': 'Invalid Http Header Value: $message',
-      '40014': '该DLNA Action不支持',
-      '40015': '媒体文件名缺失',
-      '40016': '登录的账号类型错误',
-      '40017': '账号数据缺失',
-      '40018': '并发数错误',
-      '40019': '不支持Range访问',
-      '40020': '阿里云盘异步任务失败',
-      '40021': '文件重命名冲突',
-      '40022': '媒体库类型错误',
-      '40023': '过滤类型错误',
-      '40024': '',
-      '40025': '更新了$message条数据，数据更新失败',
-      '40101': '登录验证失败: $message',
+      '40003': '未知的IO错误: $message',
+      '40004': '数据冲突',
+      '40005': '其他IO错误: $message',
+      '40006': 'JSON数据错误: $message',
+      '40007': '',
+      '40008': '该DLNA Action不支持',
+      '40009': '该驱动不支持',
+      '40010': '储存登录信息缺失',
+      '40011': '并发数错误',
+      '40012': '不支持Range访问',
+      '40013': '阿里云盘异步任务失败',
+      '40014': '文件重命名冲突',
+      '40015': '',
+      '40016': '',
+      '40017': '',
+      '40018': '',
+      '40019': '',
+      '40020': '',
+      '40021': '',
+      '40022': '',
+      '40100': '权限错误',
+      '40101': '储存权限错误: $message',
       '40102': '登录失败，请确认Webdav的地址以及账号密码是否正确!',
       '40103': 'Server 账号错误，请重新登录！',
       '40301': '禁止访问',
@@ -339,7 +336,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '40402': 'Api Not Found',
       '40403': '文件不存在',
       '40404': '$message',
+      '40405': '没有主题色',
+      '40406': '未查询到数据',
+      '40501': 'Method Not Allowed',
       '40800': '连接超时',
+      '40801': '连接超时',
       '42900': '请求太频繁',
       '50000': '内部错误',
       '50401': '网关超时',
@@ -354,12 +355,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String errorDetails(String code, Object message) {
-    String _temp0 = intl.Intl.selectLogic(code, {'other': ''});
+    String _temp0 = intl.Intl.selectLogic(code, {'other': '$message'});
     return '$_temp0';
   }
 
   @override
   String get errorLoadData => '数据获取失败';
+
+  @override
+  String extensionRendererMode(String decoder) {
+    String _temp0 = intl.Intl.selectLogic(decoder, {'1': '启用拓展解码器', '0': '禁用拓展解码器', '2': '优先使用拓展解码器', 'other': '未知'});
+    return '$_temp0';
+  }
+
+  @override
+  String get extensionRendererModeLabel => '拓展解码器';
 
   @override
   String fileCategory(String category) {
@@ -738,9 +748,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String seriesStatus(String status) {
     String _temp0 = intl.Intl.selectLogic(status, {
       'returningSeries': '回归剧',
+      'planned': '计划',
+      'inProduction': '拍摄中/制作中',
       'ended': '已完结',
+      'canceled': '已取消',
+      'pilot': '试播集',
+      'rumored': '传闻',
+      'postProduction': '后期制作',
       'released': '已上映',
-      'other': '$status',
+      'other': '未知',
     });
     return '$_temp0';
   }
@@ -775,6 +791,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sessionStatusUnknown => '未知错误';
 
   @override
+  String get settingsGroupDataSettings => '数据设置';
+
+  @override
+  String get settingsGroupDisplaySettings => '显示设置';
+
+  @override
+  String get settingsGroupManagement => '管理';
+
+  @override
+  String get settingsGroupMiscellaneous => '其他';
+
+  @override
+  String get settingsGroupPlay => '播放';
+
+  @override
+  String get settingsGroupProxySettings => '代理设置';
+
+  @override
+  String get settingsGroupShortcutSettings => '快捷键设置';
+
+  @override
+  String get settingsGroupTools => '工具';
+
+  @override
   String get settingsItemAccount => '账号管理';
 
   @override
@@ -790,19 +830,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsItemAutoPlay => '自动播放';
 
   @override
+  String get settingsItemCookie => 'Cookie';
+
+  @override
   String get settingsItemDNS => 'DNS';
 
   @override
   String get settingsItemDataReset => '数据重置';
 
   @override
-  String get settingsItemDataSettings => '数据设置';
-
-  @override
   String get settingsItemDataSync => '数据同步';
-
-  @override
-  String get settingsItemDisplaySettings => '显示设置';
 
   @override
   String get settingsItemDisplaySize => '显示大小';
@@ -847,9 +884,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsItemPlayerSettings => '播放设置';
 
   @override
-  String get settingsItemProxySettings => '代理设置';
-
-  @override
   String get settingsItemScraperBehavior => '刮削行为';
 
   @override
@@ -860,9 +894,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsItemServer => '远程服务器设置';
-
-  @override
-  String get settingsItemShortcutSettings => '快捷键设置';
 
   @override
   String get settingsItemShortcuts => '快捷键';
@@ -888,6 +919,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsItemTheme => '主题';
+
+  @override
+  String get settingsItemThemeColor => '主题色';
 
   @override
   String get settingsItemTmdbEnabled => 'TMDB 启用';
@@ -932,8 +966,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subtitleSettingWindowColor => '窗口颜色';
 
   @override
-  String systemLanguage(String language) {
-    String _temp0 = intl.Intl.selectLogic(language, {'zh': '简体中文', 'en': 'English', 'other': '自动'});
+  String supportedLanguage(String language) {
+    String _temp0 = intl.Intl.selectLogic(language, {'zhCn': '简体中文', 'enUs': 'English', 'other': '自动'});
     return '$_temp0';
   }
 
@@ -973,22 +1007,28 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get tipsForCopiedSuccessfully => '复制成功';
+  String get tipCopiedSuccessfully => '复制成功';
 
   @override
-  String get tipsForDownload => '后台下载中...';
+  String get tipDownloading => '后台下载中...';
 
   @override
-  String get tipsStayTuned => '敬请期待！';
+  String get tipNoCastDevice => '未搜索到投屏设备';
 
   @override
-  String get titleCast => '演员';
+  String get tipStayTuned => '敬请期待！';
 
   @override
-  String get titleCastCrew => '演职人员';
+  String get tipVersionDeprecated => '当前版本过低，请更新至最新版';
 
   @override
-  String get titleCrew => '工作人员';
+  String get titleCasts => '演员';
+
+  @override
+  String get titleCastsCrews => '演职人员';
+
+  @override
+  String get titleCrews => '工作人员';
 
   @override
   String get titleEditM3U => '选择M3U文件';
@@ -1000,10 +1040,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get titleEditSubtitle => '选择字幕文件';
 
   @override
-  String get titleGenre => '类型';
+  String get titleGenres => '类型';
 
   @override
-  String get titleKeyword => '关键词';
+  String get titleKeywords => '关键词';
 
   @override
   String get titleMoreFrom => '更多来自';
@@ -1072,7 +1112,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updating => '正在更新';
 
   @override
-  String get versionDeprecatedTip => '当前版本过低，请更新至最新版';
+  String get videoAspectRatio => '画面比例';
+
+  @override
+  String get videoResizeMode => '画面缩放模式';
 
   @override
   String get videoSettingsAudio => '音频';
@@ -1085,9 +1128,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get videoSettingsVideo => '视频';
-
-  @override
-  String get videoSize => '画面尺寸';
 
   @override
   String get watchNow => '继续观看';
