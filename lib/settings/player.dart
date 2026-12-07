@@ -58,11 +58,7 @@ class SettingsPlayer extends StatelessWidget {
         ListTile(
           title: Text(localizations.settingsItemPlayerKernel),
           trailing: playerConfig.playerType == PlayerType.mpv
-              ? Badge(
-                  label: const Text('Alpha'),
-                  offset: const Offset(0, -14),
-                  child: Text(localizations.playerType(playerConfig.playerType.name)),
-                )
+              ? Text(localizations.playerType(playerConfig.playerType.name))
               : Text(AppLocalizations.of(context)!.playerType(playerConfig.playerType.name)),
           onTap: () => context.pushNamed(.settingsPlayerKernel),
         ),

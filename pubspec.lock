@@ -13,8 +13,8 @@ packages:
     dependency: "direct main"
     description:
       path: api
-      ref: "v3.0.0"
-      resolved-ref: a37b65fbfa52eb3af6a7acadfb5688e69f59a5b0
+      ref: "v3.0.0-alpha.0"
+      resolved-ref: "12da79896f64d3c5045fe456ba24a1cc0311ebcc"
       url: "https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git"
     source: git
     version: "0.0.0"
@@ -38,8 +38,8 @@ packages:
     dependency: "direct main"
     description:
       path: bluetooth
-      ref: "v3.0.0"
-      resolved-ref: a37b65fbfa52eb3af6a7acadfb5688e69f59a5b0
+      ref: "v3.0.0-alpha.0"
+      resolved-ref: "12da79896f64d3c5045fe456ba24a1cc0311ebcc"
       url: "https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git"
     source: git
     version: "0.0.0"
@@ -231,8 +231,8 @@ packages:
     dependency: "direct main"
     description:
       path: file_picker
-      ref: "v3.0.0"
-      resolved-ref: a37b65fbfa52eb3af6a7acadfb5688e69f59a5b0
+      ref: "v3.0.0-alpha.0"
+      resolved-ref: "12da79896f64d3c5045fe456ba24a1cc0311ebcc"
       url: "https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git"
     source: git
     version: "0.0.0"
@@ -532,8 +532,8 @@ packages:
     dependency: "direct main"
     description:
       path: logger
-      ref: "v3.0.0"
-      resolved-ref: a37b65fbfa52eb3af6a7acadfb5688e69f59a5b0
+      ref: "v3.0.0-alpha.0"
+      resolved-ref: "12da79896f64d3c5045fe456ba24a1cc0311ebcc"
       url: "https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git"
     source: git
     version: "0.0.1"
@@ -1115,8 +1115,8 @@ packages:
     dependency: "direct main"
     description:
       path: video_player
-      ref: "v3.0.0"
-      resolved-ref: a37b65fbfa52eb3af6a7acadfb5688e69f59a5b0
+      ref: "v3.0.0-alpha.0"
+      resolved-ref: "12da79896f64d3c5045fe456ba24a1cc0311ebcc"
       url: "https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git"
     source: git
     version: "0.0.0"

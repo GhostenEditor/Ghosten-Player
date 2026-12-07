@@ -15,12 +15,12 @@ dependencies:
     git:
       url: https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git
       path: api
-      ref: v3.0.0
+      ref: v3.0.0-alpha.0
   bluetooth:
     git:
       url: https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git
       path: bluetooth
-      ref: v3.0.0
+      ref: v3.0.0-alpha.0
   cached_network_image: ^4.0.7
   collection: ^1.19.0
   crypto: ^3.0.8
@@ -32,7 +32,7 @@ dependencies:
     git:
       url: https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git
       path: file_picker
-      ref: v3.0.0
+      ref: v3.0.0-alpha.0
   file_selector: ^1.1.0
   flutter_archive: ^6.3.2
   flutter_cache_manager: ^3.4.5
@@ -46,7 +46,7 @@ dependencies:
     git:
       url: https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git
       path: logger
-      ref: v3.0.0
+      ref: v3.0.0-alpha.0
   markdown: ^7.3.1
   markdown_widget:
     git:
@@ -68,7 +68,7 @@ dependencies:
     git:
       url: https://github.com/GhostenEditor/Ghosten-Player-flutter-packages.git
       path: video_player
-      ref: v3.0.0
+      ref: v3.0.0-alpha.0
   volume_controller: ^3.4.1
   webview_cookie_manager_plus: ^2.0.18
   webview_flutter: ^4.4.1

@@ -73,7 +73,7 @@ class CastDevice extends PlayerBaseController {
   }
 
   Future<void> setUrl(Uri uri, {String? title, String playType = 'video'}) {
-    return Api.dlnaSetUri(id, uri, title: title, playType: playType).catchError(onError);
+    return Api.dlnaSetUri(id, uri, playType, title: title).catchError(onError);
   }
 
   Future<void> pause() async {
