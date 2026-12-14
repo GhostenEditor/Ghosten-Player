@@ -25,10 +25,12 @@ Future<UpdateData?> checkUpdate(bool prerelease) async {
     _ => '',
   };
   final arch = await PlatformApi.arch();
-  final url = latest.assets.firstWhereOrNull((item) => item.name == 'app-$arch$suffix-release.apk')?.url;
-  if (url != null && currentVersion < latest.version) {
+  final UpdateRespAsset? item =
+      latest.assets.firstWhereOrNull((item) => item.name == 'app-$arch$suffix-release.apk') ??
+      latest.assets.firstWhereOrNull((item) => item.name.endsWith('-$arch$suffix.apk'));
+  if (item?.url != null && currentVersion < latest.version) {
     return UpdateData(
-      url: url,
+      url: item!.url,
       version: latest.version,
       comment: data
           .where((el) => el.version > currentVersion)
