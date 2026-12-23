@@ -25,17 +25,27 @@ extension FromString on ThemeMode {
   }
 }
 
+const _kPrefix = 'system';
+const _kLanguage = '$_kPrefix.language';
+const _kThemeMode = '$_kPrefix.themeMode';
+const _kThemeColor = '$_kPrefix.themeColor';
+const _kAutoUpdateFrequency = '$_kPrefix.autoUpdateFrequency';
+const _kLastCheckUpdateTime = '$_kPrefix.lastCheckUpdateTime';
+const _kUpdatePrerelease = '$_kPrefix.updatePrerelease';
+const _kDisplayScale = '$_kPrefix.displayScale';
+const _kShowPerformanceOverlay = '$_kPrefix.showPerformanceOverlay';
+
 class UserConfig extends ChangeNotifier {
   UserConfig(this.prefs)
-    : language = SupportedLanguages.fromString(prefs.getString('system.language')),
-      themeMode = FromString.fromString(prefs.getString('system.themeMode')),
-      themeColor = prefs.getInt('system.themeColor') ?? 0xFFFFFFFF,
-      autoUpdateFrequency = AutoUpdateFrequency.fromString(prefs.getString('system.autoUpdateFrequency')),
-      lastCheckUpdateTime = DateTime.tryParse(prefs.getString('system.lastCheckUpdateTime') ?? ''),
-      updatePrerelease = prefs.getBool('system.updatePrerelease') ?? false,
+    : language = SupportedLanguages.fromString(prefs.getString(_kLanguage)),
+      themeMode = FromString.fromString(prefs.getString(_kThemeMode)),
+      themeColor = prefs.getInt(_kThemeColor) ?? 0xFFFFFFFF,
+      autoUpdateFrequency = AutoUpdateFrequency.fromString(prefs.getString(_kAutoUpdateFrequency)),
+      lastCheckUpdateTime = DateTime.tryParse(prefs.getString(_kLastCheckUpdateTime) ?? ''),
+      updatePrerelease = prefs.getBool(_kUpdatePrerelease) ?? false,
       githubProxy = /*prefs.getString('system.githubProxy') ??*/ '',
-      displayScale = prefs.getDouble('system.displayScale') ?? 1,
-      showPerformanceOverlay = prefs.getBool('system.showPerformanceOverlay') ?? false;
+      displayScale = prefs.getDouble(_kDisplayScale) ?? 1,
+      showPerformanceOverlay = prefs.getBool(_kShowPerformanceOverlay) ?? false;
   final SharedPreferences prefs;
   SupportedLanguages language;
   ThemeMode themeMode;
@@ -50,49 +60,49 @@ class UserConfig extends ChangeNotifier {
 
   void setAutoUpdate(AutoUpdateFrequency f) {
     autoUpdateFrequency = f;
-    prefs.setString('system.autoUpdateFrequency', autoUpdateFrequency.name);
+    prefs.setString(_kAutoUpdateFrequency, autoUpdateFrequency.name);
   }
 
-  void setGithubProxy(String proxy) {
-    githubProxy = proxy;
-    prefs.setString('system.githubProxy', githubProxy);
-  }
+  // void setGithubProxy(String proxy) {
+  //   githubProxy = proxy;
+  //   prefs.setString('system.githubProxy', githubProxy);
+  // }
 
   void setUpdatePrerelease(bool f) {
     updatePrerelease = f;
-    prefs.setBool('system.updatePrerelease', updatePrerelease);
+    prefs.setBool(_kUpdatePrerelease, updatePrerelease);
   }
 
   void setTheme(ThemeMode themeMode) {
     this.themeMode = themeMode;
     notifyListeners();
-    prefs.setString('system.themeMode', themeMode.name);
+    prefs.setString(_kThemeMode, themeMode.name);
   }
 
   void setThemeColor(int themeColor) {
     this.themeColor = themeColor;
     notifyListeners();
-    prefs.setInt('system.themeColor', themeColor);
+    prefs.setInt(_kThemeColor, themeColor);
   }
 
   void setLanguage(SupportedLanguages language) {
     this.language = language;
     notifyListeners();
-    prefs.setString('system.language', language.name);
+    prefs.setString(_kLanguage, language.name);
   }
 
   void setDisplayScale(double s) {
     if (displayScale != s) {
       displayScale = s;
       ScaledWidgetsFlutterBinding.instance.scaleFactor = (deviceSize) => displayScale;
-      prefs.setDouble('system.displayScale', displayScale);
+      prefs.setDouble(_kDisplayScale, displayScale);
     }
   }
 
   void setShowPerformanceOverlay(bool showPerformanceOverlay) {
     this.showPerformanceOverlay = showPerformanceOverlay;
     notifyListeners();
-    prefs.setBool('system.showPerformanceOverlay', showPerformanceOverlay);
+    prefs.setBool(_kShowPerformanceOverlay, showPerformanceOverlay);
   }
 
   bool shouldCheckUpdate() {
@@ -104,7 +114,7 @@ class UserConfig extends ChangeNotifier {
       case AutoUpdateFrequency.everyday:
         if (lastCheckUpdateTime == null || lastCheckUpdateTime!.add(const Duration(days: 1)) <= now) {
           lastCheckUpdateTime = now;
-          prefs.setString('system.lastCheckUpdateTime', lastCheckUpdateTime!.toString());
+          prefs.setString(_kLastCheckUpdateTime, lastCheckUpdateTime!.toString());
           return true;
         } else {
           return false;
@@ -112,7 +122,7 @@ class UserConfig extends ChangeNotifier {
       case AutoUpdateFrequency.everyWeek:
         if (lastCheckUpdateTime == null || lastCheckUpdateTime!.add(const Duration(days: 7)) <= now) {
           lastCheckUpdateTime = now;
-          prefs.setString('system.lastCheckUpdateTime', lastCheckUpdateTime!.toString());
+          prefs.setString(_kLastCheckUpdateTime, lastCheckUpdateTime!.toString());
           return true;
         } else {
           return false;
