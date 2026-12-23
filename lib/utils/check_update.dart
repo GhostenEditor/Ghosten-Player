@@ -19,7 +19,7 @@ Future<UpdateData?> checkUpdate(bool prerelease) async {
       .where((el) => prerelease || !el.prerelease);
 
   final UpdateResp latest = data.first;
-  final suffix = kIsTV ? '-tv' : '';
+  const suffix = kIsTV ? '-tv' : '';
   final String? arch = await PlatformApi.arch();
   final UpdateRespAsset? item = latest.assets.firstWhereOrNull((item) => item.name.endsWith('-$arch$suffix.apk'));
   if (item?.url != null && currentVersion < latest.version) {

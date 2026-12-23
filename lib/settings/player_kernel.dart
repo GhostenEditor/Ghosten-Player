@@ -62,11 +62,7 @@ class _SettingsPlayerKernelState extends State<SettingsPlayerKernel> {
               child: ExpansionTile(
                 leading: const SizedBox(width: 40, child: Radio(value: PlayerType.mpv, enabled: false)),
                 childrenPadding: SettingPageTheme.of(context).contentPadding,
-                title: Badge(
-                  label: const Text('Alpha'),
-                  offset: const Offset(-10, 4),
-                  child: Text(AppLocalizations.of(context)!.playerType(PlayerType.mpv.name)),
-                ),
+                title: Text(AppLocalizations.of(context)!.playerType(PlayerType.mpv.name)),
                 onExpansionChanged: (expanded) {
                   if (expanded) {
                     _getRemoteMpvLibs();

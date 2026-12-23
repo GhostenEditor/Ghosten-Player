@@ -27,6 +27,7 @@ class _SettingPageState extends State<SettingPage> {
   Widget build(BuildContext context) {
     assert(widget.child != null || widget.children != null);
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: (widget.title != null || widget.actions != null)
           ? AppBar(
               title: widget.title,

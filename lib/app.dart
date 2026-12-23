@@ -34,7 +34,7 @@ class _MainAppState extends State<MainApp> {
   static final _stream = ReplaySubject<ScheduleTaskEventData>(maxSize: 1)
     ..addStream(Api.scheduleTaskEvent())
     ..stream.asBroadcastStream();
-  final _snackBarCloseStream = StreamController<void>();
+  final _snackBarCloseStream = StreamController<bool>();
   StreamSubscription<void>? _subscription;
 
   @override
@@ -70,13 +70,13 @@ class _MainAppState extends State<MainApp> {
           _snackBarController = null;
         });
       }
-      if (data.subType == .done || data.subType == .error) {
-        _snackBarCloseStream.add(null);
-      }
+      _snackBarCloseStream.add(data.subType == .done || data.subType == .error);
     });
 
     _subscription = _snackBarCloseStream.stream
-        .switchMap((_) => Stream.fromFuture(Future.delayed(const Duration(seconds: 5))))
+        .switchMap(
+          (flag) => Stream.fromFuture(Future.delayed(flag ? const Duration(seconds: 5) : const Duration(seconds: 30))),
+        )
         .listen((_) => _snackBarController?.close());
   }
 

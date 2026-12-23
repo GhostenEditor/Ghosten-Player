@@ -4,25 +4,44 @@ import 'package:video_player/player.dart';
 
 import 'user_config.dart';
 
+const _kPrefix = 'playerConfig';
+const _kMedia3Prefix = 'media3';
+const _kMpvPrefix = 'mpv';
+const _kAutoPip = '$_kPrefix.autoPip';
+const _kPlayerType = '$_kPrefix.playerType';
+const _kThemeMode = '$_kPrefix.themeMode';
+const _kAutoForceLandscape = '$_kPrefix.autoForceLandscape';
+const _kFastForwardSpeed = '$_kPrefix.fastForwardSpeed';
+const _kShowThumbnails = '$_kPrefix.showThumbnails';
+const _kSubtitleSettings = '$_kPrefix.subtitleSettings';
+const _kShowLiteProgressbar = '$_kPrefix.showLiteProgressbar';
+const _kPreferredSubtitleLanguage = '$_kPrefix.preferredSubtitleLanguage';
+const _kPreferredAudioLanguage = '$_kPrefix.preferredAudioLanguage';
+const _kExtensionRendererMode = '$_kPrefix.$_kMedia3Prefix.extensionRendererMode';
+const _kEnableDecoderFallback = '$_kPrefix.$_kMedia3Prefix.enableDecoderFallback';
+const _kUseLibAss = '$_kPrefix.$_kMedia3Prefix.useLibAss';
+const _kMpvVersion = '$_kPrefix.$_kMpvPrefix.version';
+const _kHwdec = '$_kPrefix.$_kMpvPrefix.hwdec';
+
 class PlayerConfig extends ChangeNotifier {
   PlayerConfig(this.prefs)
-    : autoPip = prefs.getBool('playerConfig.autoPip') ?? false,
-      playerType = PlayerType.fromString(prefs.getString('playerConfig.playerType')),
-      themeMode = FromString.fromString(prefs.getString('playerConfig.themeMode')),
-      autoForceLandscape = prefs.getBool('playerConfig.autoForceLandscape') ?? false,
-      fastForwardSpeed = prefs.getInt('playerConfig.fastForwardSpeed') ?? 30,
-      showThumbnails = prefs.getBool('playerConfig.showThumbnails') ?? false,
-      extensionRendererMode = prefs.getInt('playerConfig.media3.extensionRendererMode') ?? 1,
-      enableDecoderFallback = prefs.getBool('playerConfig.media3.enableDecoderFallback') ?? false,
-      useLibAss = prefs.getBool('playerConfig.media3.useLibAss') ?? true,
-      mpvVersion = prefs.getString('playerConfig.mpv.version'),
-      hwdec = prefs.getBool('playerConfig.mpv.hwdec') ?? true,
+    : autoPip = prefs.getBool(_kAutoPip) ?? false,
+      playerType = PlayerType.fromString(prefs.getString(_kPlayerType)),
+      themeMode = FromString.fromString(prefs.getString(_kThemeMode)),
+      autoForceLandscape = prefs.getBool(_kAutoForceLandscape) ?? false,
+      fastForwardSpeed = prefs.getInt(_kFastForwardSpeed) ?? 30,
+      showThumbnails = prefs.getBool(_kShowThumbnails) ?? false,
+      extensionRendererMode = prefs.getInt(_kExtensionRendererMode) ?? 1,
+      enableDecoderFallback = prefs.getBool(_kEnableDecoderFallback) ?? false,
+      useLibAss = prefs.getBool(_kUseLibAss) ?? true,
+      mpvVersion = prefs.getString(_kMpvVersion),
+      hwdec = prefs.getBool(_kHwdec) ?? true,
       subtitleSettings =
-          prefs.getString('playerConfig.subtitleSettings')?.split(',').map(int.parse).toList() ??
+          prefs.getString(_kSubtitleSettings)?.split(',').map(int.parse).toList() ??
           [0xFFFFFFFF, 0xFF000000, 0, 0, 0xFFFFFFFF],
-      showLiteProgressbar = prefs.getBool('playerConfig.showLiteProgressbar') ?? false,
-      preferredSubtitleLanguage = prefs.getString('playerConfig.preferredSubtitleLanguage'),
-      preferredAudioLanguage = prefs.getString('playerConfig.preferredAudioLanguage');
+      showLiteProgressbar = prefs.getBool(_kShowLiteProgressbar) ?? false,
+      preferredSubtitleLanguage = prefs.getString(_kPreferredSubtitleLanguage),
+      preferredAudioLanguage = prefs.getString(_kPreferredAudioLanguage);
   final SharedPreferences prefs;
   int extensionRendererMode;
   int fastForwardSpeed;
@@ -52,58 +71,58 @@ class PlayerConfig extends ChangeNotifier {
   void setFastForwardSpeed(int speed) {
     fastForwardSpeed = speed;
     notifyListeners();
-    prefs.setInt('playerConfig.fastForwardSpeed', speed);
+    prefs.setInt(_kFastForwardSpeed, speed);
   }
 
   void setShowThumbnails(bool show) {
     showThumbnails = show;
     notifyListeners();
-    prefs.setBool('playerConfig.showThumbnails', show);
+    prefs.setBool(_kShowThumbnails, show);
   }
 
   void setSubtitleSettings(List<int> settings) {
     subtitleSettings = settings;
     notifyListeners();
-    prefs.setString('playerConfig.subtitleSettings', settings.join(','));
+    prefs.setString(_kSubtitleSettings, settings.join(','));
   }
 
   void setShowLiteProgressbar(bool show) {
     showLiteProgressbar = show;
     notifyListeners();
-    prefs.setBool('playerConfig.show', show);
+    prefs.setBool(_kShowLiteProgressbar, show);
   }
 
   void setPlayerType(PlayerType playerType) {
     this.playerType = playerType;
     notifyListeners();
-    prefs.setString('playerConfig.playerType', playerType.name);
+    prefs.setString(_kPlayerType, playerType.name);
   }
 
   void setAutoForceLandscape(bool a) {
     autoForceLandscape = a;
     notifyListeners();
-    prefs.setBool('playerConfig.autoForceLandscape', autoForceLandscape);
+    prefs.setBool(_kAutoForceLandscape, autoForceLandscape);
   }
 
   void setAutoPip(bool a) {
     autoPip = a;
     notifyListeners();
-    prefs.setBool('playerConfig.autoPip', autoPip);
+    prefs.setBool(_kAutoPip, autoPip);
   }
 
   void setTheme(ThemeMode themeMode) {
     this.themeMode = themeMode;
     notifyListeners();
-    prefs.setString('playerConfig.themeMode', themeMode.name);
+    prefs.setString(_kThemeMode, themeMode.name);
   }
 
   void setPreferredSubtitleLanguage(String? language) {
     preferredSubtitleLanguage = language;
     notifyListeners();
     if (language != null) {
-      prefs.setString('playerConfig.preferredSubtitleLanguage', language);
+      prefs.setString(_kPreferredSubtitleLanguage, language);
     } else {
-      prefs.remove('playerConfig.preferredSubtitleLanguage');
+      prefs.remove(_kPreferredSubtitleLanguage);
     }
   }
 
@@ -111,43 +130,43 @@ class PlayerConfig extends ChangeNotifier {
     preferredAudioLanguage = language;
     notifyListeners();
     if (language != null) {
-      prefs.setString('playerConfig.preferredAudioLanguage', language);
+      prefs.setString(_kPreferredAudioLanguage, language);
     } else {
-      prefs.remove('playerConfig.preferredAudioLanguage');
+      prefs.remove(_kPreferredAudioLanguage);
     }
   }
 
   void setExtensionRendererMode(int mode) {
     extensionRendererMode = mode;
     notifyListeners();
-    prefs.setInt('playerConfig.media3.extensionRendererMode', mode);
+    prefs.setInt(_kExtensionRendererMode, mode);
   }
 
   void setEnableDecoderFallback(bool enabled) {
     enableDecoderFallback = enabled;
     notifyListeners();
-    prefs.setBool('playerConfig.media3.enableDecoderFallback', enabled);
+    prefs.setBool(_kEnableDecoderFallback, enabled);
   }
 
   void setUseLibAss(bool enabled) {
     useLibAss = enabled;
     notifyListeners();
-    prefs.setBool('playerConfig.media3.useLibAss', enabled);
+    prefs.setBool(_kUseLibAss, enabled);
   }
 
   void setMpvVersion(String? mpvVersion) {
     this.mpvVersion = mpvVersion;
     notifyListeners();
     if (mpvVersion != null) {
-      prefs.setString('playerConfig.mpv.version', mpvVersion);
+      prefs.setString(_kMpvVersion, mpvVersion);
     } else {
-      prefs.remove('playerConfig.mpv.version');
+      prefs.remove(_kMpvVersion);
     }
   }
 
   void setHwdec(bool enabled) {
     hwdec = enabled;
     notifyListeners();
-    prefs.setBool('playerConfig.mpv.hwdec', enabled);
+    prefs.setBool(_kHwdec, enabled);
   }
 }

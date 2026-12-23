@@ -1,4 +1,4 @@
-bool kIsTV = false;
+const kIsTV = bool.fromEnvironment('IS_TV_VERSION');
 const alphaVersion = bool.fromEnvironment('ALPHA_VERSION');
 const appVersion = String.fromEnvironment('BUILD_VERSION', defaultValue: 'Dev');
 const buildDate = String.fromEnvironment('BUILD_DATE', defaultValue: '2024-03-12');

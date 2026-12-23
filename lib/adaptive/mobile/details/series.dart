@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../menus/series.dart';
-import '../../../previews/previews.dart';
 import '../../../view_models/view_models.dart';
 import 'components/components.dart';
 import 'titles/series.dart';

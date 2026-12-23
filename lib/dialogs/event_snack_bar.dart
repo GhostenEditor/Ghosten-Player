@@ -1,16 +1,40 @@
+import 'dart:async';
+
 import 'package:api/api.dart';
 import 'package:flutter/material.dart';
 
-import '../components/components.dart';
 import '../theme.dart';
 
 enum _SnackStatus { done, error, idle, loading }
 
-class EventSnackBar extends StatelessWidget {
+class EventSnackBar extends StatefulWidget {
   const EventSnackBar({super.key, required this.stream});
 
   final Stream<ScheduleTaskEventData> stream;
-  static ScheduleTaskEventData? _initialData;
+
+  @override
+  State<EventSnackBar> createState() => _EventSnackBarState();
+}
+
+class _EventSnackBarState extends State<EventSnackBar> {
+  ScheduleTaskEventData? _data;
+
+  StreamSubscription<void>? _subscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscription = widget.stream.listen((data) {
+      _data = data;
+      setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,20 +43,16 @@ class EventSnackBar extends StatelessWidget {
         Brightness.dark => lightTheme(),
         Brightness.light => darkTheme(),
       },
-      child: StreamBuilder(
-        initialData: _initialData,
-        stream: stream,
-        builder: (context, snapshot) {
+      child: Builder(
+        builder: (context) {
           late _SnackStatus status;
           Widget? title;
           Widget? content;
-
-          if (snapshot.hasData) {
-            final ScheduleTaskEventData data = snapshot.requireData;
-            _initialData = data;
+          final ScheduleTaskEventData? data = _data;
+          if (data != null) {
             switch (data.type) {
               case ScheduleTaskEventType.syncLibrary:
-                final d = data.data as List<dynamic>;
+                final d = LibrarySyncEventData.fromJson(data.data);
                 switch (data.subType) {
                   case ScheduleTaskEventStatus.idle:
                     status = _SnackStatus.idle;
@@ -40,37 +60,44 @@ class EventSnackBar extends StatelessWidget {
                   case ScheduleTaskEventStatus.update:
                     status = _SnackStatus.loading;
                     title = const Text('媒体库同步中');
-                    content = Text('已同步 ${d[0]} 个文件');
+                    content = Text('已同步 ${d.count} 个文件');
                   case ScheduleTaskEventStatus.done:
                     status = _SnackStatus.done;
                     title = const Text('媒体库同步完成');
-                    content = Text('已同步 ${d[0]} 个文件');
+                    content = Text('已同步 ${d.count} 个文件');
                   case ScheduleTaskEventStatus.error:
                     status = _SnackStatus.error;
                     title = const Text('媒体库同步失败');
-                    content = Text('已同步 ${d[0]} 个文件');
+                    content = Text('已同步 ${d.count} 个文件');
                 }
               case ScheduleTaskEventType.scrapeLibrary:
-                final d = data.data as List<dynamic>;
+                final d = LibraryScrapeEventData.fromJson(data.data);
                 switch (data.subType) {
                   case ScheduleTaskEventStatus.idle:
                     status = _SnackStatus.idle;
-                    title = const Text('媒体库刮削开始');
+                    title = Text('媒体库刮削开始: ${d.type.name}');
                   case ScheduleTaskEventStatus.update:
                     status = _SnackStatus.loading;
-                    title = const Text('媒体库刮削同步中');
-                    content = Text('正在刮削 ${d[1]}');
+                    title = Text('媒体库刮削中: ${d.type.name}');
+                    content = Row(
+                      crossAxisAlignment: .start,
+                      spacing: 4,
+                      children: [
+                        Expanded(child: Text('正在刮削: ${d.name ?? ''}')),
+                        Text('${d.success + d.failed} / ${d.total}'),
+                      ],
+                    );
                   case ScheduleTaskEventStatus.done:
                     status = _SnackStatus.done;
-                    title = const Text('媒体库刮削完成');
-                    content = Text('已刮削 ${d[0]} 个媒体');
+                    title = Text('媒体库刮削完成: ${d.type.name}');
+                    content = Text('已刮削 ${d.total} 个媒体');
                   case ScheduleTaskEventStatus.error:
                     status = _SnackStatus.error;
-                    title = const Text('媒体库刮削失败');
-                    content = Text('已刮削 ${d[0]} 个媒体');
+                    title = Text('媒体库刮削失败: ${d.type.name}');
+                    content = Text('已刮削 ${d.total} 个媒体');
                 }
               case ScheduleTaskEventType.palette:
-                final count = data.data as int;
+                final d = LibraryPaletteEventData.fromJson(data.data);
                 switch (data.subType) {
                   case ScheduleTaskEventStatus.idle:
                     status = _SnackStatus.idle;
@@ -78,20 +105,17 @@ class EventSnackBar extends StatelessWidget {
                   case ScheduleTaskEventStatus.update:
                     status = _SnackStatus.loading;
                     title = const Text('获取主题色中');
-                    content = Text('已获取 $count');
+                    content = Text('已获取, 成功：${d.success} 失败：${d.failed} / ${d.total}');
                   case ScheduleTaskEventStatus.done:
                     status = _SnackStatus.done;
                     title = const Text('获取主题色完成');
-                    content = Text('已获取 $count');
+                    content = Text('已获取，成功：${d.success} 失败：${d.failed} / ${d.total}');
                   case ScheduleTaskEventStatus.error:
                     status = _SnackStatus.error;
-                    title = const Text('媒体库刮削失败');
-                    content = Text('已获取 $count');
+                    title = const Text('获取主题色失败');
+                    content = Text('已获取，成功：${d.success} 失败：${d.failed} / ${d.total}');
                 }
             }
-          } else if (snapshot.hasError) {
-            status = _SnackStatus.error;
-            content = ErrorMessage(error: snapshot.error);
           } else {
             status = .loading;
           }
