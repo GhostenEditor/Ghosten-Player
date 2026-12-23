@@ -83,6 +83,7 @@ flutter:
   generate: true
   assets:
     - assets/images/
+    - assets/data/
   shaders:
     - shaders/translate_shadow.frag
     - shaders/gaussian_blur.frag

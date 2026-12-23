@@ -238,6 +238,9 @@ class PlayerPageRoute<T> extends MaterialPageRoute<T> {
             TargetPlatform.android: FadeForwardsPageTransitionsBuilder(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             ),
+            TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            ),
           },
         ).buildTransitions<T>(this, context, animation, ReverseAnimation(animation), child),
       ),
@@ -280,6 +283,10 @@ class FadeInPageRoute<T> extends MaterialPageRoute<T> {
     return const PageTransitionsTheme(
       builders: {
         TargetPlatform.android: SharedAxisPageTransitionsBuilder(
+          transitionType: .horizontal,
+          fillColor: Colors.transparent,
+        ),
+        TargetPlatform.windows: SharedAxisPageTransitionsBuilder(
           transitionType: .horizontal,
           fillColor: Colors.transparent,
         ),

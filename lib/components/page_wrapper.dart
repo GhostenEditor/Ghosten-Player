@@ -31,7 +31,7 @@ class PageWrapper extends StatelessWidget {
         : MediaQuery(
             data: MediaQuery.of(context)
                 .scale()
-                .copyWith(textScaler: _NoScaleTextScaler() /*, padding: const EdgeInsets.only(top: 36, bottom: 12)*/),
+                .copyWith(textScaler: _NoScaleTextScaler(), padding: const EdgeInsets.only(top: 36, bottom: 12)),
             child: ThemeBuilder(context.read<UserConfig>().themeColor, builder: (context) => child),
           );
   }

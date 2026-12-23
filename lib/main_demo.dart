@@ -23,29 +23,28 @@ void main(List<String> args) async {
   await Api.initialized(Client());
   PlatformApi.deviceType = DeviceType.other;
   final SharedPreferences prefs = await SharedPreferences.getInstance();
-  final userConfig = UserConfig(prefs);
-  final shortcutTV = ShortcutTV(prefs);
-  final playerConfig = PlayerConfig(prefs);
-  final functionConfig = FunctionConfig();
   runWidget(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => userConfig),
-        ChangeNotifierProvider(create: (_) => shortcutTV),
-        ChangeNotifierProvider(create: (_) => playerConfig),
-        ChangeNotifierProvider(create: (_) => functionConfig),
+        ChangeNotifierProvider(create: (_) => UserConfig(prefs)),
+        ChangeNotifierProvider(create: (_) => ShortcutTV(prefs)),
+        ChangeNotifierProvider(create: (_) => PlayerConfig(prefs)),
       ],
       child: MultiViewApp(
         viewBuilder: (BuildContext context) {
           final int viewId = View.of(context).viewId;
           final index = views.getInitialData(viewId)! as JSNumber;
-          kIsTV = index == 2;
-          return index != 2
-              ? Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Stack(
+          kIsTV = index.toDartInt == 2;
+          final Widget mainApp = ChangeNotifierProvider(
+            create: (_) => FunctionConfig(),
+            child: MainApp(key: ValueKey(kIsTV), initialized: true),
+          );
+          return Directionality(
+            textDirection: TextDirection.ltr,
+            child: !kIsTV
+                ? Stack(
                     children: [
-                      MainApp(key: ValueKey(kIsTV), initialized: true),
+                      mainApp,
                       IgnorePointer(
                         child: MaterialApp(
                           debugShowCheckedModeBanner: false,
@@ -55,9 +54,9 @@ void main(List<String> args) async {
                         ),
                       ),
                     ],
-                  ),
-                )
-              : MainApp(key: ValueKey(kIsTV), initialized: true);
+                  )
+                : mainApp,
+          );
         },
       ),
     ),
