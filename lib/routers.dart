@@ -19,6 +19,7 @@ import 'dialogs/timer_picker.dart';
 import 'home/home.dart';
 import 'medias/media_list.dart';
 import 'settings/about.dart';
+import 'settings/cookie.dart';
 import 'settings/diagnostics.dart';
 import 'settings/dns.dart';
 import 'settings/downloader.dart';
@@ -143,6 +144,7 @@ final Map<RouteName, Widget Function(BuildContext, dynamic)> _routesMap = {
   .settingsDnsEdit: (context, arguments) => SystemSettingsDNSEdit(item: arguments),
   .settingsHelp: (context, arguments) => HelpListViewModel().build(),
   .settingsHelpDetail: (context, arguments) => HelperDetail(page: arguments),
+  .settingsCookie: (context, arguments) => const SettingsCookie(),
   .settingsSponsor: (context, arguments) => const SettingsSponsor(),
   .settingsAbout: (context, arguments) => const SettingsAboutPage(),
   .settingsUpdater: (context, arguments) => const SettingsUpdater(),
@@ -192,6 +194,7 @@ RouteType getRouteType(RouteName routeName) => kIsTV
         .settingsServerAdd ||
         .settingsPlay ||
         .settingsDnsEdit ||
+        .settingsCookie ||
         .colorPicker => .modalBottomSheet,
         .castSearcher || .storagePicker => .modalBottomSheetWithHandle,
         .castPlayer => .modalBottomSheetFull,

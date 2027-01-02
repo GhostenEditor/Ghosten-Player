@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:animations/animations.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -130,7 +131,7 @@ class _PlayerControlsState extends State<PlayerControls> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: _scaffoldKey,
-      backgroundColor: Colors.transparent,
+      backgroundColor: kIsWeb ? null : Colors.transparent,
       endDrawerEnableOpenDragGesture: false,
       endDrawer: _buildDraw(context),
       resizeToAvoidBottomInset: false,

@@ -1,19 +1,11 @@
-import 'dart:io';
-
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart' hide ListTile, TextFormField;
-import 'package:flutter/services.dart';
+import 'package:flutter/material.dart' hide ListTile;
 import 'package:provider/provider.dart';
-import 'package:webview_cookie_manager_plus/webview_cookie_manager_plus.dart';
-import 'package:webview_flutter/webview_flutter.dart';
 
 import '../../constants.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/utils.dart';
 import '../components/components.dart';
-import '../platform_api.dart';
 import '../providers/function.dart';
-import '../validators/validators.dart';
 
 class SettingsHomePage extends StatelessWidget {
   const SettingsHomePage({super.key});
@@ -93,10 +85,7 @@ class SettingsHomePage extends StatelessWidget {
         ListTile(
           title: Text(localizations.settingsItemCookie),
           leading: const Icon(Icons.cookie_outlined),
-          onTap: () => Navigator.of(
-            context,
-            rootNavigator: true,
-          ).push(MaterialPageRoute(builder: (context) => const _CookiePage())),
+          onTap: () => context.pushNamed(.settingsCookie),
         ),
         const Divider(),
         ListTile(title: Text(localizations.settingsGroupMiscellaneous), dense: true),
@@ -122,70 +111,5 @@ class SettingsHomePage extends StatelessWidget {
         ),
       ],
     );
-  }
-}
-
-class _CookiePage extends StatefulWidget {
-  const _CookiePage();
-
-  @override
-  State<_CookiePage> createState() => _CookiePageState();
-}
-
-class _CookiePageState extends State<_CookiePage> {
-  late final WebViewController _controller;
-
-  final _urlController = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
-
-  @override
-  void initState() {
-    super.initState();
-    if (!kIsWeb) {
-      _controller = WebViewController()
-        ..setJavaScriptMode(JavaScriptMode.unrestricted)
-        ..setUserAgent(ua);
-      final cookieManager = WebviewCookieManager();
-      cookieManager.clearCookies();
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Form(
-          key: _formKey,
-          child: TextFormField(
-            autofocus: true,
-            controller: _urlController,
-            decoration: const InputDecoration(
-              hintText: '请输入网址',
-              prefixIcon: Icon(Icons.link_rounded),
-              visualDensity: .compact,
-            ),
-            validator: (value) => urlValidator(context, value, true),
-            onEditingComplete: () {
-              if (_formKey.currentState!.validate()) {
-                _controller.loadRequest(Uri.parse(_urlController.text.trim()));
-                FocusManager.instance.primaryFocus?.unfocus();
-              }
-            },
-          ),
-        ),
-        actions: [IconButton(onPressed: _quarkCookie, icon: const Icon(Icons.cookie_outlined))],
-      ),
-      body: kIsWeb ? null : WebViewWidget(controller: _controller),
-    );
-  }
-
-  Future<void> _quarkCookie() async {
-    final cookieManager = WebviewCookieManager();
-    final List<Cookie> gotCookies = await cookieManager.getCookies(await _controller.currentUrl());
-    final String cookies = gotCookies.map((c) => '${c.name}=${c.value}').join('; ');
-    await Clipboard.setData(ClipboardData(text: cookies));
-    if (mounted) {
-      await PlatformApi.showToast(AppLocalizations.of(context)!.tipCopiedSuccessfully);
-    }
   }
 }

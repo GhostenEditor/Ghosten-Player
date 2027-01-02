@@ -19,6 +19,12 @@ class _SettingsPlayPageState extends State<SettingsPlayPage> {
   DriverFile? _storageFile;
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return EditPage(
       title: Text(AppLocalizations.of(context)!.buttonPlay),
@@ -33,8 +39,6 @@ class _SettingsPlayPageState extends State<SettingsPlayPage> {
                 autofocus: true,
                 controller: _controller,
                 decoration: InputDecoration(
-                  isDense: true,
-                  border: const UnderlineInputBorder(),
                   labelText: 'Link',
                   prefixIcon: const Icon(Icons.link),
                   suffixIcon: IconButton(

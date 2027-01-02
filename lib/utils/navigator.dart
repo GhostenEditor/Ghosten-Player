@@ -139,6 +139,7 @@ enum RouteName {
   settingsShortcut,
   settingsHelp,
   settingsHelpDetail,
+  settingsCookie,
   settingsSponsor,
   settingsAbout,
   settingsUpdater,
@@ -185,6 +186,7 @@ Future<NavigatorState> getNavigatorState(BuildContext context, RouteName routeNa
       case .fileRename:
       case .settingsStorageAdd:
       case .settingsPlay:
+      case .settingsCookie:
       case .settingsServerAdd:
       case .settingsSponsor:
       case .settingsSync:
@@ -238,6 +240,9 @@ class PlayerPageRoute<T> extends MaterialPageRoute<T> {
             TargetPlatform.android: FadeForwardsPageTransitionsBuilder(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             ),
+            TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            ),
           },
         ).buildTransitions<T>(this, context, animation, ReverseAnimation(animation), child),
       ),
@@ -280,6 +285,10 @@ class FadeInPageRoute<T> extends MaterialPageRoute<T> {
     return const PageTransitionsTheme(
       builders: {
         TargetPlatform.android: SharedAxisPageTransitionsBuilder(
+          transitionType: .horizontal,
+          fillColor: Colors.transparent,
+        ),
+        TargetPlatform.windows: SharedAxisPageTransitionsBuilder(
           transitionType: .horizontal,
           fillColor: Colors.transparent,
         ),
